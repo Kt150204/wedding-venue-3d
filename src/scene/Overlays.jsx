@@ -1,0 +1,73 @@
+import { useMemo, useRef } from 'react'
+import { useFrame } from '@react-three/fiber'
+import { Html, Line } from '@react-three/drei'
+import { useStore } from '../store'
+import { CRADLE, SECTIONS, SECTION_BY_ID, STAGE } from '../config/layout'
+
+/* ---------------- Dimension line with label ---------------- */
+function Dim({ a, b, label, ok, tick = [0, 0, 1] }) {
+  const color = ok ? '#f3d27a' : '#ffffff'
+  const t = tick.map((v) => v * 0.8)
+  const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 0.4, (a[2] + b[2]) / 2]
+  return (
+    <group userData={{ noExport: true }}>
+      <Line points={[a, b]} color={color} lineWidth={2.2} dashed={!ok} dashSize={1} gapSize={0.6} depthTest={false} renderOrder={10} />
+      <Line points={[[a[0] - t[0], a[1], a[2] - t[2]], [a[0] + t[0], a[1], a[2] + t[2]]]} color={color} lineWidth={2.2} depthTest={false} />
+      <Line points={[[b[0] - t[0], b[1], b[2] - t[2]], [b[0] + t[0], b[1], b[2] + t[2]]]} color={color} lineWidth={2.2} depthTest={false} />
+      <Html position={mid} center zIndexRange={[20, 0]} style={{ pointerEvents: 'none' }}>
+        <div className={'dim-tag' + (ok ? ' ok' : '')}>{label}</div>
+      </Html>
+    </group>
+  )
+}
+
+const LABEL_Y = { stage: 24, cradle: 17, seating: 6, cabanas: 15, dj: 13, entrance: 19, viewcutter: 19, dining: 7, buffet: 7 }
+
+export function Labels() {
+  const labels = useStore((s) => s.labels)
+  const select = useStore((s) => s.select)
+  if (!labels) return null
+  const sz = STAGE.z
+  const cx = CRADLE.x, cz = CRADLE.z
+  return (
+    <group name="labels" userData={{ noExport: true }}>
+      {/* verified */}
+      <Dim a={[-30, 3.3, sz + 14.5]} b={[30, 3.3, sz + 14.5]} label="60 ft" ok />
+      <Dim a={[33, 3.3, sz]} b={[33, 3.3, sz + 12]} label="12 ft" ok tick={[1, 0, 0]} />
+      <Dim a={[cx + 10 + 4.6, 2.5, cz - 12]} b={[cx + 10 + 4.6, 2.5, cz + 12]} label="24 ft" ok tick={[1, 0, 0]} />
+      <Dim a={[cx - 10, 2.5, cz - 13.5]} b={[cx + 10, 2.5, cz - 13.5]} label="20 ft" ok />
+      {/* estimated */}
+      <Dim a={[-62, 0.6, 67]} b={[62, 0.6, 67]} label="≈ 124 ft (est.)" />
+      <Dim a={[-65, 0.6, -60]} b={[-65, 0.6, 64]} label="≈ 124 ft (est.)" tick={[1, 0, 0]} />
+      <Dim a={[-13, 0.5, 19.5]} b={[13, 0.5, 19.5]} label="≈ 26 ft" />
+      <Dim a={[-47.5, 0.5, 62]} b={[47.5, 0.5, 62]} label="≈ 95 ft" />
+      {SECTIONS.map((s) => (
+        <Html key={s.id} position={[s.center[0], LABEL_Y[s.id] ?? 8, s.center[1]]} center zIndexRange={[30, 0]}>
+          <button className="sec-tag" onClick={() => select(s.id)}>
+            <b>{s.short}</b>
+            <span>{s.dims[0].v}{s.dims[1] ? ` · ${s.dims[1].v}` : ''}</span>
+          </button>
+        </Html>
+      ))}
+    </group>
+  )
+}
+
+/* ---------------- Pulsing footprint around the selected section ---------------- */
+export function SelectionRing() {
+  const selected = useStore((s) => s.selected)
+  const ref = useRef()
+  const s = selected ? SECTION_BY_ID[selected] : null
+  const pts = useMemo(() => {
+    if (!s) return null
+    const [cx, cz] = s.center
+    const [w, d] = s.size
+    const x0 = cx - w / 2 - 1, x1 = cx + w / 2 + 1, z0 = cz - d / 2 - 1, z1 = cz + d / 2 + 1
+    return [[x0, 0.15, z0], [x1, 0.15, z0], [x1, 0.15, z1], [x0, 0.15, z1], [x0, 0.15, z0]]
+  }, [s])
+  useFrame((st) => {
+    if (ref.current) ref.current.material.opacity = 0.55 + 0.4 * Math.sin(st.clock.elapsedTime * 3)
+  })
+  if (!pts) return null
+  return <Line ref={ref} points={pts} color="#ffd36e" lineWidth={4} transparent userData={{ noExport: true }} />
+}
