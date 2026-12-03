@@ -53,7 +53,7 @@ export function Atmosphere({ shadowSize = 2048 }) {
   useEffect(() => {
     setGlowLevel(night)
     setEmissiveLevel(night)
-    scene.fog = new THREE.Fog(night ? '#0b111b' : '#d9e2e6', night ? 160 : 260, night ? 620 : 1100)
+    scene.fog = new THREE.Fog(night ? '#0b111b' : '#d9e2e6', night ? 420 : 480, night ? 1100 : 1500)
     scene.background = new THREE.Color(night ? '#05080f' : '#bcd3e4')
     const u = skyMat.uniforms
     u.uTop.value.set(night ? '#03060d' : '#5d93cf')

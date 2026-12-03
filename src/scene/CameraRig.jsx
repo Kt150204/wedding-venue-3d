@@ -19,9 +19,11 @@ function distanceFor(camera, radius) {
   return radius / Math.tan(Math.min(fovV, fovH) / 2)
 }
 
-export function goToView(c, camera, v, smooth = true) {
+export function goToView(c, camera, v, smooth = true, sheet = false) {
   const portrait = camera.aspect < 0.9
   const d = distanceFor(camera, portrait && v.radiusPortrait ? v.radiusPortrait : v.radius)
+  // phones: the info sheet covers the lower half, so lift the subject into the upper half
+  c.setFocalOffset(0, sheet && portrait ? d * 0.2 : 0, 0, smooth)
   const [tx, ty, tz] = v.target
   const sp = Math.sin(v.polar), cp = Math.cos(v.polar)
   return c.setLookAt(tx + d * sp * Math.sin(v.az), ty + d * cp, tz + d * sp * Math.cos(v.az), tx, ty, tz, smooth)
@@ -101,6 +103,7 @@ export function CameraRig() {
       const s = SECTION_BY_ID[cmd.id]
       if (!s) return
       if (useStore.getState().mode === 'walk') {
+        c.setFocalOffset(0, 0, 0, true)
         // walk to a spot in front of the section, facing it
         const [x, z] = s.center
         const dir = new THREE.Vector3(x, 0, z).sub(c.getPosition(_p).setY(0)).normalize()
@@ -108,9 +111,10 @@ export function CameraRig() {
         stand.x = clampX(stand.x)
         stand.z = clampZ(stand.z)
         c.setLookAt(stand.x, EYE, stand.z, stand.x + dir.x, EYE + 0.15, stand.z + dir.z, true)
-      } else goToView(c, camera, s.view, true)
+      } else goToView(c, camera, s.view, true, true)
     } else if (cmd.type === 'walk') {
       configureWalk(c)
+      c.setFocalOffset(0, 0, 0, true)
       const [px, py, pz] = WALK_START.pos
       const d = new THREE.Vector3(...WALK_START.look).sub(new THREE.Vector3(...WALK_START.pos)).normalize()
       c.setLookAt(px, py, pz, px + d.x, py + d.y, pz + d.z, true)
