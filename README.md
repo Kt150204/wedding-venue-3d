@@ -20,7 +20,7 @@ The decor reference was drawn portrait, with the stage at the top and the 60 ft 
 
 - **Ceremony half (east):** main stage, with the DJ beside it on the south (right) side, then sofas on three arcs, three straight rows of chairs, and three round tables per side. The cradle stage is on the north side; two activity cabanas with a lit "tree highlight" at either end are on the south side.
 - **Peacock view cutter** just ahead of the dining area.
-- **Dining half (west):** a large U of food counters wraps four round tables, a square feature table and ten standing cocktail tables (the green dots in the sketch), in front of the kitchen screen wall.
+- **Dining half (west):** a large U of food counters wraps four round tables, a square plate station in the middle and ten standing cocktail tables (the green dots in the sketch), in front of the kitchen screen wall.
 - **Arrival:** guests come from the bus parking through the main floral arch in the south hedge, near the food counters. A lantern-lined pathway runs along the south edge, behind the counters, to the inner arch. The inner arch opens sideways into the lawn onto a runner (the green bar in the sketch) that leads to the view cutter.
 
 The **Top** view shows north-up on computers, matching the master plan, and stage-up on phones, matching the decor drawing.
@@ -36,7 +36,7 @@ The **Top** view shows north-up on computers, matching the master plan, and stag
 | DJ | Console beside the main stage (south side), angled to the guests, with truss, moving heads and speakers |
 | Entrances | Main floral arch in the south hedge (bus-parking side) with the welcome sign; a lantern-lined pathway along the south edge; an inner arch opening into the lawn onto the runner |
 | View cutter | Gold bead-string curtain (about 2,500 beads on 95 strings) forming twin peacocks that face each other. Their necks frame a heart and their feathered tails flow to a beaded base. Marigold and magenta torans, white floral pillars and hanging lanterns |
-| Dining | 4 round tables and a 6 × 6 ft square feature table with linen, chargers, glassware, centrepieces and gold chiavari chairs |
+| Dining | 4 round tables with linen, chargers, glassware, centrepieces and gold chiavari chairs; a 6 × 6 ft square plate station in the middle with stacks of plates around a floral centrepiece |
 | Standing tables | 10 cocktail tables (2 ft top × 3.5 ft high) from the client catalogue, alternating **Gold Black** (black glass top, gold rods with a mid collar, disc base) and **Golden Pipes** (white marble top, gold wire hourglass frame) |
 | Food counters | Large U (north arm, west run, south arm) with backlit gold fascia, marble tops, chafing dishes, lanterns and palms |
 | Boundary | Floral hedge along the lawn outline, with twinkling fairy lights and lantern posts |
@@ -81,7 +81,7 @@ Everything else is a proportional estimate from the decor drawing plus standard 
 | Cabanas | ≈ 13 × 12 ft |
 | Curved sofas | ≈ 8.5 × 3.4 ft |
 | View cutter | ≈ 26 × 16 ft |
-| Dining tables | ≈ 6 ft round, 6 × 6 ft square |
+| Dining tables | ≈ 6 ft round; plate station ≈ 6 × 6 ft |
 | Food counters | ≈ 107 ft west run, 2 × 66 ft arms, 3 ft deep |
 | Entrance arches | ≈ 14 ft opening, 16 ft high |
 | Entrance pathway | ≈ 80 × 7 ft |

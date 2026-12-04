@@ -92,7 +92,7 @@ export const DINING = [
   { x: 17, z: 38 }, { x: 35, z: 38 }, { x: 26, z: 52 },
   { x: -41, z: 128 }, { x: -25, z: 146 }, { x: 27, z: 128 }, { x: 11, z: 146 },
 ]
-export const SQUARE_TABLES = [{ x: -7, z: 130 }]
+export const SQUARE_TABLES = [{ x: -7, z: 130 }] // plate station (no seating)
 /** Standing cocktail tables (2 ft × 3.5 ft) — the green dots of the sketch. */
 export const COCKTAIL = [
   { x: -52.5, z: 128 }, { x: -52.5, z: 152 },
@@ -220,10 +220,10 @@ export const SECTIONS = [
     name: 'Dining Area',
     short: 'Dining',
     center: [-8, 151], size: [100, 70], height: 6,
-    desc: 'Inside the U of food counters: four round dining tables and a square feature table in ivory linen with gold chargers, glassware and raised floral centrepieces, plus ten gold standing cocktail tables lining the counters.',
+    desc: 'Inside the U of food counters: four round dining tables in ivory linen with gold chargers, glassware and raised floral centrepieces, a square plate station in the middle stacked with plates, and ten gold standing cocktail tables lining the counters.',
     dims: [
       { k: 'Round tables', v: '4', ok: true },
-      { k: 'Square table', v: '1', ok: true },
+      { k: 'Plate station', v: '1 (square, ≈ 6 × 6 ft)', ok: true },
       { k: 'Standing tables', v: '10 · 2 × 3.5 ft', ok: true },
       { k: 'Round table', v: '≈ 6 ft (8 seats)', ok: false },
     ],

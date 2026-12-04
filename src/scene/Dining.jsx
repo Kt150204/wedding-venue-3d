@@ -17,7 +17,6 @@ function diningChairItems() {
       items.push(facing(t, Math.cos(a) * 4.15, Math.sin(a) * 4.15))
     }
   }
-  for (const t of SQUARE_TABLES) for (const o of [-1.4, 1.4]) for (const s of [-1, 1]) items.push(facing(t, o, s * 4.0), facing(t, s * 4.0, o))
   return items
 }
 
@@ -29,8 +28,6 @@ export function diningFlora(F) {
       40, 0.25, { up: -0.6, pal: 'blush', size: [0.2, 0.28], leaves: 0.6 },
     )
   }
-  // low runner of blooms along the square table
-  for (const t of SQUARE_TABLES) F.band([t.x - 1.5, 2.6, t.z], [t.x + 1.5, 2.6, t.z], 26, 0.5, { height: 0.2, size: [0.2, 0.28], pal: 'blush', leaves: 0.5 })
   // bud posy on every standing table
   for (const t of COCKTAIL) F.dome([t.x, 3.55, t.z], [0.3, 0.3, 0.3], 14, { size: [0.17, 0.24], leaves: 0.4 })
 }
@@ -49,7 +46,6 @@ export function Dining() {
       const a = (i / 3) * Math.PI * 2 + 0.5
       items.push({ p: [t.x + Math.cos(a) * 1.25, 2.55, t.z + Math.sin(a) * 1.25] })
     }
-    for (const t of SQUARE_TABLES) for (const x of [-2, 2]) items.push({ p: [t.x + x, 2.57, t.z] })
     for (const t of COCKTAIL) items.push({ p: [t.x + 0.45, 3.52, t.z + 0.2] })
     return items
   }, [])

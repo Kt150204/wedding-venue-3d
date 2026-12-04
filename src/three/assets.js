@@ -239,7 +239,9 @@ function rod(a, b, r, seg = 6) {
   return g.translate(m.x, m.y, m.z)
 }
 
-/* ---------------- Square feature table (6 × 6 ft, 8 seats) ---------------- */
+/* ---------------- Square plate station (6 × 6 ft) ----------------
+   Linen-dressed square table in the middle of the dining area holding stacks of
+   plates around a raised floral centrepiece (no seating).                        */
 export const squareTableGeo = () =>
   once('squareTable', () => {
     const W = 6
@@ -248,18 +250,16 @@ export const squareTableGeo = () =>
       // pleated skirt: slightly flared box shell
       xf(new THREE.CylinderGeometry(W * 0.707, W * 0.74, 2.45, 4, 1, true).rotateY(Math.PI / 4), { p: [0, 1.25, 0] }),
     ])
-    const chargers = [], plates = [], glasses = []
-    for (const [x, z, a] of [[-1.4, -2.35, 0], [1.4, -2.35, 0], [-1.4, 2.35, 0], [1.4, 2.35, 0], [-2.35, -1.4, 1], [-2.35, 1.4, 1], [2.35, -1.4, 1], [2.35, 1.4, 1]]) {
-      chargers.push(xf(cyl(0.52, 0.52, 0.03, 24), { p: [x, 2.57, z] }))
-      plates.push(xf(cyl(0.4, 0.34, 0.05, 20), { p: [x, 2.61, z] }))
-      const gx = a ? x * 0.78 : x + 0.5, gz = a ? z + 0.5 : z * 0.78
-      glasses.push(xf(lathe([[0, 0], [0.12, 0], [0.02, 0.05], [0.02, 0.32], [0.14, 0.42], [0.16, 0.62], [0.15, 0.7]], 10), { p: [gx, 2.56, gz] }))
+    const plates = []
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2
+      const r = i % 2 ? 2.15 : 1.95 // corners sit a touch further out
+      for (let k = 0; k < 12; k++) plates.push(xf(cyl(0.48, 0.42, 0.055, 20), { p: [Math.cos(a) * r, 2.585 + k * 0.06, Math.sin(a) * r] }))
     }
-    const runner = xf(box(W - 2.6, 0.02, 1.1), { p: [0, 2.56, 0] })
     const stand = lathe([[0, 0], [0.55, 0], [0.5, 0.08], [0.14, 0.25], [0.08, 1.2], [0.12, 1.9], [0.75, 2.05], [0.78, 2.12], [0, 2.12]], 20)
     xf(stand, { p: [0, 2.55, 0] })
     const trim = merge([-1, 1].flatMap((s) => [xf(box(W + 0.04, 0.06, 0.06), { p: [0, 2.47, s * (W / 2 + 0.01)] }), xf(box(0.06, 0.06, W + 0.04), { p: [s * (W / 2 + 0.01), 2.47, 0] })]))
-    return { cloth, gold: merge([...chargers, stand, trim, runner]), plate: merge(plates), glass: merge(glasses) }
+    return { cloth, gold: merge([stand, trim]), plate: merge(plates) }
   })
 
 /* ---------------- Standing cocktail tables (catalogue: 2 ft top × 3.5 ft high) ----------------
