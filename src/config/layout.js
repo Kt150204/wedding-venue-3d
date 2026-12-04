@@ -74,18 +74,24 @@ export const FEATURE_TREES = [
   { x: 57, z: 58 },
 ]
 
-// Arrival (client sketch): guests come from the bus parking through the main arch in the south hedge
-// near the west end, walk a lantern-lined pathway along the south edge (behind the food counters) to the
+// Arrival (client sketch): guests enter through the main arch at the west end, in the slanted west hedge by the
+// south-west corner, walk a lantern-lined pathway along the south edge (behind the food counters) to the
 // inner arch, which opens sideways into the lawn at the head of the runner leading to the view cutter.
+/** Hedge gap on the slanted west edge, measured from the south-west corner (ft). */
+export const WEST_GAP = 24
+const MAIN_X = 58
+// main arch faces into the lawn, square to the slanted west edge
+const WEST_IN = (() => {
+  const dx = LAWN.xN - LAWN.xS, dz = LAWN.zWN - LAWN.zWS, l = Math.hypot(dx, dz)
+  return [-dz / l, dx / l] // inward normal (≈ -Z)
+})()
 export const ENTRANCES = [
   { id: 'inner', x: 57, z: 116, rotY: -Math.PI / 2, sign: false }, // faces -X, into the lawn
-  { id: 'main', x: 63, z: 198, rotY: -Math.PI / 2, sign: true },
+  { id: 'main', x: MAIN_X, z: lawnWestZ(MAIN_X) - 2, rotY: Math.atan2(WEST_IN[0], WEST_IN[1]), sign: true },
 ]
 export const ENTRANCE = { ...ENTRANCES[0], opening: 14 }
-/** Hedge gap in the south edge for the main arch (z range). */
-export const SOUTH_GAP = [189, 207]
 export const RUNNER = { x0: 15, x1: 47, z: 116, width: 6 } // inner arch -> view cutter (green bar)
-export const PATHWAY = { x: 60, z0: 110, z1: 198, width: 7, lanterns: [128, 186] } // along the south edge
+export const PATHWAY = { x: MAIN_X, z0: 110, z1: lawnWestZ(MAIN_X) - 10, width: 7, lanterns: [128, 200] } // along the south edge
 
 // set back from the runner so it screens the dining area without blocking the entrance way (client mark-up)
 export const VIEW_CUTTER = { x: -4, z: 123.5, width: 42, height: 16 }
@@ -216,14 +222,14 @@ export const SECTIONS = [
     id: 'pathway',
     name: 'Entrance Pathway',
     short: 'Pathway',
-    center: [60, 156], size: [12, 92], height: 17,
-    desc: 'Guests arrive from the bus parking through the main floral arch in the south hedge, near the food counters, and walk a lantern-lined ivory pathway along the south edge, behind the counters, to the inner entrance.',
+    center: [58, 162], size: [12, 104], height: 17,
+    desc: 'Guests enter through the main floral arch at the west end of the lawn, in the hedge by the south-west corner, and walk a lantern-lined ivory pathway along the south edge, behind the food counters, to the inner entrance.',
     dims: [
-      { k: 'Pathway length', v: '≈ 80 ft', ok: false },
+      { k: 'Pathway length', v: '≈ 100 ft', ok: false },
       { k: 'Pathway width', v: '≈ 7 ft', ok: false },
-      { k: 'Main arch', v: 'South hedge, from the bus parking', ok: true },
+      { k: 'Main arch', v: 'West end, by the south-west corner', ok: true },
     ],
-    view: { target: [60, 4, 160], az: -2.8, polar: 1.12, radius: 44 },
+    view: { target: [58, 4, 168], az: -2.8, polar: 1.12, radius: 46 },
   },
   {
     id: 'viewcutter',

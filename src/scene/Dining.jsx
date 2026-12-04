@@ -152,7 +152,7 @@ export function FoodCounter() {
   const plates = useMemo(() => [XMID - 10.5, XMID + 10.5].map((x) => ({ p: [x, CH + 0.14, zFront - 0.3] })), [])
   const plateGeo = useMemo(() => ({ plate: merge(Array.from({ length: 10 }, (_, i) => xf(cyl(0.48, 0.42, 0.06, 20), { p: [0, 0.035 + i * 0.065, 0] }))) }), [])
   const palms = useMemo(() => [
-    { p: [xLeft + 1.4, 0, zArm - 3] }, { p: [xRight - 1.4, 0, zArm - 3] },
+    { p: [xLeft + 1.4, 0, zArm - 3] }, { p: [xRight + 3.5, 0, zArm + 3] }, // south palm kept clear of the entrance runner
     { p: [xLeft - 1, 0, zFront + 3.2], s: 0.9 }, { p: [xRight + 1, 0, zFront + 3.2], s: 0.9 },
   ], [])
   return (

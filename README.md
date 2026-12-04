@@ -21,7 +21,7 @@ The decor reference was drawn portrait, with the stage at the top and the 60 ft 
 - **Ceremony half (east):** main stage, with the DJ beside it on the north (left) side and a vanity caravan parked on the paving behind it. The sofas on three arcs start about 25 ft from the bottom step, followed by three straight rows of chairs and three round tables per side. The cradle stage is on the north side, turned to face the main stage. On the south (right) side, a lit "tree highlight" stands beside the stage, followed by the two activity cabanas side by side, Kundan Mehndi and Design Your Thali Covers; a second tree highlight stands further along the south side.
 - **Krishna flute view cutter** just ahead of the dining area.
 - **Dining half (west):** a large U of food counters wraps four ring tables, a square plate station in the middle and ten standing cocktail tables (the green dots in the sketch), in front of the kitchen screen wall.
-- **Arrival:** guests come from the bus parking through the main floral arch in the south hedge, near the food counters. A lantern-lined pathway runs along the south edge, behind the counters, to the inner arch. The inner arch opens sideways into the lawn onto a runner (the green bar in the sketch) that leads to the view cutter.
+- **Arrival:** guests enter through the main floral arch at the west end of the lawn, in the hedge by the south-west corner. A lantern-lined pathway runs along the south edge, behind the counters, to the inner arch. The inner arch opens sideways into the lawn onto a runner (the green bar in the sketch) that leads to the view cutter.
 
 The **Top** view shows north-up on computers, matching the master plan, and stage-up on phones, matching the decor drawing.
 
@@ -35,7 +35,7 @@ The **Top** view shows north-up on computers, matching the master plan, and stag
 | Guest seating | 18 curved cream bouclé sofas on 3 arcs around the stage (the client's sofa design: one curved seat, drum arms, 4 matching pillows, gold bun feet); 3 straight rows × 5 sash chairs per side (30); 3 round tables per side |
 | Activities + tree highlights | 2 draped activity cabanas with name boards and chandeliers. **Kundan Mehndi:** guest sofa, artist stools, a tray of henna cones and bowls of kundan stones, and an easel of designs. **Design Your Thali Covers:** a craft table with thalis, colourful covers, ribbon and bead trims, four poufs and a display stand of finished covers. 2 feature trees lit with fairy lights, hanging light strings and lanterns |
 | DJ | Console beside the main stage (north side), angled to the guests, with truss, moving heads and speakers |
-| Entrances | Main floral arch in the south hedge (bus-parking side) with the welcome sign; a lantern-lined pathway along the south edge; an inner arch opening into the lawn onto the runner |
+| Entrances | Main floral arch at the west end, in the hedge by the south-west corner, with the welcome sign; a lantern-lined pathway along the south edge; an inner arch opening into the lawn onto the runner |
 | View cutter | Built to the client's reference: sage damask sheers in two layers, with strings of pearls in front picking out two peacock feathers. In the centre, a pearl-encrusted sculpture of two hands with stacked bangles holds a bansuri (≈ 16 ft) with a hanging tassel. It rises from a meadow of hydrangeas, roses, delphiniums and greenery on a low stage with a blue chevron front. It stands just ahead of the dining area, set back from the runner so the entrance way stays open |
 | Dining | Ring tables to the client's reference (≈ 9 ft white ring top, gold rims and baluster legs, flowers rising from the open centre, 12 gold fan-back chairs with white leather seats each; 4 here and 6 behind the ceremony seating); a 6 × 6 ft square plate station in the middle with stacks of plates around a floral centrepiece |
 | Standing tables | 10 cocktail tables (2 ft top × 3.5 ft high) from the client catalogue, alternating **Gold Black** (black glass top, gold rods with a mid collar, disc base) and **Golden Pipes** (white marble top, gold wire hourglass frame) |
@@ -88,7 +88,7 @@ Everything else is a proportional estimate from the decor drawing plus standard 
 | Vanity caravan | ≈ 36 × 8.5 ft, 12 ft high |
 | Food counters | ≈ 107 ft west run, 2 × 66 ft arms, 3 ft deep |
 | Entrance arches | ≈ 14 ft opening, 16 ft high |
-| Entrance pathway | ≈ 80 × 7 ft |
+| Entrance pathway | ≈ 100 × 7 ft |
 
 The standing cocktail tables (2 × 3.5 ft) come from the client's catalogue.
 

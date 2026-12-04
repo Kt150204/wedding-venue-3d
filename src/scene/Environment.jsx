@@ -7,7 +7,7 @@ import { M, setEmissiveLevel, setGlowLevel } from '../three/materials'
 import { grassTexture } from '../three/textures'
 import { lanternGeo, treeGeo } from '../three/assets'
 import { cyl, merge, rng, xf } from '../three/util'
-import { SOUTH_GAP, KITCHEN, LAWN, LAWN_CENTER, LAWN_POLY, PATHWAY, RUNNER, lawnWestZ } from '../config/layout'
+import { WEST_GAP, KITCHEN, LAWN, LAWN_CENTER, LAWN_POLY, PATHWAY, RUNNER, lawnWestZ } from '../config/layout'
 import { Asset, FairyLights, Inst } from './common'
 
 /* ================= Sky, sun, fog, reflections ================= */
@@ -353,15 +353,19 @@ export function KitchenShed() {
 const HEDGE_H = 2.6
 const HEDGE_W = 1.6
 const [lcx, lcz] = LAWN_CENTER
-/** Hedge runs along the lawn outline; one gap in the south edge for the main entrance arch. */
+/** End of the main-entrance gap on the slanted west edge (measured from the south-west corner). */
+const GAP_END = (() => {
+  const [, , sw, nw] = LAWN_POLY
+  const t = WEST_GAP / Math.hypot(nw[0] - sw[0], nw[1] - sw[1])
+  return [sw[0] + (nw[0] - sw[0]) * t, sw[1] + (nw[1] - sw[1]) * t]
+})()
+/** Hedge runs along the lawn outline; one gap in the west edge by the south-west corner for the main entrance arch. */
 function boundarySegments() {
   const [ne, se, sw, nw] = LAWN_POLY
-  const [g0, g1] = SOUTH_GAP
   return [
     [ne, se],
-    [se, [se[0], g0]],
-    [[se[0], g1], sw],
-    [sw, nw],
+    [se, sw],
+    [GAP_END, nw],
     [nw, ne],
   ]
 }
@@ -381,7 +385,14 @@ function cornerSpots() {
   })
 }
 
-const urnSpots = () => cornerSpots()
+// urns on every corner except the south-west one (it sits in the entrance gap), plus one at the gap's hedge end
+function urnSpots() {
+  const [, , , nw] = LAWN_POLY
+  const len = Math.hypot(nw[0] - GAP_END[0], nw[1] - GAP_END[1])
+  const dx = (nw[0] - GAP_END[0]) / len, dz = (nw[1] - GAP_END[1]) / len
+  const [nx, nz] = inward(GAP_END, nw)
+  return [...cornerSpots().filter((_, i) => i !== 2), [GAP_END[0] + (dx + nx) * 2.5, GAP_END[1] + (dz + nz) * 2.5]]
+}
 
 export function boundaryFlora(F) {
   for (const [[x0, z0], [x1, z1]] of boundarySegments()) {
