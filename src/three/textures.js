@@ -528,3 +528,113 @@ export const glowSprite = () =>
     g.fillRect(0, 0, S, S)
     return tex(c, { srgb: false })
   })
+
+/* ---------------- Peacock bead-curtain pattern (view cutter) ----------------
+   Not a texture: a coarse mask read once to decide which bead on which string is
+   present. Two peacocks face each other; their S-curved necks frame a heart, and
+   their feathered tails flow down to a beaded base.
+   Channels: red = gold bead, green = accent bead, blue = sparse fill.              */
+export const peacockBeadMask = () =>
+  memo('peacockMask', () => {
+    const W = 480, H = 260 // ≈ the 24.4 × 13.2 ft patterned area
+    const [c, g] = canvas(W, H)
+    g.fillStyle = '#000'
+    g.fillRect(0, 0, W, H)
+    const GOLD = '#ff0000', ACC = '#00ff00', NONE = '#000000'
+    const disc = (x, y, r, col) => {
+      g.fillStyle = col
+      g.beginPath()
+      g.arc(x, y, r, 0, Math.PI * 2)
+      g.fill()
+    }
+    const train = new Path2D()
+    train.moveTo(188, 150)
+    train.bezierCurveTo(120, 128, 42, 140, 14, 192)
+    train.lineTo(8, 249)
+    train.lineTo(214, 249)
+    train.bezierCurveTo(210, 228, 214, 212, 224, 200)
+    train.closePath()
+    // eye-spots laid out in rows inside the train (computed untransformed, reused for the mirrored bird)
+    const eyes = []
+    const inside = (x, y, r) => [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]].every(([dx, dy]) => g.isPointInPath(train, x + dx, y + dy))
+    for (let row = 0, y = 168; y < 244; y += 26, row++) {
+      for (let x = 30 + (row % 2) * 15; x < 210; x += 31) if (inside(x, y, 14)) eyes.push([x, y])
+    }
+    const half = () => {
+      // feathered train flowing down to the base: solid gold, scalloped edge, hollow eye-spots
+      g.fillStyle = GOLD
+      g.fill(train)
+      const edge = [[176, 141], [150, 133], [124, 131], [98, 134], [74, 141], [52, 152], [34, 166], [21, 183], [13, 203], [10, 224]]
+      for (const [x, y] of edge) {
+        disc(x, y, 11, GOLD)
+        disc(x, y, 4.5, NONE)
+      }
+      // feather separations radiating from the body
+      g.strokeStyle = NONE
+      g.lineWidth = 4
+      for (const [x, y] of [[40, 249], [80, 249], [120, 249], [160, 249], [24, 200], [50, 165], [88, 146], [128, 140]]) {
+        g.beginPath()
+        g.moveTo(206, 196)
+        g.lineTo(x, y)
+        g.stroke()
+      }
+      for (const [x, y] of eyes) {
+        disc(x, y, 9.5, NONE)
+        disc(x, y, 3.5, ACC)
+      }
+      // body + wing
+      g.fillStyle = GOLD
+      g.beginPath()
+      g.ellipse(205, 168, 25, 37, -0.5, 0, Math.PI * 2)
+      g.fill()
+      g.strokeStyle = ACC
+      g.lineWidth = 5
+      g.beginPath()
+      g.ellipse(201, 173, 12, 22, -0.5, 0.3, Math.PI * 1.4)
+      g.stroke()
+      // S-curved neck framing the heart
+      g.strokeStyle = GOLD
+      g.lineWidth = 17
+      g.lineCap = 'round'
+      g.beginPath()
+      g.moveTo(211, 44)
+      g.bezierCurveTo(166, 54, 146, 112, 190, 150)
+      g.stroke()
+      // head, beak, eye and crest
+      disc(214, 34, 12, GOLD)
+      disc(217, 31, 2.6, NONE)
+      g.fillStyle = GOLD
+      g.beginPath()
+      g.moveTo(222, 28)
+      g.lineTo(236, 36)
+      g.lineTo(222, 42)
+      g.closePath()
+      g.fill()
+      g.strokeStyle = GOLD
+      g.lineWidth = 3.5
+      for (const [x, y] of [[197, 6], [206, 3], [216, 5]]) {
+        g.beginPath()
+        g.moveTo(210, 25)
+        g.lineTo(x, y)
+        g.stroke()
+        disc(x, y, 5, ACC)
+      }
+    }
+    half()
+    g.setTransform(-1, 0, 0, 1, W, 0)
+    half()
+    g.setTransform(1, 0, 0, 1, 0, 0)
+    // beaded base with scallops
+    g.fillStyle = GOLD
+    g.fillRect(0, 249, W, 11)
+    for (let x = 12; x < W; x += 24) disc(x, 250, 8, ACC)
+    const d = g.getImageData(0, 0, W, H).data
+    /** 0 = none, 1 = gold, 2 = accent */
+    return (u, v) => {
+      if (u < 0 || u >= 1 || v < 0 || v >= 1) return 0
+      const i = (Math.floor(v * H) * W + Math.floor(u * W)) * 4
+      const r = d[i], gr = d[i + 1]
+      if (Math.max(r, gr) < 110) return 0
+      return gr > r ? 2 : 1
+    }
+  })

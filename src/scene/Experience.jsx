@@ -12,7 +12,7 @@ import { Atmosphere, Boundary, Ground, KitchenShed, SiteContext } from './Enviro
 import { MainStage } from './MainStage'
 import { CradleStage } from './CradleStage'
 import { Seating } from './Seating'
-import { Cabanas, DJBooth } from './Lounge'
+import { Cabanas, DJBooth, FeatureTrees } from './Lounge'
 import { Entrance, ViewCutter } from './Entrance'
 import { Dining, FoodCounter } from './Dining'
 import { Flowers } from './Flowers'
@@ -38,6 +38,7 @@ function Lounges() {
     <>
       <Cabanas />
       <DJBooth />
+      <FeatureTrees />
     </>
   )
 }

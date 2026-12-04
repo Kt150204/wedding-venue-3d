@@ -7,7 +7,7 @@ import { M, setEmissiveLevel, setGlowLevel } from '../three/materials'
 import { grassTexture } from '../three/textures'
 import { lanternGeo, treeGeo } from '../three/assets'
 import { cyl, merge, rng, xf } from '../three/util'
-import { ENTRANCE, KITCHEN, LAWN, LAWN_CENTER, LAWN_POLY, RUNNER, lawnWestZ } from '../config/layout'
+import { ENTRANCE_GAP, KITCHEN, LAWN, LAWN_CENTER, LAWN_POLY, PATHWAY, RUNNER, lawnWestZ } from '../config/layout'
 import { Asset, FairyLights, Inst } from './common'
 
 /* ================= Sky, sun, fog, reflections ================= */
@@ -179,10 +179,22 @@ export function Ground() {
     m.map.needsUpdate = true
     return [g, m, len]
   }, [])
+  const pathway = useMemo(() => {
+    const len = PATHWAY.z1 - PATHWAY.z0
+    const g = new THREE.PlaneGeometry(PATHWAY.width, len)
+    g.rotateX(-Math.PI / 2)
+    const m = M.runner.clone()
+    m.map = M.runner.map.clone()
+    m.map.repeat.set(1, len / PATHWAY.width)
+    m.map.needsUpdate = true
+    return [g, m]
+  }, [])
   const runnerLanterns = useMemo(() => {
     const items = []
-    for (let x = RUNNER.x0 + 4; x < RUNNER.x1 - 2; x += 6.5)
+    for (let x = RUNNER.x0 + 4; x < RUNNER.x1 - 4; x += 6.5)
       for (const s of [-1, 1]) items.push({ p: [x, 0, RUNNER.z + s * (RUNNER.width / 2 + 0.9)] })
+    for (let z = PATHWAY.z0 + 3; z < PATHWAY.z1 - 1; z += 7)
+      for (const s of [-1, 1]) items.push({ p: [PATHWAY.x + s * (PATHWAY.width / 2 + 0.9), 0, z] })
     return items
   }, [])
   const trees = useMemo(() => {
@@ -233,6 +245,7 @@ export function Ground() {
         }}
       />
       <mesh name="aisle-runner" geometry={runner[0]} material={runner[1]} position={[(RUNNER.x0 + RUNNER.x1) / 2, 0.04, RUNNER.z]} receiveShadow />
+      <mesh name="pathway-runner" geometry={pathway[0]} material={pathway[1]} position={[PATHWAY.x, 0.04, (PATHWAY.z0 + PATHWAY.z1) / 2]} receiveShadow />
       <Asset geo={lanternGeo(1.6)} items={runnerLanterns} />
       <Asset geo={treeGeo()} items={trees} receiveShadow={false} castShadow={false} noExport />
       {labels && (
@@ -340,15 +353,19 @@ export function KitchenShed() {
 const HEDGE_H = 2.6
 const HEDGE_W = 1.6
 const [lcx, lcz] = LAWN_CENTER
-/** Hedge runs along the lawn outline; one gap on the south edge for the entrance. */
+/** Hedge runs along the lawn outline; one gap on the slanted west edge at the SW corner (guest entry). */
+const GAP_END = (() => {
+  const [, , sw, nw] = LAWN_POLY
+  const len = Math.hypot(nw[0] - sw[0], nw[1] - sw[1])
+  const t = ENTRANCE_GAP / len
+  return [sw[0] + (nw[0] - sw[0]) * t, sw[1] + (nw[1] - sw[1]) * t]
+})()
 function boundarySegments() {
   const [ne, se, sw, nw] = LAWN_POLY
-  const [g0, g1] = ENTRANCE.gap
   return [
     [ne, se],
-    [se, [se[0], g0]],
-    [[se[0], g1], sw],
-    [sw, nw],
+    [se, sw],
+    [GAP_END, nw],
     [nw, ne],
   ]
 }
@@ -368,11 +385,20 @@ function cornerSpots() {
   })
 }
 
+/** Corner urns plus one marking the far side of the entry gap. */
+function urnSpots() {
+  const [nx, nz] = inward(GAP_END, LAWN_POLY[3])
+  const [, , sw, nw] = LAWN_POLY
+  const len = Math.hypot(nw[0] - sw[0], nw[1] - sw[1])
+  const dx = (nw[0] - sw[0]) / len, dz = (nw[1] - sw[1]) / len
+  return [...cornerSpots(), [GAP_END[0] + dx * 2.5 + nx * 2.5, GAP_END[1] + dz * 2.5 + nz * 2.5]]
+}
+
 export function boundaryFlora(F) {
   for (const [[x0, z0], [x1, z1]] of boundarySegments()) {
     F.band([x0, HEDGE_H + 0.05, z0], [x1, HEDGE_H + 0.05, z1], 2.6, HEDGE_W * 0.9, { size: [0.36, 0.55], leaves: 0.25, height: 0.35 })
   }
-  for (const [x, z] of cornerSpots()) F.dome([x, 4.6, z], [2.2, 1.8, 2.2], 150, { size: [0.4, 0.62], leaves: 0.4 })
+  for (const [x, z] of urnSpots()) F.dome([x, 4.6, z], [2.2, 1.8, 2.2], 150, { size: [0.4, 0.62], leaves: 0.4 })
 }
 
 export function Boundary() {
@@ -404,7 +430,7 @@ export function Boundary() {
         pts.push(x + nx * (HEDGE_W / 2 + 0.05), HEDGE_H - 0.15 - sc * 0.9, z + nz * (HEDGE_W / 2 + 0.05))
       }
     }
-    const urnItems = corners.map(([x, z]) => ({ p: [x, 0, z] }))
+    const urnItems = urnSpots().map(([x, z]) => ({ p: [x, 0, z] }))
     return { walls, posts, lights: new Float32Array(pts), urnItems }
   }, [])
   const postGeo = useMemo(() => ({ gold: merge([xf(cyl(0.12, 0.16, 6, 10), { p: [0, 3, 0] }), xf(cyl(0.45, 0.5, 0.2, 16), { p: [0, 0.1, 0] })]) }), [])

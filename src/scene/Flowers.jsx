@@ -6,7 +6,7 @@ import { boundaryFlora } from './Environment'
 import { stageFlora } from './MainStage'
 import { cradleFlora } from './CradleStage'
 import { seatingFlora } from './Seating'
-import { cabanaFlora } from './Lounge'
+import { cabanaFlora, featureTreeFlora } from './Lounge'
 import { entranceFlora, viewCutterFlora } from './Entrance'
 import { counterFlora, diningFlora } from './Dining'
 
@@ -19,6 +19,7 @@ export function buildFlora() {
   cradleFlora(F)
   seatingFlora(F)
   cabanaFlora(F)
+  featureTreeFlora(F)
   entranceFlora(F)
   viewCutterFlora(F)
   diningFlora(F)

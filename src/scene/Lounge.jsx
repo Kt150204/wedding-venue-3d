@@ -2,10 +2,10 @@ import * as THREE from 'three'
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { G, M, glow, registerGlow } from '../three/materials'
-import { chandelierGeo, drapeGeo, lanternGeo, sideTableGeo, sofaGeo, speakerGeo, trussGeo } from '../three/assets'
-import { archXY, box, merge, rbox, tubeAlong, xf, safeNormals } from '../three/util'
-import { CABANA, CABANAS, DJ } from '../config/layout'
-import { Asset, WarmLight } from './common'
+import { chandelierGeo, drapeGeo, lanternGeo, sideTableGeo, sofaGeo, speakerGeo, treeGeo, trussGeo } from '../three/assets'
+import { archXY, box, cyl, merge, rbox, rng, tubeAlong, xf, safeNormals } from '../three/util'
+import { CABANA, CABANAS, DJ, FEATURE_TREES } from '../config/layout'
+import { Asset, FairyLights, WarmLight } from './common'
 
 /* ======================= Cabana ======================= */
 const CW = CABANA.width // 13 (local X, front width)
@@ -175,3 +175,75 @@ export function DJBooth() {
 }
 const SUBS = [{ p: [-4.6, 1, 0.6] }, { p: [4.6, 1, 0.6] }]
 const TOPS = [{ p: [-4.6, 3.2, 0.6] }, { p: [4.6, 3.2, 0.6] }]
+
+/* ======================= Tree highlights =======================
+   Lit feature trees (client sketch): canopy sprinkled with fairy lights, curtains of
+   hanging light strings and lanterns, in a round planter with a floral skirt.          */
+const TREE_S = 0.82
+function buildFeatureTree(seed, ry) {
+  const r = rng(seed)
+  const pts = []
+  // canopy sparkle: on the outer surface of the actual foliage, nudged out along the (radial) normals
+  const fol = treeGeo().foliage
+  const pos = fol.attributes.position, nrm = fol.attributes.normal
+  const c = Math.cos(ry), sn = Math.sin(ry)
+  for (let i = 0; i < 5000; i++) {
+    const k = Math.floor(r() * pos.count)
+    const x = (pos.getX(k) + nrm.getX(k) * 0.45) * TREE_S, y = (pos.getY(k) + nrm.getY(k) * 0.45) * TREE_S, z = (pos.getZ(k) + nrm.getZ(k) * 0.45) * TREE_S
+    pts.push(x * c + z * sn, y, -x * sn + z * c)
+  }
+  // hanging light curtains under the canopy
+  for (let i = 0; i < 60; i++) {
+    const a = r() * Math.PI * 2, rad = 2.2 + r() * 6
+    const x = Math.cos(a) * rad, z = Math.sin(a) * rad
+    const top = 15.5 * TREE_S, len = 3 + r() * 4.5
+    for (let y = top; y > top - len; y -= 0.32) pts.push(x, y, z)
+  }
+  // spiral round the trunk
+  for (let t = 0; t < 1; t += 0.004) {
+    const a = t * Math.PI * 2 * 9
+    const rad = (1.12 - t * 0.5) * TREE_S + 0.08
+    pts.push(Math.cos(a) * rad, 1.7 + t * 11 * TREE_S, Math.sin(a) * rad)
+  }
+  const lanterns = [], strings = []
+  for (let i = 0; i < 7; i++) {
+    const a = (i / 7) * Math.PI * 2 + r() * 0.4, rad = 3.6 + r() * 2.4
+    const y = 7.2 + r() * 2.6, top = 15 * TREE_S
+    lanterns.push({ p: [Math.cos(a) * rad, y, Math.sin(a) * rad] })
+    strings.push(xf(cyl(0.02, 0.02, top - y - 1.2, 4), { p: [Math.cos(a) * rad, (top + y + 1.2) / 2, Math.sin(a) * rad] }))
+  }
+  return { lights: new Float32Array(pts), lanterns, gold: merge(strings) }
+}
+const PLANTER = {
+  ivoryGloss: new THREE.LatheGeometry([[0, 0], [2.6, 0], [2.7, 0.1], [2.75, 1.3], [2.6, 1.35], [0, 1.35]].map(([x, y]) => new THREE.Vector2(x, y)), 40),
+  gold: xf(new THREE.TorusGeometry(2.72, 0.07, 6, 48), { p: [0, 1.34, 0], r: [Math.PI / 2, 0, 0] }),
+}
+
+export function featureTreeFlora(F) {
+  for (const t of FEATURE_TREES) {
+    for (let i = 0; i < 10; i++) {
+      const a = (i / 10) * Math.PI * 2
+      F.dome([t.x + Math.cos(a) * 2.2, 1.3, t.z + Math.sin(a) * 2.2], [0.8, 0.55, 0.8], 22, { size: [0.26, 0.38], leaves: 0.5 })
+    }
+  }
+}
+
+export function FeatureTrees() {
+  const trees = useMemo(() => FEATURE_TREES.map((t, i) => ({ ...t, g: buildFeatureTree(31 + i, i * 2.1) })), [])
+  const treeItems = useMemo(() => FEATURE_TREES.map((t, i) => ({ p: [t.x, 0, t.z], ry: i * 2.1, s: TREE_S })), [])
+  const planters = useMemo(() => FEATURE_TREES.map((t) => ({ p: [t.x, 0, t.z] })), [])
+  return (
+    <group name="tree-highlights">
+      <Asset geo={treeGeo()} items={treeItems} />
+      <Asset geo={PLANTER} items={planters} />
+      {trees.map((t, i) => (
+        <group key={i} position={[t.x, 0, t.z]}>
+          <FairyLights positions={t.g.lights} size={1.3} name={'tree-lights-' + i} />
+          <mesh geometry={t.g.gold} material={M.gold} />
+          <Asset geo={lanternGeo(1.2)} items={t.g.lanterns} castShadow={false} />
+          <WarmLight position={[0, 9, 0]} intensity={50} distance={22} flicker={0.3} />
+        </group>
+      ))}
+    </group>
+  )
+}

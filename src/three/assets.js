@@ -190,14 +190,14 @@ export const chiavariGeo = () =>
   once('chiavari', () => {
     const parts = []
     for (const x of [-0.58, 0.58]) {
-      parts.push(xf(cyl(0.045, 0.05, 1.5, 8), { p: [x, 0.75, 0.52] }))
-      parts.push(xf(cyl(0.045, 0.05, 3.05, 8), { p: [x, 1.52, -0.56], r: [-0.05, 0, 0] }))
-      parts.push(xf(cyl(0.028, 0.028, 1.08, 6), { p: [x, 0.55, -0.02], r: [Math.PI / 2, 0, 0] }))
+      parts.push(xf(cyl(0.045, 0.05, 1.5, 6, true), { p: [x, 0.75, 0.52] }))
+      parts.push(xf(cyl(0.045, 0.05, 3.05, 6, true), { p: [x, 1.52, -0.56], r: [-0.05, 0, 0] }))
+      parts.push(xf(cyl(0.028, 0.028, 1.08, 5, true), { p: [x, 0.55, -0.02], r: [Math.PI / 2, 0, 0] }))
     }
-    for (const z of [-0.54, 0.52]) parts.push(xf(cyl(0.028, 0.028, 1.16, 6), { p: [0, 0.55, z], r: [0, 0, Math.PI / 2] }))
+    for (const z of [-0.54, 0.52]) parts.push(xf(cyl(0.028, 0.028, 1.16, 5, true), { p: [0, 0.55, z], r: [0, 0, Math.PI / 2] }))
     parts.push(xf(rbox(1.3, 0.1, 1.24, 0.04), { p: [0, 1.46, 0] }))
-    for (const y of [2.95, 2.45, 1.95]) parts.push(xf(rbox(1.22, 0.1, 0.08, 0.03), { p: [0, y, -0.62] }))
-    for (const x of [-0.3, -0.1, 0.1, 0.3]) parts.push(xf(cyl(0.022, 0.022, 1.4, 6), { p: [x, 2.25, -0.62] }))
+    for (const y of [2.95, 2.45, 1.95]) parts.push(xf(box(1.22, 0.1, 0.08), { p: [0, y, -0.62] })) // thin rails: plain boxes keep the polycount low
+    for (const x of [-0.3, -0.1, 0.1, 0.3]) parts.push(xf(cyl(0.022, 0.022, 1.4, 5, true), { p: [x, 2.25, -0.62] }))
     const cushion = xf(rbox(1.22, 0.16, 1.15, 0.06), { p: [0, 1.58, 0.02] })
     return { gold: merge(parts), cushion }
   })
@@ -227,6 +227,78 @@ export const diningTableGeo = () =>
     const stand = lathe([[0, 0], [0.55, 0], [0.5, 0.08], [0.14, 0.25], [0.08, 1.2], [0.12, 1.9], [0.75, 2.05], [0.78, 2.12], [0, 2.12]], 20)
     xf(stand, { p: [0, 2.55, 0] })
     return { cloth, gold: merge([...chargers, stand]), plate: merge(plates), glass: merge(glasses) }
+  })
+
+/** A straight rod (cylinder) between two points. */
+function rod(a, b, r, seg = 6) {
+  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b)
+  const d = B.clone().sub(A)
+  const g = cyl(r, r, d.length(), seg)
+  g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()))
+  const m = A.add(B).multiplyScalar(0.5)
+  return g.translate(m.x, m.y, m.z)
+}
+
+/* ---------------- Square feature table (6 × 6 ft, 8 seats) ---------------- */
+export const squareTableGeo = () =>
+  once('squareTable', () => {
+    const W = 6
+    const cloth = merge([
+      xf(rbox(W, 0.1, W, 0.04), { p: [0, 2.5, 0] }),
+      // pleated skirt: slightly flared box shell
+      xf(new THREE.CylinderGeometry(W * 0.707, W * 0.74, 2.45, 4, 1, true).rotateY(Math.PI / 4), { p: [0, 1.25, 0] }),
+    ])
+    const chargers = [], plates = [], glasses = []
+    for (const [x, z, a] of [[-1.4, -2.35, 0], [1.4, -2.35, 0], [-1.4, 2.35, 0], [1.4, 2.35, 0], [-2.35, -1.4, 1], [-2.35, 1.4, 1], [2.35, -1.4, 1], [2.35, 1.4, 1]]) {
+      chargers.push(xf(cyl(0.52, 0.52, 0.03, 24), { p: [x, 2.57, z] }))
+      plates.push(xf(cyl(0.4, 0.34, 0.05, 20), { p: [x, 2.61, z] }))
+      const gx = a ? x * 0.78 : x + 0.5, gz = a ? z + 0.5 : z * 0.78
+      glasses.push(xf(lathe([[0, 0], [0.12, 0], [0.02, 0.05], [0.02, 0.32], [0.14, 0.42], [0.16, 0.62], [0.15, 0.7]], 10), { p: [gx, 2.56, gz] }))
+    }
+    const runner = xf(box(W - 2.6, 0.02, 1.1), { p: [0, 2.56, 0] })
+    const stand = lathe([[0, 0], [0.55, 0], [0.5, 0.08], [0.14, 0.25], [0.08, 1.2], [0.12, 1.9], [0.75, 2.05], [0.78, 2.12], [0, 2.12]], 20)
+    xf(stand, { p: [0, 2.55, 0] })
+    const trim = merge([-1, 1].flatMap((s) => [xf(box(W + 0.04, 0.06, 0.06), { p: [0, 2.47, s * (W / 2 + 0.01)] }), xf(box(0.06, 0.06, W + 0.04), { p: [s * (W / 2 + 0.01), 2.47, 0] })]))
+    return { cloth, gold: merge([...chargers, stand, trim, runner]), plate: merge(plates), glass: merge(glasses) }
+  })
+
+/* ---------------- Standing cocktail tables (catalogue: 2 ft top × 3.5 ft high) ----------------
+   "Gold Black": black glass top on gold rods that pinch through a mid collar onto a gold disc base.
+   "Golden Pipes": white marble top on a hyperboloid of straight gold wire rods.                    */
+export const cocktailBlackGeo = () =>
+  once('cocktailBlack', () => {
+    const H = 3.5, R = 1.0
+    const gold = [
+      xf(cyl(0.78, 0.82, 0.06, 32), { p: [0, 0.03, 0] }),
+      xf(new THREE.TorusGeometry(0.2, 0.05, 8, 20), { p: [0, H * 0.48, 0], r: [Math.PI / 2, 0, 0] }),
+      xf(cyl(0.21, 0.21, 0.22, 16), { p: [0, H * 0.48, 0] }),
+      xf(new THREE.TorusGeometry(R, 0.035, 6, 40), { p: [0, H - 0.04, 0], r: [Math.PI / 2, 0, 0] }),
+      xf(new THREE.TorusGeometry(0.62, 0.03, 6, 32), { p: [0, H - 0.1, 0], r: [Math.PI / 2, 0, 0] }),
+    ]
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2
+      const lo = [Math.cos(a) * 0.6, 0.06, Math.sin(a) * 0.6]
+      const mid = [Math.cos(a) * 0.19, H * 0.48, Math.sin(a) * 0.19]
+      const hi = [Math.cos(a) * 0.62, H - 0.1, Math.sin(a) * 0.62]
+      gold.push(rod(lo, mid, 0.03), rod(mid, hi, 0.03))
+    }
+    const top = xf(cyl(R, R, 0.06, 40), { p: [0, H - 0.03, 0] })
+    return { gold: merge(gold), blackGloss: top }
+  })
+export const cocktailPipesGeo = () =>
+  once('cocktailPipes', () => {
+    const H = 3.5, R = 1.0, rr = 0.72, N = 16, twist = 2.3
+    const gold = [
+      xf(new THREE.TorusGeometry(rr, 0.04, 6, 36), { p: [0, 0.04, 0], r: [Math.PI / 2, 0, 0] }),
+      xf(new THREE.TorusGeometry(rr, 0.035, 6, 36), { p: [0, H - 0.12, 0], r: [Math.PI / 2, 0, 0] }),
+      xf(new THREE.TorusGeometry(R + 0.01, 0.03, 6, 40), { p: [0, H - 0.04, 0], r: [Math.PI / 2, 0, 0] }),
+    ]
+    for (let i = 0; i < N; i++) {
+      const a = (i / N) * Math.PI * 2
+      gold.push(rod([Math.cos(a) * rr, 0.04, Math.sin(a) * rr], [Math.cos(a + twist) * rr, H - 0.12, Math.sin(a + twist) * rr], 0.018, 5))
+    }
+    const top = xf(cyl(R, R, 0.08, 40), { p: [0, H - 0.04, 0] })
+    return { gold: merge(gold), marble: top }
   })
 
 /* ---------------- Chafing dish ---------------- */

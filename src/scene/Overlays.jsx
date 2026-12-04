@@ -21,7 +21,7 @@ function Dim({ a, b, label, ok, tick = [0, 0, 1] }) {
   )
 }
 
-const LABEL_Y = { stage: 24, cradle: 17, seating: 6, cabanas: 15, dj: 13, entrance: 19, viewcutter: 19, dining: 7, buffet: 7, kitchen: 18 }
+const LABEL_Y = { stage: 24, cradle: 17, seating: 6, cabanas: 15, dj: 13, entrance: 19, pathway: 8, viewcutter: 19, dining: 7, buffet: 7, kitchen: 18 }
 
 export function Labels() {
   const labels = useStore((s) => s.labels)
@@ -45,7 +45,7 @@ export function Labels() {
       <Dim a={[KITCHEN.length / 2 + 2, 12.5, KITCHEN.zWall]} b={[KITCHEN.length / 2 + 2, 12.5, KITCHEN.zWall + KITCHEN.depth]} label="20 ft" ok tick={[1, 0, 0]} />
       {/* estimated */}
       <Dim a={[-13, 0.5, VIEW_CUTTER.z + 3.5]} b={[13, 0.5, VIEW_CUTTER.z + 3.5]} label="≈ 26 ft" />
-      <Dim a={[-47.5, 0.5, COUNTER.zFront + 4]} b={[47.5, 0.5, COUNTER.zFront + 4]} label="≈ 95 ft" />
+      <Dim a={[COUNTER.xLeft - 1.5, 0.5, COUNTER.zFront + 4]} b={[COUNTER.xRight + 1.5, 0.5, COUNTER.zFront + 4]} label={`≈ ${Math.round(COUNTER.xRight - COUNTER.xLeft + 3)} ft`} />
       {SECTIONS.map((s) => (
         <Html key={s.id} position={[s.center[0], LABEL_Y[s.id] ?? 8, s.center[1]]} center zIndexRange={[30, 0]}>
           <button className="sec-tag" onClick={() => select(s.id)}>

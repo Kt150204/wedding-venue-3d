@@ -184,7 +184,7 @@ export function HUD() {
 }
 
 /* ---------------- Section chips ---------------- */
-const CHIPS = [{ id: 'aerial', short: 'Overview' }, ...['stage', 'cradle', 'seating', 'cabanas', 'entrance', 'viewcutter', 'dining', 'buffet', 'dj', 'kitchen'].map((id) => SECTION_BY_ID[id])]
+const CHIPS = [{ id: 'aerial', short: 'Overview' }, ...['stage', 'cradle', 'seating', 'cabanas', 'dj', 'viewcutter', 'dining', 'buffet', 'entrance', 'pathway', 'kitchen'].map((id) => SECTION_BY_ID[id])]
 function SectionBar() {
   const selected = useStore((s) => s.selected)
   const select = useStore((s) => s.select)
@@ -471,14 +471,16 @@ function About({ onClose }) {
               <tr><td>Lounge sofas</td><td>Curved bouclé, ≈ 8.5 × 3.4 ft <span className="badge est">Estimated</span></td></tr>
               <tr><td>Cabanas</td><td>≈ 13 × 12 ft <span className="badge est">Estimated</span></td></tr>
               <tr><td>View cutter</td><td>≈ 26 × 16 ft <span className="badge est">Estimated</span></td></tr>
-              <tr><td>Dining tables</td><td>≈ 6 ft round <span className="badge est">Estimated</span></td></tr>
-              <tr><td>Buffet counter</td><td>≈ 95 ft front, 3 ft deep <span className="badge est">Estimated</span></td></tr>
+              <tr><td>Standing cocktail tables</td><td>2 × 3.5 ft (10) <span className="badge ok">From catalogue</span></td></tr>
+              <tr><td>Dining tables</td><td>≈ 6 ft round (10), 6 × 6 ft square (1) <span className="badge est">Estimated</span></td></tr>
+              <tr><td>Food counters (U)</td><td>≈ 107 ft west run + 2 × 75 ft arms, 3 ft deep <span className="badge est">Estimated</span></td></tr>
             </tbody>
           </table>
           <p className="muted">
             Cradle stage orientation: the plan draws it as 20 ft across × 24 ft tall while labelling it 24 ft (W) × 20 ft (D); it is modelled facing
-            the guests (toward the centre) so both readings hold. Chair count (46) and exact spacing are estimates. The decor plan is laid
-            along the lawn with the stage at the east end and the buffet in front of the kitchen screen wall; the master plan is marked
+            the guests (toward the centre) so both readings hold. Furniture counts follow the client layout sketch (18 sofas, 30 chairs,
+            11 dining tables, 10 standing tables); exact spacing is estimated. The decor plan is laid along the lawn with the stage at the east
+            end and the food counters wrapping the dining area in front of the kitchen screen wall; the master plan is marked
             N.T.S., so its written dimensions are used. Surrounding buildings are context only (approximate footprints, estimated heights).
           </p>
         </div>

@@ -1,14 +1,14 @@
 import * as THREE from 'three'
 import { useMemo } from 'react'
 import { G, M } from '../three/materials'
-import { beadCurtainTexture, peacockTexture, signTexture } from '../three/textures'
+import { peacockBeadMask, signTexture } from '../three/textures'
 import { columnGeo, lanternGeo } from '../three/assets'
-import { box, cyl, merge, rbox, swagPoints, tubeAlong, xf } from '../three/util'
-import { ENTRANCE, VIEW_CUTTER } from '../config/layout'
-import { Asset, WarmLight } from './common'
+import { box, cyl, merge, rbox, rng, swagPoints, tubeAlong, xf } from '../three/util'
+import { ENTRANCE, ENTRANCES, VIEW_CUTTER } from '../config/layout'
+import { Asset, Inst, WarmLight } from './common'
 
-/* ======================= Entrance arch =======================
-   Local frame: origin at the arch centre on the ground, +Z = into the venue. */
+/* ======================= Entrance arches (main + inner) =======================
+   Local frame: origin at the arch centre on the ground, +Z = direction guests walk. */
 const OPEN = ENTRANCE.opening // 14
 const AR = OPEN / 2 // arch radius
 const SPRING = 9 // springing height of the arch
@@ -53,7 +53,7 @@ function buildEntrance() {
 }
 
 export function entranceFlora(F) {
-  F.frame([ENTRANCE.x, 0, ENTRANCE.z], ENTRANCE.rotY, () => {
+  for (const E of ENTRANCES) F.frame([E.x, 0, E.z], E.rotY, () => {
     F.garland(archPts(AR + 0.2, 40), 1100, 1.6, { up: 0.15, size: [0.42, 0.64], leaves: 0.3 })
     // fringe of jasmine & rose strings inside the arch
     for (let i = 1; i < 26; i++) {
@@ -74,22 +74,24 @@ export function entranceFlora(F) {
 export function Entrance() {
   const g = useMemo(buildEntrance, [])
   const sign = useMemo(() => new THREE.MeshStandardMaterial({ map: signTexture('Welcome', 'to the celebration'), roughness: 0.6 }), [])
-  return (
-    <group name="entrance" position={[ENTRANCE.x, 0, ENTRANCE.z]} rotation-y={ENTRANCE.rotY}>
+  return ENTRANCES.map((E) => (
+    <group key={E.id} name={'entrance-' + E.id} position={[E.x, 0, E.z]} rotation-y={E.rotY}>
       <mesh geometry={g.floor} material={M.floor} receiveShadow castShadow />
       <mesh geometry={g.led} material={G.warm} />
       <mesh geometry={g.gold} material={M.gold} castShadow />
       <Asset geo={columnGeo(SPRING, 0.55)} items={ARCH_COLS} />
-      <group position={[-6.2, 0.35, 8.5]} rotation-y={0.5}>
-        <mesh geometry={g.easel} material={M.gold} castShadow />
-        <mesh position={[0, 3.5, 0.42]} rotation-x={-0.12} material={sign} castShadow>
-          <boxGeometry args={[2.6, 3.25, 0.08]} />
-        </mesh>
-      </group>
+      {E.sign && (
+        <group position={[-6.2, 0.35, 8.5]} rotation-y={0.5}>
+          <mesh geometry={g.easel} material={M.gold} castShadow />
+          <mesh position={[0, 3.5, 0.42]} rotation-x={-0.12} material={sign} castShadow>
+            <boxGeometry args={[2.6, 3.25, 0.08]} />
+          </mesh>
+        </group>
+      )}
       <Asset geo={lanternGeo(2.2)} items={ENT_LANTERNS} />
       <WarmLight position={[0, 12, 6]} intensity={110} distance={32} />
     </group>
-  )
+  ))
 }
 const ARCH_COLS = [{ p: [-AR, 0.35, 0] }, { p: [AR, 0.35, 0] }]
 const ENT_LANTERNS = [{ p: [-3.6, 0.35, 8.2] }, { p: [3.6, 0.35, 8.2] }]
@@ -142,16 +144,43 @@ export function viewCutterFlora(F) {
   })
 }
 
+/* Bead strings: one gold string every ~3 in; beads present where the peacock pattern says so. */
+const BEAD_X0 = -VW / 2 + 0.8, BEAD_X1 = VW / 2 - 0.8
+const STRINGS = 95
+const PITCH = 0.19
+const Y_TOP = VH - 0.5, Y_BOT = 0.62 // strings
+const P_TOP = VH - 2.5, P_BOT = 0.7 // pattern
+function buildBeads() {
+  const mask = peacockBeadMask()
+  const r = rng(5)
+  const gold = [], accent = [], strings = []
+  for (let i = 0; i < STRINGS; i++) {
+    const x = BEAD_X0 + ((BEAD_X1 - BEAD_X0) * i) / (STRINGS - 1)
+    strings.push(xf(cyl(0.009, 0.009, Y_TOP - Y_BOT, 3), { p: [x, (Y_TOP + Y_BOT) / 2, 0] }))
+    for (let y = Y_BOT + 0.1 + (i % 2) * PITCH * 0.5; y < Y_TOP - 0.1; y += PITCH) {
+      const m = y > P_TOP ? 0 : mask((x - BEAD_X0) / (BEAD_X1 - BEAD_X0), (P_TOP - y) / (P_TOP - P_BOT))
+      const it = { p: [x, y, 0], ry: r() * 3, rx: r() * 3 }
+      if (m === 1) gold.push(it)
+      else if (m === 2) accent.push(it)
+      else if (r() < 0.03) gold.push(it)
+    }
+  }
+  return { gold, accent, strings: merge(strings) }
+}
+const BEAD = new THREE.OctahedronGeometry(0.11, 0) // faceted bead, 8 faces
+// beads catch the light a touch more than the bare strings so the pattern reads from a distance
+const BEAD_MAT = M.gold.clone()
+BEAD_MAT.color.set('#e9c46a')
+BEAD_MAT.emissive.set('#7a5414')
+BEAD_MAT.emissiveIntensity = 0.45
+BEAD_MAT.roughness = 0.22
+
 export function ViewCutter() {
   const g = useMemo(buildViewCutter, [])
-  const mats = useMemo(() => {
-    const bead = beadCurtainTexture().clone()
-    bead.repeat.set(VW / 5, (VH - 1.5) / 5)
-    bead.needsUpdate = true
-    const curtain = new THREE.MeshStandardMaterial({ map: bead, alphaMap: null, transparent: true, side: THREE.DoubleSide, roughness: 0.3, metalness: 0.4, depthWrite: false, emissive: '#ffe9b8', emissiveIntensity: 0.12 })
-    const pc = peacockTexture()
-    const peacock = new THREE.MeshStandardMaterial({ map: pc, alphaTest: 0.3, side: THREE.DoubleSide, metalness: 0.75, roughness: 0.3, emissiveMap: pc, emissive: '#ffe2a0', emissiveIntensity: 0.18 })
-    return { curtain, peacock }
+  const beads = useMemo(() => {
+    const b = buildBeads()
+    if (import.meta.env.DEV) console.info(`[venue] view-cutter beads: ${b.gold.length + b.accent.length}`)
+    return b
   }, [])
   return (
     <group name="view-cutter" position={[VIEW_CUTTER.x, 0, VIEW_CUTTER.z]}>
@@ -159,13 +188,12 @@ export function ViewCutter() {
       <mesh geometry={g.frame} material={M.gold} castShadow />
       <mesh geometry={g.fabric} material={M.magenta} castShadow />
       <mesh geometry={g.gold} material={M.gold} />
-      <mesh position={[0, (VH - 0.4) / 2 + 0.5, 0]} material={mats.curtain}>
-        <planeGeometry args={[VW - 1, VH - 1.4]} />
-      </mesh>
-      <mesh position={[0, 6.9, 0.06]} material={mats.peacock} castShadow>
-        <planeGeometry args={[13, 13]} />
-      </mesh>
+      <mesh geometry={beads.strings} material={M.goldDark} />
+      <Inst name="beads-gold" geometry={BEAD} material={BEAD_MAT} items={beads.gold} />
+      <Inst name="beads-accent" geometry={BEAD} material={M.goldDark} items={beads.accent} />
       <Asset geo={lanternGeo(1.6)} items={g.lanterns} />
+      <WarmLight position={[0, 9, 6]} intensity={60} distance={22} />
+      <WarmLight position={[0, 9, -6]} intensity={60} distance={22} />
     </group>
   )
 }

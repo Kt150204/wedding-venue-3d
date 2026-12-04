@@ -50,26 +50,57 @@ export const VENUE_D = VENUE.zMax - VENUE.zMin
 export const KITCHEN = { x: 0, zWall: 199.3, depth: 20, length: 60, wallLength: 80, wallHeight: 15, shedHeight: 12 }
 
 export const STAGE = { z: -52, width: 60, depth: 12, height: 3, sideDepth: 7, arcChord: 44 }
-export const CRADLE = { x: -50, z: -19, width: 24, depth: 20, height: 2.25, rotY: Math.PI / 2 } // faces +X (toward guests)
-export const SOFA_ROWS = [-28.5, -21.25, -14]
-export const SOFA_X = [-19.5, -7.5, 7.5, 19.5]
-export const SOFA_TABLE_X = [-13.5, 13.5]
-export const CHAIR_ARC = { cx: 0, cz: -46, radii: [40, 43, 46], perSide: [7, 8, 8], pitch: 2.3, aisle: 3.5 }
+// cradle sits level with the chair block on the north side (client sketch, rev. 2)
+export const CRADLE = { x: -50, z: 18, width: 24, depth: 20, height: 2.25, rotY: Math.PI / 2 } // faces +X (toward guests)
+
+/* Guest seating (client sketch, rev. 2): 18 curved sofas on three arcs around the stage,
+   then three straight rows of 5 chairs per side, then 3 round tables per side. */
+export const SOFA_ARC = { cz: -58, radii: [36, 45, 54], perSide: 3, aisle: 5, pitch: 11.1 }
+export const CHAIR_ROWS = { z: [6, 10.5, 15], x: [9.5, 12.5, 15.5, 18.5, 21.5] } // per side (mirrored)
+
 export const CABANAS = [
-  { id: 'cabanaA', x: 53, z: -26 },
-  { id: 'cabanaB', x: 53, z: 3 },
+  { id: 'cabanaA', x: 56, z: 2 },
+  { id: 'cabanaB', x: 56, z: 34 },
 ]
 export const CABANA = { width: 13, depth: 12, rotY: -Math.PI / 2 } // faces -X (into venue)
-export const DJ = { x: 55.5, z: -11.5, width: 12, depth: 7, rotY: -Math.PI / 2 }
-export const ENTRANCE = { x: 63, z: 100, opening: 14, rotY: -Math.PI / 2, gap: [91, 109] }
-export const RUNNER = { x0: 15, x1: 55, z: 100, width: 6 }
-export const VIEW_CUTTER = { x: 0, z: 95, width: 26, height: 16 }
-export const DINING = [
-  { x: -26, z: 138 },
-  { x: 0, z: 140 },
-  { x: 24, z: 138 },
+// DJ moved beside the stage (north side), facing the guests
+export const DJ = { x: -54, z: -47, width: 12, depth: 7, rotY: 0.35 }
+// lit "tree highlights" (client sketch): beside the stage and after the cabanas, south side
+export const FEATURE_TREES = [
+  { x: 54, z: -44 },
+  { x: 57, z: 58 },
 ]
-export const COUNTER = { zFront: 191, xHalf: 46, zArm: 178, depth: 3, height: 3 }
+
+// Main entrance arch near the SW corner (hedge gap); a lantern-lined pathway runs along the south edge
+// to the inner arch, which opens onto the runner leading to the view cutter. Both arches face -Z (direction of travel).
+export const ENTRANCES = [
+  { id: 'inner', x: 55.5, z: 108, rotY: Math.PI, sign: false },
+  { id: 'main', x: 55.5, z: 210, rotY: Math.PI, sign: true },
+]
+export const ENTRANCE = { ...ENTRANCES[0], opening: 14 }
+/** Hedge gap on the slanted west edge, from the SW corner (guests arrive from the SW). */
+export const ENTRANCE_GAP = 24 // ft along the west edge
+export const RUNNER = { x0: 15, x1: 50, z: 100, width: 6 } // inner entrance -> view cutter
+export const PATHWAY = { x: 55.5, z0: 113, z1: 199.5, width: 7 } // along the south edge, between the arches
+
+export const VIEW_CUTTER = { x: 0, z: 95, width: 26, height: 16 }
+
+// Round tables (6 ft, 8 seats): 3 per side behind the chairs + 4 in the dining area
+export const DINING = [
+  { x: -17, z: 38 }, { x: -35, z: 38 }, { x: -26, z: 52 },
+  { x: 17, z: 38 }, { x: 35, z: 38 }, { x: 26, z: 52 },
+  { x: -41, z: 128 }, { x: -25, z: 146 }, { x: 27, z: 128 }, { x: 11, z: 146 },
+]
+export const SQUARE_TABLES = [{ x: -7, z: 130 }]
+/** Standing cocktail tables (2 ft × 3.5 ft) — the green dots of the sketch. */
+export const COCKTAIL = [
+  { x: -52.5, z: 128 }, { x: -52.5, z: 152 },
+  { x: -50, z: 183 }, { x: -33, z: 183 }, { x: -16, z: 183 }, { x: 1, z: 183 }, { x: 18, z: 183 }, { x: 35, z: 183 },
+  { x: 37.5, z: 129 }, { x: 37.5, z: 152 },
+].map((t, i) => ({ ...t, type: i % 2 ? 'pipes' : 'black' }))
+
+// U-shaped food counters wrapping the dining area (north arm, west run, south arm)
+export const COUNTER = { zFront: 191, xLeft: -60, xRight: 44, zArm: 115, depth: 3, height: 3 }
 
 /* ---------------- Sections (tap targets, info panel, camera) ----------------
    view: target [x,y,z], az (radians, 0 = camera on +Z side looking toward -Z),
@@ -94,104 +125,121 @@ export const SECTIONS = [
     id: 'cradle',
     name: 'Cradle Stage',
     short: 'Cradle',
-    center: [-49, -19], size: [23, 27], height: 16,
-    desc: 'An elevated cradle (jhoola) stage on the left lawn. A gilded swing seat hangs beneath a floral canopy with tied-back ivory drapes, a crystal chandelier and a curtain of warm string lights.',
+    center: [-49, 18], size: [23, 27], height: 16,
+    desc: 'An elevated cradle (jhoola) stage on the north lawn, level with the chair block. A gilded swing seat hangs beneath a floral canopy with tied-back ivory drapes, a crystal chandelier and a curtain of warm string lights.',
     dims: [
       { k: 'Platform width', v: '24 ft', ok: true },
       { k: 'Platform depth', v: '20 ft', ok: true },
       { k: 'Platform height', v: '≈ 2.25 ft', ok: false },
       { k: 'Canopy height', v: '≈ 13 ft above platform', ok: false },
     ],
-    view: { target: [-50, 6, -19], az: 1.05, polar: 1.15, radius: 16 },
+    view: { target: [-50, 6, 18], az: 1.05, polar: 1.15, radius: 16 },
   },
   {
     id: 'seating',
     name: 'Guest Seating',
     short: 'Seating',
-    center: [0, -14], size: [46, 34], height: 4,
-    desc: 'Three rows of four curved cream bouclé lounge sofas (12 total) with matching throw pillows and gold side tables, followed by three curved rows of sash-dressed ceremony chairs, all facing the main stage with a central aisle.',
+    center: [0, 10], size: [74, 80], height: 4,
+    desc: 'Eighteen curved cream bouclé sofas on three arcs around the stage (with gold side tables), then three straight rows of sash-dressed chairs on each side and three round tables per side behind them, all facing the main stage with a wide central aisle.',
     dims: [
-      { k: 'Sofas', v: '3 rows × 4 = 12', ok: true },
-      { k: 'Chair rows', v: '3 rows (46 chairs)', ok: true },
+      { k: 'Curved sofas', v: '3 arcs × 6 = 18', ok: true },
+      { k: 'Chairs', v: '3 rows × 5 per side = 30', ok: true },
+      { k: 'Round tables', v: '3 per side = 6', ok: true },
       { k: 'Sofa', v: 'Curved bouclé, ≈ 8.5 × 3.4 ft', ok: false },
-      { k: 'Centre aisle', v: '≈ 6.5 ft', ok: false },
+      { k: 'Centre aisle', v: '≈ 10 ft', ok: false },
     ],
-    view: { target: [0, 2, -17], az: 0.8, polar: 0.82, radius: 24 },
+    view: { target: [0, 2, 4], az: 0.7, polar: 0.85, radius: 34 },
   },
   {
     id: 'cabanas',
-    name: 'Luxury Cabanas',
+    name: 'Activity Cabanas',
     short: 'Cabanas',
-    center: [53, -11.5], size: [13, 43], height: 13,
-    desc: 'Two private lounge cabanas along the south edge with gilded posts, floral crowns, sheer champagne drapes, chandeliers, plush sofas and glowing lanterns. A DJ console with a lighting truss sits between them.',
+    center: [56, 18], size: [13, 45], height: 13,
+    desc: 'Two activity cabanas along the south edge with gilded posts, floral crowns, sheer champagne drapes, chandeliers, plush sofas and glowing lanterns. Two lit feature trees ("tree highlights") stand on the same side — one beside the stage, one past the cabanas.',
     dims: [
       { k: 'Cabanas', v: '2', ok: true },
+      { k: 'Tree highlights', v: '2', ok: true },
       { k: 'Footprint (each)', v: '≈ 13 × 12 ft', ok: false },
       { k: 'Height', v: '≈ 12 ft to floral crown', ok: false },
     ],
-    view: { target: [52, 5, -11.5], az: -1.25, polar: 1.12, radius: 23 },
+    view: { target: [53, 5, 14], az: -1.2, polar: 1.12, radius: 30 },
   },
   {
     id: 'dj',
     name: 'DJ Console',
     short: 'DJ',
-    center: [55.5, -11.5], size: [7, 12], height: 12,
-    desc: 'DJ console between the cabanas with a silver box truss, moving-head lights and speaker stacks.',
+    center: [-54, -47], size: [13, 9], height: 12,
+    desc: 'DJ console beside the main stage (north side), angled toward the guests, with a silver box truss, moving-head lights and speaker stacks.',
     dims: [
       { k: 'Footprint', v: '≈ 12 × 7 ft', ok: false },
       { k: 'Truss height', v: '≈ 11 ft', ok: false },
     ],
-    view: { target: [54, 5, -11.5], az: -1.4, polar: 1.2, radius: 10 },
+    view: { target: [-53, 5, -46], az: 0.2, polar: 1.2, radius: 14 },
   },
   {
     id: 'entrance',
-    name: 'Entrance Arch',
+    name: 'Inner Entrance',
     short: 'Entrance',
-    center: [62, 100], size: [12, 22], height: 17,
-    desc: 'The welcome entrance on the south edge of the lawn (bus-parking side), facing into the venue. A dense floral arch with hanging jasmine-and-rose strings, floral urns on gilded pedestals and an ivory aisle runner lined with lanterns.',
+    center: [55.5, 105], size: [20, 16], height: 17,
+    desc: 'The floral arch where the entrance pathway opens into the ceremony lawn, beside the view cutter. A dense floral arch with hanging jasmine-and-rose strings and floral urns; an ivory runner lined with lanterns leads guests toward the peacock view cutter.',
     dims: [
       { k: 'Arch opening', v: '≈ 14 ft wide', ok: false },
       { k: 'Arch height', v: '≈ 16 ft', ok: false },
-      { k: 'Orientation', v: 'Facing into the lawn', ok: true },
+      { k: 'Position', v: 'End of the entrance pathway', ok: true },
     ],
-    view: { target: [60, 7, 100], az: -1.2, polar: 1.25, radius: 15 },
+    view: { target: [55.5, 7, 104], az: -2.55, polar: 1.25, radius: 17 },
+  },
+  {
+    id: 'pathway',
+    name: 'Entrance Pathway',
+    short: 'Pathway',
+    center: [55.5, 160], size: [20, 112], height: 17,
+    desc: 'Guests arrive at the main floral arch at the south-west corner and walk a lantern-lined ivory pathway along the south edge, behind the food counters, to the inner entrance at the view cutter.',
+    dims: [
+      { k: 'Pathway length', v: '≈ 95 ft', ok: false },
+      { k: 'Pathway width', v: '≈ 7 ft', ok: false },
+      { k: 'Main arch', v: '≈ 14 ft opening', ok: false },
+    ],
+    view: { target: [55.5, 4, 165], az: -2.8, polar: 1.12, radius: 44 },
   },
   {
     id: 'viewcutter',
-    name: 'View Cutter',
+    name: 'Peacock View Cutter',
     short: 'View Cutter',
     center: [0, 95], size: [28, 3], height: 17,
-    desc: 'A photo-worthy view-cutter screen separating the ceremony from dining: twin golden peacocks forming a heart on a pearl-and-gold bead curtain, crowned with marigold and magenta torans and hanging lanterns.',
+    desc: 'A string-curtain view cutter separating the ceremony from dining: thousands of gold beads on hanging strings form twin peacocks facing each other, their tails flowing to a beaded base around a heart-shaped opening. Crowned with marigold and magenta torans, white floral pillars and hanging lanterns.',
     dims: [
       { k: 'Width', v: '≈ 26 ft', ok: false },
       { k: 'Height', v: '≈ 16 ft', ok: false },
     ],
-    view: { target: [0, 8, 95], az: 0.1, polar: 1.32, radius: 15 },
+    view: { target: [0, 7.5, 95], az: Math.PI - 0.12, polar: 1.4, radius: 15, azPortrait: Math.PI, radiusPortrait: 17 },
   },
   {
     id: 'dining',
-    name: 'Dining Tables',
+    name: 'Dining Area',
     short: 'Dining',
-    center: [-1, 139], size: [62, 12], height: 6,
-    desc: 'Three round dining tables in ivory linen with gold chargers, glassware, raised floral centrepieces and gold chiavari chairs.',
+    center: [-8, 151], size: [100, 70], height: 6,
+    desc: 'Inside the U of food counters: four round dining tables and a square feature table in ivory linen with gold chargers, glassware and raised floral centrepieces, plus ten gold standing cocktail tables lining the counters.',
     dims: [
-      { k: 'Tables', v: '3 round', ok: true },
-      { k: 'Table diameter', v: '≈ 6 ft (8 seats each)', ok: false },
+      { k: 'Round tables', v: '4', ok: true },
+      { k: 'Square table', v: '1', ok: true },
+      { k: 'Standing tables', v: '10 · 2 × 3.5 ft', ok: true },
+      { k: 'Round table', v: '≈ 6 ft (8 seats)', ok: false },
     ],
-    view: { target: [0, 2, 139], az: 0.3, polar: 1.05, radius: 22 },
+    view: { target: [-8, 2, 152], az: 0.15, polar: 0.95, radius: 46 },
   },
   {
     id: 'buffet',
-    name: 'Buffet Counter (U-shape)',
+    name: 'Food Counters (U-shape)',
     short: 'Buffet',
-    center: [0, 185.5], size: [96, 16], height: 6,
-    desc: 'A U-shaped buffet with backlit gold fluted fascia, marble tops, silver chafing dishes, lanterns, plate stations, a long floral centrepiece and potted palms at each end.',
+    center: [-8, 191], size: [108, 6], height: 6,
+    desc: 'A large U of food counters wrapping the dining area — along the north side, across the west end in front of the kitchen screen wall, and along the south side — with backlit gold fluted fascia, marble tops, silver chafing dishes, lanterns and potted palms.',
     dims: [
-      { k: 'Front run', v: '≈ 95 ft', ok: false },
-      { k: 'Return arms', v: '≈ 12 ft each', ok: false },
+      { k: 'West run', v: '≈ 107 ft', ok: false },
+      { k: 'Side runs', v: '≈ 75 ft each', ok: false },
       { k: 'Counter', v: '≈ 3 ft deep × 3 ft high', ok: false },
     ],
-    view: { target: [0, 4, 187], az: Math.PI - 0.38, polar: 1.08, radius: 34 },
+    view: { target: [-8, 3, 165], az: 0.35, polar: 0.82, radius: 62 },
   },
   {
     id: 'kitchen',
@@ -221,5 +269,5 @@ export const VIEWS = {
   intro: { target: [0, 2, 80], az: 0.95, polar: 0.98, radius: 140, azPortrait: 0.45, radiusPortrait: 88 },
 }
 /** Ground-level walkthrough start: standing behind the chairs looking at the stage. */
-export const WALK_START = { pos: [0, 5.5, 8], look: [0, 6, -46] }
+export const WALK_START = { pos: [0, 5.5, 26], look: [0, 6, -46] }
 export const EYE = 5.5

@@ -16,11 +16,12 @@ The decor sits on the Party Lawn from the master plan (*AR_CON_MASTER PLAN LVL-R
 - The existing **kitchen shed** (20 × 60 ft) and its **15 ft screen wall** stand at the west end.
 - The convention hall, lobby, lotus pond, driveways and bus parking are shown around the lawn as plain context blocks. Their footprints are approximate and their heights are estimated.
 
-The decor reference was drawn portrait, with the stage at the top and the 60 ft stage spanning about half the width. That matches the lawn's 136 ft short side, so the decor runs along the lawn's length:
+The decor reference was drawn portrait, with the stage at the top and the 60 ft stage spanning about half the width. That matches the lawn's 136 ft short side, so the decor runs along the lawn's length. The layout follows the client's hand-drawn sketch (rev. 2):
 
-- **Main stage** at the east end.
-- **Buffet** at the west end, in front of the kitchen screen wall, for the shortest service run.
-- **Entrance** on the south edge, from the bus-parking side, facing into the lawn. This is "right side, facing left" in the decor drawing.
+- **Ceremony half (east):** main stage, with the DJ beside it on the north side, then sofas on three arcs, three straight rows of chairs, and three round tables per side. The cradle stage is on the north side; two activity cabanas and two lit "tree highlights" are on the south side.
+- **Peacock view cutter** across the middle of the lawn.
+- **Dining half (west):** a large U of food counters wraps four round tables, a square feature table and ten standing cocktail tables (the green dots in the sketch), in front of the kitchen screen wall.
+- **Arrival:** guests enter through a gap in the hedge at the south-west corner and pass the main floral arch. A lantern-lined pathway then runs along the south edge, behind the food counters, to an inner arch beside the view cutter. From there a runner leads to the view cutter.
 
 The **Top** view shows north-up on computers, matching the master plan, and stage-up on phones, matching the decor drawing.
 
@@ -30,16 +31,18 @@ The **Top** view shows north-up on computers, matching the master plan, and stag
 |---|---|
 | Main curve stage | 60 × 12 ft curved platform with a radiating staircase, a flute and twin-peacock-feather backdrop, two LED screens, gold slat panels, candle pillars and colonnade wings |
 | Cradle stage | 24 × 20 ft raised platform with a hanging gilded swing, floral canopy, drapes, chandelier and string-light curtain |
-| Guest seating | 3 rows × 4 curved cream bouclé sofas (the client's sofa design: one curved seat, drum arms, 4 matching pillows, gold bun feet) with side tables, then 3 curved rows of sash chairs (46) |
-| Cabanas + DJ | 2 draped cabanas with sofas and chandeliers; DJ console with truss, moving heads and speakers in between |
-| Entrance | Floral arch facing into the venue, jasmine and rose strings, urns, a welcome sign and a lantern-lined runner |
-| View cutter | Twin golden peacocks on a bead curtain with marigold and magenta torans |
-| Dining | 3 round tables with linen, chargers, glassware, centrepieces and gold chiavari chairs |
-| Buffet | U-shaped counter with backlit gold fascia, chafing dishes, lanterns and palms |
+| Guest seating | 18 curved cream bouclé sofas on 3 arcs around the stage (the client's sofa design: one curved seat, drum arms, 4 matching pillows, gold bun feet) with gold side tables; 3 straight rows × 5 sash chairs per side (30); 3 round tables per side |
+| Cabanas + tree highlights | 2 draped activity cabanas with sofas and chandeliers; 2 feature trees lit with fairy lights, hanging light strings and lanterns |
+| DJ | Console beside the main stage (north side), angled to the guests, with truss, moving heads and speakers |
+| Entrances | Main floral arch at the south-west hedge gap with the welcome sign; a lantern-lined pathway along the south edge; an inner arch opening onto the runner |
+| View cutter | Gold bead-string curtain (about 2,500 beads on 95 strings) forming twin peacocks that face each other. Their necks frame a heart and their feathered tails flow to a beaded base. Marigold and magenta torans, white floral pillars and hanging lanterns |
+| Dining | 4 round tables and a 6 × 6 ft square feature table with linen, chargers, glassware, centrepieces and gold chiavari chairs |
+| Standing tables | 10 cocktail tables (2 ft top × 3.5 ft high) from the client catalogue, alternating **Gold Black** (black glass top, gold rods with a mid collar, disc base) and **Golden Pipes** (white marble top, gold wire hourglass frame) |
+| Food counters | Large U (north arm, west run, south arm) with backlit gold fascia, marble tops, chafing dishes, lanterns and palms |
 | Boundary | Floral hedge along the lawn outline, with twinkling fairy lights and lantern posts |
 | Kitchen shed | Existing 20 × 60 ft shed with a 15 ft screen wall behind the buffet (from the master plan) |
 
-About 12,600 individual flowers are drawn in a single GPU pass.
+About 18,000 individual flowers are drawn in a single GPU pass.
 
 ## Using the experience
 
@@ -78,17 +81,18 @@ Everything else is a proportional estimate from the decor drawing plus standard 
 | Cabanas | ≈ 13 × 12 ft |
 | Curved sofas | ≈ 8.5 × 3.4 ft |
 | View cutter | ≈ 26 × 16 ft |
-| Dining tables | ≈ 6 ft round |
-| Buffet | ≈ 95 ft front run, 12 ft arms, 3 ft deep |
-| Entrance arch | ≈ 14 ft opening, 16 ft high |
+| Dining tables | ≈ 6 ft round, 6 × 6 ft square |
+| Food counters | ≈ 107 ft west run, 2 × 75 ft arms, 3 ft deep |
+| Entrance arches | ≈ 14 ft opening, 16 ft high |
+| Entrance pathway | ≈ 95 × 7 ft |
+
+The standing cocktail tables (2 × 3.5 ft) come from the client's catalogue.
 
 All positions and sizes live in one file, [src/config/layout.js](src/config/layout.js). Change a number there and the model updates.
 
 **Cradle orientation.** The plan draws the cradle stage as 20 ft across × 24 ft tall but labels it "24 ft (W) × 20 ft (D)". It is modelled facing the guests, toward the centre of the lawn, so both readings hold.
 
-The plan has no exact chair count; 46 is an estimate.
-
-**Open lawn.** The decor drawing compresses the lawn's length. At true scale, the listed items fill the east (ceremony) and west (dining) ends, leaving open lawn around the view cutter. That space can take more dining tables, lounges or a dance floor; change the counts and positions in [src/config/layout.js](src/config/layout.js).
+Furniture counts follow the client's sketch; the exact spacing is estimated.
 
 ## Run locally
 
@@ -112,8 +116,8 @@ The build uses relative paths, so it also works from a sub-folder.
 
 ## 3D model downloads
 
-- `public/models/wedding-venue.glb`: the party lawn and all decor at real scale (meters), about 21 MB. The surrounding buildings are not included. Opens in Blender, Windows 3D Viewer, online glTF viewers and similar tools.
-- `public/models/wedding-venue.usdz`: iPhone and iPad AR Quick Look at **1:100 scale**, so the lawn is about 0.9 m long. About 44 MB, with a lighter flower density.
+- `public/models/wedding-venue.glb`: the party lawn and all decor at real scale (meters), about 30 MB. The surrounding buildings are not included. Opens in Blender, Windows 3D Viewer, online glTF viewers and similar tools.
+- `public/models/wedding-venue.usdz`: iPhone and iPad AR Quick Look at **1:100 scale**, so the lawn is about 0.9 m long. About 65 MB, with a lighter flower density.
 
 After changing the design, regenerate both files with `npm run dev` and then, in a second terminal, `npm run export-models`. To re-capture `./screenshots`, run `npm run screenshots` the same way. Both scripts drive a locally installed Chrome or Edge.
 
