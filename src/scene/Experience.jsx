@@ -179,7 +179,7 @@ export default function Experience() {
       )}
       {effects ? (
         <EffectComposer multisampling={0} enableNormalPass={false}>
-          <Bloom mipmapBlur intensity={night ? 1.15 : 0.32} luminanceThreshold={night ? 0.82 : 1.05} luminanceSmoothing={0.25} radius={0.72} />
+          <Bloom mipmapBlur intensity={night ? 1.15 : 0.22} luminanceThreshold={night ? 0.82 : 1.15} luminanceSmoothing={0.25} radius={0.72} />
           <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
         </EffectComposer>
       ) : null}

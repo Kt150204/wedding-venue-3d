@@ -61,13 +61,15 @@ export function Atmosphere({ shadowSize = 2048 }) {
   useEffect(() => {
     setGlowLevel(night)
     setEmissiveLevel(night)
-    scene.fog = new THREE.Fog(night ? '#0b111b' : '#d9e2e6', night ? 520 : 650, night ? 1300 : 1900)
-    scene.background = new THREE.Color(night ? '#05080f' : '#bcd3e4')
+    scene.fog = new THREE.Fog(night ? '#0b111b' : '#c6d4de', night ? 520 : 700, night ? 1300 : 2100)
+    scene.background = new THREE.Color(night ? '#05080f' : '#a9c3d8')
     const u = skyMat.uniforms
-    u.uTop.value.set(night ? '#03060d' : '#5d93cf')
-    u.uHorizon.value.set(night ? '#1a2130' : '#dfe9ee')
+    u.uTop.value.set(night ? '#03060d' : '#4f86c4')
+    u.uHorizon.value.set(night ? '#1a2130' : '#cddbe5')
     u.uGlow.value.set(night ? '#5a3a20' : '#ffe2b0')
     u.uSunAmt.value = night ? 0.25 : 1
+    // daylight is graded down so ivory, white chairs and paving don't glare on bright phone screens
+    gl.toneMappingExposure = night ? 1 : 0.8
     gl.shadowMap.needsUpdate = true
   }, [night, scene, gl])
 
@@ -78,11 +80,11 @@ export function Atmosphere({ shadowSize = 2048 }) {
         <sphereGeometry args={[1700, 32, 16]} />
       </mesh>
       {night && <Stars radius={1000} depth={200} count={2500} factor={18} saturation={0} fade speed={0.4} />}
-      <hemisphereLight args={[night ? '#40507e' : '#e3efff', night ? '#0e2214' : '#4d5a3a', night ? 0.55 : 0.95]} />
+      <hemisphereLight args={[night ? '#40507e' : '#dce8f7', night ? '#0e2214' : '#4d5a3a', night ? 0.55 : 0.72]} />
       <directionalLight
         position={sun}
         target={SUN_TARGET}
-        intensity={night ? 0.45 : 2.9}
+        intensity={night ? 0.45 : 2.35}
         color={night ? '#a9bcff' : '#fff0d6'}
         castShadow
         shadow-mapSize={[shadowSize, shadowSize]}
@@ -95,7 +97,7 @@ export function Atmosphere({ shadowSize = 2048 }) {
         shadow-bias={-0.0004}
         shadow-normalBias={0.09}
       />
-      <Environment resolution={128} frames={1} environmentIntensity={night ? 0.3 : 0.85}>
+      <Environment resolution={128} frames={1} environmentIntensity={night ? 0.3 : 0.7}>
         <mesh material={envDomeMat} scale={50}>
           <sphereGeometry args={[1, 32, 16]} />
         </mesh>
