@@ -28,7 +28,7 @@ export function Loader() {
     <div className={'loader' + (phase !== 'loading' ? ' out' : '')}>
       <div className="loader-inner">
         <Ornament />
-        <div className="loader-title">Wedding Venue Design</div>
+        <div className="loader-title">Cradle Ceremony Design</div>
         <div className="loader-bar">
           <i style={{ transform: `scaleX(${pct / 100})` }} />
         </div>
@@ -60,7 +60,7 @@ export function Intro() {
       <div className="intro-content">
         <div className="eyebrow">Interactive 3D Experience</div>
         <h1>
-          Wedding Venue
+          Cradle Ceremony
           <br />
           Design
         </h1>
@@ -120,9 +120,9 @@ export function HUD() {
     <div className="hud">
       <header className="topbar">
         <div className="brand" onClick={() => s.view('aerial')}>
-          <span className="brand-mark">W</span>
+          <span className="brand-mark">C</span>
           <span className="brand-text">
-            <b>Wedding Venue Design</b>
+            <b>Cradle Ceremony Design</b>
             <small>Interactive 3D</small>
           </span>
         </div>
@@ -184,7 +184,7 @@ export function HUD() {
 }
 
 /* ---------------- Section chips ---------------- */
-const CHIPS = [{ id: 'aerial', short: 'Overview' }, ...['stage', 'caravan', 'cradle', 'tabla', 'seating', 'cabanas', 'cabanas2', 'dj', 'dj2', 'viewcutter', 'dining', 'buffet', 'entrance', 'pathway', 'kitchen'].map((id) => SECTION_BY_ID[id])]
+const CHIPS = [{ id: 'aerial', short: 'Overview' }, ...['stage', 'caravan', 'cradle', 'tabla', 'seating', 'cabanas', 'cabanas2', 'dj', 'dj2', 'viewcutter', 'dining', 'buffet', 'entrance', 'pathway'].map((id) => SECTION_BY_ID[id])]
 function SectionBar() {
   const selected = useStore((s) => s.selected)
   const select = useStore((s) => s.select)
@@ -375,7 +375,7 @@ function Menu({ onClose, onAbout }) {
       if (url) {
         const a = document.createElement('a')
         a.href = url
-        a.download = 'wedding-venue.glb'
+        a.download = 'cradle-ceremony.glb'
         a.click()
       } else {
         toast('Preparing 3D model…')
@@ -402,7 +402,7 @@ function Menu({ onClose, onAbout }) {
       else if (url.startsWith('./')) {
         const a = document.createElement('a')
         a.href = url
-        a.download = 'wedding-venue.usdz'
+        a.download = 'cradle-ceremony.usdz'
         a.click()
       }
     } catch (e) {
@@ -471,7 +471,7 @@ function About({ onClose }) {
               <tr><td>Backdrop height</td><td>≈ 18 ft above stage <span className="badge est">Estimated</span></td></tr>
               <tr><td>Lounge sofas</td><td>Curved bouclé, ≈ 8.5 × 3.4 ft <span className="badge est">Estimated</span></td></tr>
               <tr><td>Activity cabanas</td><td>≈ 13 × 12 ft <span className="badge est">Estimated</span></td></tr>
-              <tr><td>View cutter</td><td>≈ 42 × 19 ft <span className="badge est">Estimated</span></td></tr>
+              <tr><td>View cutter</td><td>≈ 25 × 18 ft <span className="badge est">Estimated</span></td></tr>
               <tr><td>Vanity caravan</td><td>≈ 36 × 8.5 ft <span className="badge est">Estimated</span></td></tr>
               <tr><td>Standing cocktail tables</td><td>2 × 3.5 ft (10) <span className="badge ok">From catalogue</span></td></tr>
               <tr><td>Dining tables</td><td>≈ 9 ft ring tables, 12 seats (10); square plate station ≈ 6 × 6 ft <span className="badge est">Estimated</span></td></tr>

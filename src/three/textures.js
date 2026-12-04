@@ -771,7 +771,7 @@ export const caneTexture = () =>
     return tex(c, { repeat: [3, 3] })
   })
 
-/* ---------------- Play the Tabla station: rust-red board (client reference) ----------------
+/* ---------------- Play the Tabla station: white board ----------------
    8 × 10 ft board: script title and cocktail line at the top, a space for the drum skin
    in the middle (3D), the tagline below.                                                   */
 export const tablaBoardTexture = () =>
@@ -779,44 +779,51 @@ export const tablaBoardTexture = () =>
     const W = 820, H = 1024
     const [c, g] = canvas(W, H)
     const bg = g.createRadialGradient(W * 0.5, H * 0.42, 60, W * 0.5, H * 0.5, H * 0.75)
-    bg.addColorStop(0, '#d2502f')
-    bg.addColorStop(1, '#a8341d')
+    bg.addColorStop(0, '#ffffff')
+    bg.addColorStop(1, '#efe9df')
     g.fillStyle = bg
     g.fillRect(0, 0, W, H)
-    g.fillStyle = '#fbeee2'
+    // fine gold border
+    g.strokeStyle = '#c9a45c'
+    g.lineWidth = 6
+    g.strokeRect(26, 26, W - 52, H - 52)
+    g.lineWidth = 2
+    g.strokeRect(42, 42, W - 84, H - 84)
+    g.fillStyle = '#9a7430'
     g.textAlign = 'center'
     g.textBaseline = 'alphabetic'
     g.font = 'italic 600 118px "Cormorant Garamond", Georgia, serif'
     g.fillText('Play the Tabla', W / 2, 225)
     g.font = 'italic 500 34px "Cormorant Garamond", Georgia, serif'
     g.fillText('& get your special “SPICED GUAVA” cocktail', W / 2 + 40, 277)
+    g.fillStyle = '#7a5a26'
     g.font = '600 40px "Cormorant Garamond", Georgia, serif'
     g.fillText('You Handle The Beat, I’ll Handle', W / 2, 645)
     g.fillText('The Shot!', W / 2, 693)
     return tex(c, { repeat: [1, 1] })
   })
 
-/* ---------------- Persian rug (deep red field, ivory and navy medallion, patterned borders) ---------------- */
+/* ---------------- White rug (white field, soft gold and blush medallion, fine borders) ---------------- */
 export const persianRugTexture = () =>
   memo('persianRug', () => {
     const W = 1024, H = 768
     const [c, g] = canvas(W, H)
     const r = rng(63)
-    g.fillStyle = '#e9d9b8'
+    g.fillStyle = '#fbf8f2'
     g.fillRect(0, 0, W, H)
     // borders
-    for (const [m, col] of [[0, '#7d1f1c'], [26, '#e9d9b8'], [40, '#9b2a22'], [92, '#e9d9b8'], [104, '#8a221e']]) {
+    for (const [m, col] of [[0, '#e8dcc3'], [26, '#fbf8f2'], [40, '#f3ece0'], [92, '#fbf8f2'], [104, '#ffffff']]) {
       g.fillStyle = col
       g.fillRect(m, m, W - 2 * m, H - 2 * m)
     }
     // border motifs
-    g.fillStyle = '#1f2d4a'
+    g.fillStyle = '#d6bb85'
     for (let x = 60; x < W - 40; x += 34) for (const y of [66, H - 66]) { g.beginPath(); g.arc(x, y, 9, 0, Math.PI * 2); g.fill() }
     for (let y = 60; y < H - 40; y += 34) for (const x of [66, W - 66]) { g.beginPath(); g.arc(x, y, 9, 0, Math.PI * 2); g.fill() }
     // field pattern
     for (let i = 0; i < 900; i++) {
-      g.fillStyle = ['#b33a2c', '#6e1a18', '#d9a861', '#1f2d4a', '#e9d9b8'][(r() * 5) | 0]
-      g.globalAlpha = 0.35
+      g.fillStyle = ['#efe3cc', '#e9d2c9', '#e2cc9c', '#f1ebe0', '#ffffff'][(r() * 5) | 0]
+      g.globalAlpha = 0.5
       g.beginPath()
       g.arc(110 + r() * (W - 220), 110 + r() * (H - 220), 3 + r() * 6, 0, Math.PI * 2)
       g.fill()
@@ -825,7 +832,7 @@ export const persianRugTexture = () =>
     // central medallion
     g.save()
     g.translate(W / 2, H / 2)
-    for (const [rx, ry, col] of [[250, 190, '#e9d9b8'], [220, 166, '#1f2d4a'], [180, 136, '#b33a2c'], [120, 92, '#e9d9b8'], [70, 54, '#1f2d4a'], [30, 24, '#d9a861']]) {
+    for (const [rx, ry, col] of [[250, 190, '#f3ead9'], [220, 166, '#ffffff'], [180, 136, '#ecdcbf'], [120, 92, '#fbf8f2'], [70, 54, '#e8cfc4'], [30, 24, '#d6bb85']]) {
       g.fillStyle = col
       g.beginPath()
       for (let k = 0; k <= 48; k++) {
@@ -837,11 +844,11 @@ export const persianRugTexture = () =>
     }
     g.restore()
     for (const [x, y] of [[150, 150], [W - 150, 150], [150, H - 150], [W - 150, H - 150]]) {
-      g.fillStyle = '#e9d9b8'
+      g.fillStyle = '#efe3cc'
       g.beginPath()
       g.arc(x, y, 34, 0, Math.PI * 2)
       g.fill()
-      g.fillStyle = '#1f2d4a'
+      g.fillStyle = '#d6bb85'
       g.beginPath()
       g.arc(x, y, 18, 0, Math.PI * 2)
       g.fill()

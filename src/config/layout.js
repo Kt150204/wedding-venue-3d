@@ -64,52 +64,47 @@ export const TABLA = { x: -56, z: 104, rotY: Math.PI / 2 }
 export const SOFA_ARC = { cz: -46, radii: [36, 45, 54], perSide: 3, aisle: 5, pitch: 11.1 }
 export const CHAIR_ROWS = { z: [18, 22.5, 27], x: [9.5, 12.5, 15.5, 18.5, 21.5] } // per side (mirrored)
 
-// activity cabanas on the south (right) side, in two pairs (client map mark-up): one pair beside the tree highlight
-// near the stage, and a second pair with the same two activities further along, between the second tree and the
-// inner entrance arch
+// activity cabanas on the south (right) side, in two pairs (client map mark-up): one pair mid-lawn, just stage-side
+// of the second tree highlight (red boxes), and a second pair with the same two activities further along, between
+// that tree and the inner entrance arch
 const MEHNDI = { kind: 'mehndi', title: 'Kundan Mehndi', sub: 'henna art with kundan stones' }
 const THALI = { kind: 'thali', title: 'Design Your Thali Covers', sub: 'decorate & take home' }
 export const CABANAS = [
-  { id: 'mehndi', x: 57, z: -24, ...MEHNDI },
-  { id: 'thali', x: 57, z: -8, ...THALI },
+  { id: 'mehndi', x: 57, z: 24, ...MEHNDI },
+  { id: 'thali', x: 57, z: 42, ...THALI },
   { id: 'mehndi2', x: 57, z: 79, ...MEHNDI },
   { id: 'thali2', x: 57, z: 95, ...THALI },
 ]
 export const CABANA = { width: 13, depth: 12, rotY: -Math.PI / 2 } // faces -X (into venue)
-// DJ consoles on both sides of the stage (client feedback), angled toward the guests. The right-hand one sits
-// 2.5 ft further back so it clears the tree highlight beside the stage.
+// DJ consoles on both sides of the stage (client feedback), angled toward the guests. The right-hand one stands on
+// the south edge just past the tree highlight beside the stage (client map mark-up, green box), facing the seating.
 export const DJ = { x: -54, z: -47, width: 12, depth: 7, rotY: 0.35 }
 export const DJS = [
   { id: 'dj', ...DJ },
-  { id: 'dj2', ...DJ, x: 54, z: -49.5, rotY: -0.35 },
+  { id: 'dj2', ...DJ, x: 57, z: -24, rotY: -Math.PI / 2 + 0.25 },
 ]
-// lit "tree highlights" (client sketch): one beside the stage ahead of the activity cabanas, one further along the south side
+// lit "tree highlights" (client sketch): one beside the stage ahead of the right DJ, one further along the south side
 export const FEATURE_TREES = [
   { x: 57, z: -38.5 },
   { x: 57, z: 58 },
 ]
 
-// Arrival (client sketch): guests enter through the main arch at the west end, in the slanted west hedge by the
-// south-west corner, walk a lantern-lined pathway along the south edge (behind the food counters) to the
-// inner arch, which opens sideways into the lawn at the head of the runner leading to the view cutter.
-/** Hedge gap on the slanted west edge, measured from the south-west corner (ft). */
-export const WEST_GAP = 24
-const MAIN_X = 58
-// main arch faces into the lawn, square to the slanted west edge
-const WEST_IN = (() => {
-  const dx = LAWN.xN - LAWN.xS, dz = LAWN.zWN - LAWN.zWS, l = Math.hypot(dx, dz)
-  return [-dz / l, dx / l] // inward normal (≈ -Z)
-})()
+// Arrival (client feedback): the pathway runs outside the lawn, along the bus parking beside the south hedge.
+// Guests pass the main arch at the west end of the parking, walk the lantern-lined pathway toward the stage end,
+// then turn through the inner arch, set in a gap in the south hedge, onto the runner leading to the view cutter.
+/** Gap in the south hedge for the inner arch (ft, along Z). */
+export const SOUTH_GAP = { z0: 105, z1: 127 }
+const PATH_X = LAWN.xS + 12 // pathway centre line on the parking, clear of the hedge and the bus bays
 export const ENTRANCES = [
-  { id: 'inner', x: 57, z: 116, rotY: -Math.PI / 2, sign: false }, // faces -X, into the lawn
-  { id: 'main', x: MAIN_X, z: lawnWestZ(MAIN_X) - 2, rotY: Math.atan2(WEST_IN[0], WEST_IN[1]), sign: true },
+  { id: 'inner', x: LAWN.xS, z: 116, rotY: -Math.PI / 2, sign: false }, // in the hedge gap, faces -X into the lawn
+  { id: 'main', x: PATH_X, z: 206, rotY: Math.PI, sign: true }, // west end of the parking, guests walk -Z
 ]
 export const ENTRANCE = { ...ENTRANCES[0], opening: 14 }
-export const RUNNER = { x0: 15, x1: 47, z: 116, width: 6 } // inner arch -> view cutter (green bar)
-export const PATHWAY = { x: MAIN_X, z0: 110, z1: lawnWestZ(MAIN_X) - 10, width: 7, lanterns: [128, 200] } // along the south edge
+export const RUNNER = { x0: 15, x1: PATH_X + 3.5, z: 116, width: 6 } // pathway -> inner arch -> view cutter (green bar)
+export const PATHWAY = { x: PATH_X, z0: 119, z1: LAWN.zWS - 4, width: 7, lanterns: [126, 190] } // on the parking
 
 // set back from the runner so it screens the dining area without blocking the entrance way (client mark-up)
-export const VIEW_CUTTER = { x: -4, z: 123.5, width: 42, height: 19 }
+export const VIEW_CUTTER = { x: -4, z: 123.5, width: 25, height: 18 } // free-standing, no backdrop wall
 
 // vanity caravan (client feedback): parked on the service road behind the cradle stage, between the north hedge and
 // the convention hall, lengthwise along the hedge with its door side facing the lawn (+X). `front` = distance from its
@@ -173,7 +168,7 @@ export const SECTIONS = [
     name: 'Play the Tabla Station',
     short: 'Tabla',
     center: [-56, 104], size: [14, 14], height: 12,
-    desc: 'An activity station on the north (left) side of the lawn, past the view cutter and just before the food counters (client sketch and reference design). Guests strike the drum skin set into a rust-red board, “Play the Tabla & get your special Spiced Guava cocktail”, framed by two vintage lamp posts with scalloped shades. On a Persian rug: tablas on white jaali pedestals, a carved wooden chest with an urn of orange flowers and amaranth, brass urns, pampas and tall grass, white lanterns, candles in glass and small spotlights on the board.',
+    desc: 'An activity station on the north (left) side of the lawn, past the view cutter and just before the food counters (client sketch and reference design). Guests strike the drum skin set into a white board, “Play the Tabla & get your special Spiced Guava cocktail”, framed by two vintage lamp posts with scalloped shades. On a white rug: tablas on white jaali pedestals, a carved wooden chest with an urn of orange flowers and amaranth, brass urns, pampas and tall grass, white lanterns, candles in glass and small spotlights on the board.',
     dims: [
       { k: 'Board', v: '≈ 8 × 10 ft', ok: false },
       { k: 'Lamp posts', v: '≈ 11 ft', ok: false },
@@ -201,22 +196,22 @@ export const SECTIONS = [
     id: 'cabanas',
     name: 'Activities: Kundan Mehndi & Thali Covers',
     short: 'Activities',
-    center: [57, -26], size: [14, 50], height: 13,
-    desc: 'Two activity cabanas side by side on the south side, with the lit tree highlight between them and the main stage. Kundan Mehndi: a mehndi artist\'s corner with a guest sofa, artist stools and trays of henna cones and kundan stones. Design Your Thali Covers: a craft table set with thalis, colourful covers and trays of trims for guests to decorate their own. Both have gilded posts, floral crowns, sheer champagne drapes, chandeliers, name boards and lanterns.',
+    center: [57, 33], size: [14, 32], height: 13,
+    desc: 'Two activity cabanas side by side on the south side, midway along the lawn just before the second lit tree highlight (client map mark-up). Kundan Mehndi: a mehndi artist\'s corner with a guest sofa, artist stools and trays of henna cones and kundan stones. Design Your Thali Covers: a craft table set with thalis, colourful covers and trays of trims for guests to decorate their own. Both have gilded posts, floral crowns, sheer champagne drapes, chandeliers, name boards and lanterns.',
     dims: [
       { k: 'Activities', v: 'Kundan Mehndi · Thali Covers', ok: true },
-      { k: 'Tree highlight', v: 'Between the stage and the cabanas', ok: true },
+      { k: 'Position', v: 'South side, beside the second tree', ok: true },
       { k: 'Footprint (each)', v: '≈ 13 × 12 ft', ok: false },
       { k: 'Height', v: '≈ 12 ft to floral crown', ok: false },
     ],
-    view: { target: [55, 5, -26], az: -1.2, polar: 1.12, radius: 32, azPortrait: -1.45, radiusPortrait: 40 },
+    view: { target: [55, 5, 33], az: -1.2, polar: 1.12, radius: 26, azPortrait: -1.45, radiusPortrait: 34 },
   },
   {
     id: 'cabanas2',
     name: 'Activities by the Entrance: Kundan Mehndi & Thali Covers',
     short: 'Activities 2',
     center: [57, 87], size: [14, 30], height: 13,
-    desc: 'A second pair of the same two activity cabanas on the south side, between the second tree highlight and the inner entrance arch (client map mark-up), so guests arriving along the runner find Kundan Mehndi and Design Your Thali Covers close by. Fitted out exactly like the pair near the stage: a mehndi artist’s corner with a guest sofa, artist stools and trays of henna cones and kundan stones, and a craft table set with thalis, colourful covers and trims, under gilded posts, floral crowns, sheer champagne drapes and chandeliers.',
+    desc: 'A second pair of the same two activity cabanas on the south side, between the second tree highlight and the inner entrance arch (client map mark-up), so guests arriving along the runner find Kundan Mehndi and Design Your Thali Covers close by. Fitted out exactly like the first pair: a mehndi artist’s corner with a guest sofa, artist stools and trays of henna cones and kundan stones, and a craft table set with thalis, colourful covers and trims, under gilded posts, floral crowns, sheer champagne drapes and chandeliers.',
     dims: [
       { k: 'Activities', v: 'Kundan Mehndi · Thali Covers', ok: true },
       { k: 'Position', v: 'Between the second tree and the entrance', ok: true },
@@ -241,13 +236,13 @@ export const SECTIONS = [
     id: 'dj2',
     name: 'DJ Console (Right)',
     short: 'DJ Right',
-    center: [54, -49.5], size: [13, 9], height: 12,
-    desc: 'The matching DJ console on the south (right) side of the main stage (client request), angled toward the guests, with a silver box truss, moving-head lights and speaker stacks. It sits just in front of the lit tree highlight.',
+    center: [57, -24], size: [9, 13], height: 12,
+    desc: 'The matching DJ console on the south (right) side (client request), standing by the south hedge just past the lit tree highlight beside the stage and facing the guest seating, with a silver box truss, moving-head lights and speaker stacks.',
     dims: [
       { k: 'Footprint', v: '≈ 12 × 7 ft', ok: false },
       { k: 'Truss height', v: '≈ 11 ft', ok: false },
     ],
-    view: { target: [53, 5, -48.5], az: -0.75, polar: 1.2, radius: 14 },
+    view: { target: [55, 5, -24], az: -1.3, polar: 1.2, radius: 16 },
   },
   {
     id: 'caravan',
@@ -265,36 +260,37 @@ export const SECTIONS = [
     id: 'entrance',
     name: 'Inner Entrance',
     short: 'Entrance',
-    center: [54, 116], size: [16, 20], height: 17,
-    desc: 'The floral arch at the head of the entrance pathway, opening sideways into the lawn in line with the view cutter. A dense floral arch with hanging jasmine-and-rose strings and floral urns; an ivory runner lined with lanterns leads guests toward the peacock view cutter.',
+    center: [64, 116], size: [16, 22], height: 17,
+    desc: 'The floral arch set in a gap in the south hedge, where the pathway from the parking turns into the lawn in line with the view cutter. A dense floral arch with hanging jasmine-and-rose strings and floral urns; an ivory runner lined with lanterns leads guests toward the peacock view cutter.',
     dims: [
       { k: 'Arch opening', v: '≈ 14 ft wide', ok: false },
       { k: 'Arch height', v: '≈ 16 ft', ok: false },
-      { k: 'Position', v: 'Head of the pathway, facing into the lawn', ok: true },
+      { k: 'Position', v: 'In the south hedge, facing into the lawn', ok: true },
     ],
-    view: { target: [54, 7, 116], az: -1.25, polar: 1.25, radius: 17 },
+    view: { target: [63, 7, 116], az: -1.25, polar: 1.25, radius: 18 },
   },
   {
     id: 'pathway',
     name: 'Entrance Pathway',
     short: 'Pathway',
-    center: [58, 162], size: [12, 104], height: 17,
-    desc: 'Guests enter through the main floral arch at the west end of the lawn, in the hedge by the south-west corner, and walk a lantern-lined ivory pathway along the south edge, behind the food counters, to the inner entrance.',
+    center: [80, 165], size: [20, 100], height: 17,
+    desc: 'The entrance pathway runs outside the lawn, on the bus parking beside the south hedge (client feedback). Guests pass the main floral arch at the west end of the parking, walk the lantern-lined ivory pathway along the hedge, and turn through the inner arch into the lawn.',
     dims: [
-      { k: 'Pathway length', v: '≈ 100 ft', ok: false },
+      { k: 'Pathway length', v: '≈ 95 ft', ok: false },
       { k: 'Pathway width', v: '≈ 7 ft', ok: false },
-      { k: 'Main arch', v: 'West end, by the south-west corner', ok: true },
+      { k: 'Main arch', v: 'West end of the parking', ok: true },
+      { k: 'Position', v: 'On the bus parking, beside the south hedge', ok: true },
     ],
-    view: { target: [58, 4, 168], az: -2.8, polar: 1.12, radius: 46 },
+    view: { target: [78, 4, 168], az: 2.8, polar: 1.12, radius: 48 },
   },
   {
     id: 'viewcutter',
     name: 'Peacock Bead View Cutter',
     short: 'View Cutter',
-    center: [-4, 123.5], size: [44, 7], height: 19,
-    desc: 'A view cutter separating the ceremony from dining (client reference design). Two peacocks perched on a gold branch, heads meeting at the top and trains sweeping down to the base, are built in 3D from pearls threaded on twelve rows of strings hung one behind the other, so the birds have real depth and change as you walk past. The strings hang inside a frame wrapped in jasmine and greens, crowned with swags of magenta, lime and jasmine, with jasmine latkans hanging inside the posts and urns of white and purple flowers along the front. Behind stands a deep-green velvet wall with white line-art lotus panels. Set back from the runner so the entrance way stays open.',
+    center: [-4, 123.5], size: [27, 8], height: 18,
+    desc: 'A view cutter separating the ceremony from dining (client reference design). Two peacocks perched on a gold branch, heads meeting at the top and trains sweeping down to the base, are built in 3D from pearls threaded on twelve rows of strings hung one behind the other, so the birds have real depth and change as you walk past. The strings hang inside a frame wrapped in jasmine and greens, crowned on both faces with swags of magenta, lime and jasmine, with jasmine latkans hanging inside the posts and urns of white and purple flowers along the front. It stands free on a white plinth with no backdrop wall, so the peacocks read from both sides. Set back from the runner so the entrance way stays open.',
     dims: [
-      { k: 'Velvet wall', v: '≈ 42 × 19 ft', ok: false },
+      { k: 'Overall', v: '≈ 25 × 18 ft, 7 ft deep', ok: false },
       { k: 'Flower frame', v: '≈ 22 × 17.5 ft', ok: false },
       { k: 'Bead installation', v: '≈ 20 × 16 ft, 3.3 ft deep', ok: false },
     ],

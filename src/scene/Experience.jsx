@@ -128,7 +128,7 @@ function Capture({ manualRender }) {
       const url = gl.domElement.toDataURL('image/jpeg', 0.92)
       const a = document.createElement('a')
       a.href = url
-      a.download = 'wedding-venue-3d.jpg'
+      a.download = 'cradle-ceremony-3d.jpg'
       document.body.appendChild(a)
       a.click()
       a.remove()

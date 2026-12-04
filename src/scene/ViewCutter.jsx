@@ -1,26 +1,22 @@
 import * as THREE from 'three'
 import { useMemo } from 'react'
 import { M } from '../three/materials'
-import { velvetLotusTexture } from '../three/textures'
 import { box, cyl, merge, rbox, rng, xf } from '../three/util'
 import { VIEW_CUTTER } from '../config/layout'
 import { Inst, WarmLight } from './common'
 import { BEAD, BEAD_MATS, BEAD_S } from './beads'
 
 /* ======================= View cutter (client reference): peacock bead strings =======================
-   A deep-green velvet wall with white line-art lotus panels. In the middle stands a flower-wrapped
-   frame hung with twelve rows of pearl strings, one behind the other. Beads threaded where the strings
+   Free-standing (no backdrop wall, client feedback) on a white plinth: a flower-wrapped frame hung with twelve rows of pearl strings, one behind the other. Beads threaded where the strings
    pass through two peacocks perched on a gold branch build the birds as a 3D sculpture you can walk
    round: heads meeting at the top, necks curving, trains sweeping down to the base. A valance of
-   magenta, lime and jasmine swags crowns the frame, with jasmine latkans hanging inside the posts and
+   magenta, lime and jasmine swags crowns the frame on both faces, with jasmine latkans hanging inside the posts and
    urns of flowers along the front.
    Local frame: +Z faces the runner and the arriving guests (world -Z), +X is the guests' right.       */
-const VW = VIEW_CUTTER.width // 42
-const VH = VIEW_CUTTER.height // 19, top of the velvet wall
 const PH = 1.0 // plinth
 const PZ0 = -3.4, PZ1 = 3.4 // plinth depth
-const WALL_Z = -2.9
 const FX = 10.8 // frame posts at ±FX
+const PW = 2 * FX + 3 // plinth width (≈ VIEW_CUTTER.width)
 const FZ = [-2.2, 2.3] // back and front posts
 const FT = PH + 16.6 // top of the frame
 const BX = 10 // bead area ±BX
@@ -126,7 +122,7 @@ function buildBeads() {
   return { ...out, strings: merge(strings) }
 }
 
-/* ---------- frame, wall, plinth, latkans, urns ---------- */
+/* ---------- frame, plinth, latkans, urns ---------- */
 const LATKANS = [
   [-9.7, 5.2], [-9.0, 8.4], [-9.9, 10.8], [-8.6, 12.4],
   [9.7, 5.6], [9.0, 8.8], [9.9, 11.2], [8.6, 12.6],
@@ -137,8 +133,7 @@ function urnGeo() {
   return new THREE.LatheGeometry([[0, 0], [0.55, 0], [0.62, 0.12], [0.42, 0.35], [0.5, 0.8], [0.95, 1.3], [1.0, 1.42], [0, 1.42]].map(([x, y]) => new THREE.Vector2(x, y)), 24)
 }
 function buildStructure() {
-  const plinth = xf(rbox(VW + 1, PH, PZ1 - PZ0, 0.06), { p: [0, PH / 2, (PZ0 + PZ1) / 2] })
-  const wall = xf(box(VW, VH - PH, 0.3), { p: [0, PH + (VH - PH) / 2, WALL_Z] })
+  const plinth = xf(rbox(PW, PH, PZ1 - PZ0, 0.06), { p: [0, PH / 2, (PZ0 + PZ1) / 2] })
   const gold = []
   for (const x of [-FX, FX]) for (const z of FZ) gold.push(xf(cyl(0.24, 0.28, FT - PH, 14), { p: [x, PH + (FT - PH) / 2, z] }))
   for (const z of FZ) gold.push(xf(box(2 * FX + 0.8, 0.5, 0.5), { p: [0, FT, z] }))
@@ -157,7 +152,7 @@ function buildStructure() {
   const lamps = []
   for (const x of [-7.5, -2.5, 2.5, 7.5]) lamps.push(xf(rbox(0.9, 0.55, 0.7, 0.08), { p: [x, PH + 0.28, PZ1 - 0.45], r: [-0.5, 0, 0] }))
   const urns = URNS.flatMap((x) => [xf(urnGeo(), { p: [x, PH, PZ1 - 1.4] })])
-  return { plinth, wall, gold: merge([...gold, ...latkanGold, ...urns]), jasmine: merge(jasmine), lamps: merge(lamps) }
+  return { plinth, gold: merge([...gold, ...latkanGold, ...urns]), jasmine: merge(jasmine), lamps: merge(lamps) }
 }
 
 const SWAG_PAL = {
@@ -178,9 +173,8 @@ export function viewCutterFlora(F) {
       F.garland(pts, 220, 0.42, { pal: 'jasmine', size: [0.2, 0.3], leaves: 0.9, up: 0 })
       F.dome([x, PH, z], [0.9, 1.0, 0.9], 50, { pal: ['#fffdf6', '#7d1f63', '#c9dc77'], leaves: 1 })
     }
-    // three tiers of swags across the front of the frame top (the back is against the velvet wall)
-    {
-      const z = FZ[1], out = 0.35
+    // three tiers of swags across the frame top, on the front and the back (seen from the dining side)
+    for (const [z, out] of [[FZ[1], 0.35], [FZ[0], -0.35]]) {
       const n = 4
       for (let i = 0; i < n; i++) {
         const x0 = -FX + (i * 2 * FX) / n, x1 = -FX + ((i + 1) * 2 * FX) / n
@@ -207,12 +201,11 @@ export function viewCutterFlora(F) {
     for (const [x, b] of LATKANS) F.strand([x, FT - 0.4, LATKAN_Z], FT - 0.4 - (PH + b + 1.8), { alt: 'rose', spacing: 0.24, size: 0.17 })
     // urns of white, purple and green blooms
     for (const x of URNS) F.dome([x, PH + 1.35, PZ1 - 1.4], [1.0, 0.9, 0.9], 70, { pal: ['#fffdf6', '#f8f1e4', '#7d1f63', '#a63d88', '#c9dc77'], size: [0.26, 0.4], leaves: 0.8 })
-    // low flower beds along the velvet on both faces, outside the frame
-    for (const s of [-1, 1]) for (const z of [WALL_Z + 0.9, WALL_Z - 0.6]) {
-      F.band([s * (FX + 1.4), PH, z], [s * (VW / 2 - 0.4), PH, z], 9, 1.3, { pal: 'garden', size: [0.28, 0.42], leaves: 1.2, height: 0.8 })
+    // flower beds on the plinth outside the posts, and bouquets at the plinth ends
+    for (const s of [-1, 1]) {
+      F.dome([s * (FX + 1.0), PH, 0], [0.9, 1.1, 2.6], 90, { pal: 'garden', size: [0.28, 0.42], leaves: 1.2 })
+      F.dome([s * (PW / 2 + 0.9), 0, 0], [1.6, 1.8, 2.8], 130, { pal: 'garden', leaves: 1.2 })
     }
-    // corner bouquets at the plinth ends, both faces
-    for (const s of [-1, 1]) for (const z of [PZ0 - 0.6, PZ1 + 0.6]) F.dome([s * (VW / 2 + 0.6), 0, z], [2.0, 1.8, 1.4], 120, { pal: 'garden', leaves: 1.2 })
   })
 }
 
@@ -226,16 +219,9 @@ export function ViewCutter() {
     if (import.meta.env.DEV) console.info(`[venue] view-cutter beads: ${b.pearl.length} pearl, ${b.gold.length} gold, ${b.fine.length} seed`)
     return b
   }, [])
-  const velvet = useMemo(() => {
-    const map = velvetLotusTexture()
-    const m = new THREE.MeshStandardMaterial({ map, roughness: 0.95 })
-    m.map.repeat.set(VW / 7, 1)
-    return m
-  }, [])
   return (
     <group name="view-cutter" position={[VIEW_CUTTER.x, 0, VIEW_CUTTER.z]} rotation-y={Math.PI}>
       <mesh geometry={g.plinth} material={M.ivoryGloss} castShadow receiveShadow />
-      <mesh geometry={g.wall} material={velvet} castShadow receiveShadow />
       <mesh geometry={g.gold} material={M.gold} castShadow />
       <mesh geometry={g.jasmine} material={JASMINE} castShadow />
       <mesh geometry={g.lamps} material={LAMP} />

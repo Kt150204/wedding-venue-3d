@@ -7,7 +7,7 @@ import { M, setEmissiveLevel, setGlowLevel } from '../three/materials'
 import { grassTexture } from '../three/textures'
 import { lanternGeo, treeGeo } from '../three/assets'
 import { cyl, merge, rng, xf } from '../three/util'
-import { WEST_GAP, KITCHEN, LAWN, LAWN_CENTER, LAWN_POLY, PATHWAY, RUNNER, lawnWestZ } from '../config/layout'
+import { SOUTH_GAP, KITCHEN, LAWN, LAWN_CENTER, LAWN_POLY, PATHWAY, RUNNER, lawnWestZ } from '../config/layout'
 import { Asset, FairyLights, Inst } from './common'
 
 /* ================= Sky, sun, fog, reflections ================= */
@@ -192,7 +192,7 @@ export function Ground() {
   const runnerLanterns = useMemo(() => {
     const items = []
     for (let x = RUNNER.x0 + 4; x < RUNNER.x1 - 4; x += 6.5)
-      for (const s of [-1, 1]) items.push({ p: [x, 0, RUNNER.z + s * (RUNNER.width / 2 + 0.9)] })
+      if (x < 55) for (const s of [-1, 1]) items.push({ p: [x, 0, RUNNER.z + s * (RUNNER.width / 2 + 0.9)] }) // none on the arch landing
     for (let z = PATHWAY.lanterns[0]; z <= PATHWAY.lanterns[1] + 0.1; z += (PATHWAY.lanterns[1] - PATHWAY.lanterns[0]) / 9)
       for (const s of [-1, 1]) items.push({ p: [PATHWAY.x + s * (PATHWAY.width / 2 + 0.9), 0, z] })
     return items
@@ -268,7 +268,7 @@ export function SiteContext() {
     const quads = []
     const [x0, z0] = BUS_PARKING[0], x1 = BUS_PARKING[1][0], z1 = BUS_PARKING[2][1]
     for (let z = z0 + 6; z < z1 - 6; z += 12)
-      for (const xa of [x0 + 8, x1 - 46]) {
+      for (const xa of [x0 + 12, x1 - 46]) { // first row clear of the entrance pathway
         const q = new THREE.PlaneGeometry(38, 0.4)
         q.rotateX(-Math.PI / 2)
         q.translate(xa + 19, 0, z)
@@ -353,19 +353,15 @@ export function KitchenShed() {
 const HEDGE_H = 2.6
 const HEDGE_W = 1.6
 const [lcx, lcz] = LAWN_CENTER
-/** End of the main-entrance gap on the slanted west edge (measured from the south-west corner). */
-const GAP_END = (() => {
-  const [, , sw, nw] = LAWN_POLY
-  const t = WEST_GAP / Math.hypot(nw[0] - sw[0], nw[1] - sw[1])
-  return [sw[0] + (nw[0] - sw[0]) * t, sw[1] + (nw[1] - sw[1]) * t]
-})()
-/** Hedge runs along the lawn outline; one gap in the west edge by the south-west corner for the main entrance arch. */
+/** Hedge runs along the lawn outline; one gap in the south edge for the inner entrance arch. */
+const GAP = [[LAWN.xS, SOUTH_GAP.z0], [LAWN.xS, SOUTH_GAP.z1]]
 function boundarySegments() {
   const [ne, se, sw, nw] = LAWN_POLY
   return [
     [ne, se],
-    [se, sw],
-    [GAP_END, nw],
+    [se, GAP[0]],
+    [GAP[1], sw],
+    [sw, nw],
     [nw, ne],
   ]
 }
@@ -385,13 +381,9 @@ function cornerSpots() {
   })
 }
 
-// urns on every corner except the south-west one (it sits in the entrance gap), plus one at the gap's hedge end
+// urns on every corner, plus one at each hedge end of the entrance gap
 function urnSpots() {
-  const [, , , nw] = LAWN_POLY
-  const len = Math.hypot(nw[0] - GAP_END[0], nw[1] - GAP_END[1])
-  const dx = (nw[0] - GAP_END[0]) / len, dz = (nw[1] - GAP_END[1]) / len
-  const [nx, nz] = inward(GAP_END, nw)
-  return [...cornerSpots().filter((_, i) => i !== 2), [GAP_END[0] + (dx + nx) * 2.5, GAP_END[1] + (dz + nz) * 2.5]]
+  return [...cornerSpots(), [LAWN.xS - 2.5, SOUTH_GAP.z0 - 2.5], [LAWN.xS - 2.5, SOUTH_GAP.z1 + 2.5]]
 }
 
 export function boundaryFlora(F) {

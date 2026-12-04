@@ -7,8 +7,8 @@ import { box, cyl, merge, rng, safeNormals, tubeAlong, xf } from '../three/util'
 import { TABLA } from '../config/layout'
 import { Asset, WarmLight } from './common'
 
-/* "Play the Tabla" station beside the cradle stage (client reference): a rust-red board with a
-   drum skin to strike, two vintage lamp posts, a Persian rug, tablas on white jaali pedestals,
+/* "Play the Tabla" station beside the cradle stage (client reference): a white board with a
+   drum skin to strike, two vintage lamp posts, a white rug, tablas on white jaali pedestals,
    brass urns, pampas and tall grass, white lanterns, candles in glass and small spotlights.
    Local frame: origin at the rug centre-back on the ground, front (+Z) faces the guests.      */
 const BW = 8, BH = 10, BZ = -3 // board
@@ -17,6 +17,7 @@ const lathe = (pts, seg = 24) => new THREE.LatheGeometry(pts.map(([x, y]) => new
 
 const mats = {
   rust: new THREE.MeshStandardMaterial({ color: '#a8452c', metalness: 0.45, roughness: 0.45 }),
+  white: new THREE.MeshStandardMaterial({ color: '#f7f4ee', roughness: 0.6 }),
   velvet: new THREE.MeshStandardMaterial({ color: '#8a1212', roughness: 0.95 }),
   drumWood: new THREE.MeshStandardMaterial({ color: '#6b3a1f', roughness: 0.5 }),
   copper: new THREE.MeshStandardMaterial({ color: '#d89a6a', metalness: 0.6, roughness: 0.35, side: THREE.DoubleSide }),
@@ -185,7 +186,7 @@ export function TablaStation() {
   const lanterns = useMemo(() => [{ p: [-2.2, 0, 0.9] }, { p: [1.7, 0, 0.7] }], [])
   return (
     <group name="tabla-station" position={[TABLA.x, 0, TABLA.z]} rotation-y={TABLA.rotY}>
-      <mesh geometry={board.body} material={mats.rust} castShadow receiveShadow />
+      <mesh geometry={board.body} material={mats.white} castShadow receiveShadow />
       <mesh geometry={board.face} material={m.face} />
       <mesh geometry={board.skin} material={mats.velvet} />
       <mesh geometry={board.rim} material={mats.drumWood} castShadow />

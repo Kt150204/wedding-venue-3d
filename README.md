@@ -1,6 +1,6 @@
-# Wedding Venue Design — Interactive 3D
+# Cradle Ceremony Design — Interactive 3D
 
-A browser-based, to-scale 3D model of the wedding decor plan, set on the real **Party Lawn** (40,000 sq.ft) of the convention-hall master plan. Clients open a link on their phone, tablet or computer and can orbit, zoom, walk through at eye level and tap any structure for details. Nothing needs to be installed.
+A browser-based, to-scale 3D model of the cradle ceremony decor plan, set on the real **Party Lawn** (40,000 sq.ft) of the convention-hall master plan. Clients open a link on their phone, tablet or computer and can orbit, zoom, walk through at eye level and tap any structure for details. Nothing needs to be installed.
 
 ![Aerial view](screenshots/01-aerial-day.jpg)
 
@@ -18,10 +18,10 @@ The decor sits on the Party Lawn from the master plan (*AR_CON_MASTER PLAN LVL-R
 
 The decor reference was drawn portrait, with the stage at the top and the 60 ft stage spanning about half the width. That matches the lawn's 136 ft short side, so the decor runs along the lawn's length. The layout follows the client's hand-drawn sketch (rev. 2):
 
-- **Ceremony half (east):** main stage, with a DJ console on each side of it. The sofas on three arcs start about 25 ft from the bottom step, followed by three straight rows of chairs and three round tables per side. The cradle stage is on the north side, turned to face the main stage, with the silver cradle front and centre and a vanity caravan parked on the service road behind it. The "Play the Tabla" station stands further along the north edge, past the view cutter and just before the food counters. On the south (right) side, a lit "tree highlight" stands beside the stage, followed by the two activity cabanas side by side, Kundan Mehndi and Design Your Thali Covers. A second tree highlight stands further along the south side, and past it a second pair of the same two cabanas sits before the inner entrance arch.
+- **Ceremony half (east):** main stage, with a DJ console on each side. The sofas on three arcs start about 25 ft from the bottom step, followed by three straight rows of chairs and three round tables per side. The cradle stage is on the north side, turned to face the main stage, with the silver cradle front and centre and a vanity caravan parked on the service road behind it. The "Play the Tabla" station stands further along the north edge, past the view cutter and just before the food counters. On the south (right) side, a lit "tree highlight" stands beside the stage, with the right-hand DJ console just past it by the hedge. Midway along the lawn, the two activity cabanas, Kundan Mehndi and Design Your Thali Covers, stand side by side before a second tree highlight, and past that tree a second pair of the same two cabanas sits before the inner entrance arch (client map mark-up).
 - **Peacock bead view cutter** just ahead of the dining area.
 - **Dining half (west):** a large U of food counters wraps four ring tables, a square plate station in the middle and ten standing cocktail tables (the green dots in the sketch), in front of the kitchen screen wall.
-- **Arrival:** guests enter through the main floral arch at the west end of the lawn, in the hedge by the south-west corner. A lantern-lined pathway runs along the south edge, behind the counters, to the inner arch. The inner arch opens sideways into the lawn onto a runner (the green bar in the sketch) that leads to the view cutter.
+- **Arrival:** the entrance pathway runs outside the lawn, on the bus parking beside the south hedge (client feedback). Guests pass the main floral arch at the west end of the parking and walk the lantern-lined pathway to the inner arch, set in a gap in the south hedge. The inner arch opens into the lawn onto a runner (the green bar in the sketch) that leads to the view cutter.
 
 The **Top** view shows north-up on computers, matching the master plan, and stage-up on phones, matching the decor drawing.
 
@@ -32,12 +32,12 @@ The **Top** view shows north-up on computers, matching the master plan, and stag
 | Main curve stage | 60 × 32 ft stage with a 16 ft deep semi-circle front: a curved platform with a radiating staircase. The backdrop centres on Krishna's flute in 3D, per the client's reference: a pearl-encrusted sculpture of two hands with stacked bangles holding a bansuri, rising from a meadow of hydrangea, roses and delphinium, in front of sage damask sheers and five rows of pearl strings whose beaded peacock feathers curl forward out of the curtain. Two 12 × 12 ft LED screens, gold slat panels and candle pillars; the stage floor continues under the curved colonnade wings on either side (≈ 92 ft overall) |
 | Vanity caravan | ≈ 36 ft luxury caravan parked on the service road behind the cradle stage (outside the north hedge, in front of the convention hall), door, awning and steps facing the lawn, with a short carpet, potted palms and lanterns to the hedge |
 | Cradle stage | 24 × 20 ft raised platform facing the main stage, built to the client's reference: mint stage printed with pink lotuses, a Pichwai-style painted jungle backdrop, an embossed silver cradle (palna) front and centre (carved pillar stands, scalloped arch with a crest, a hanging box with rosette panels and a quilted lavender lining), two green poles crowned with hoops of hanging jasmine, greenery and amaranth strings plus a rail of strings between them, four cane chairs, gold vases of tall grass and flower beds |
-| Play the Tabla station | On the north edge past the view cutter, just before the food counters (client sketch), per the client's reference: an 8 × 10 ft rust-red board with a drum skin to strike ("Play the Tabla & get your special Spiced Guava cocktail"), two vintage lamp posts with scalloped shades, a Persian rug, tablas on white jaali pedestals, a carved chest with an urn of orange flowers and amaranth, brass urns, pampas and tall grass, white lanterns, candles in glass and spotlights |
+| Play the Tabla station | On the north edge past the view cutter, just before the food counters (client sketch), per the client's reference: an 8 × 10 ft white board (client feedback) with a drum skin to strike ("Play the Tabla & get your special Spiced Guava cocktail"), two vintage lamp posts with scalloped shades, a white rug, tablas on white jaali pedestals, a carved chest with an urn of orange flowers and amaranth, brass urns, pampas and tall grass, white lanterns, candles in glass and spotlights |
 | Guest seating | 18 curved cream bouclé sofas on 3 arcs around the stage (the client's sofa design: one curved seat, drum arms, 4 matching pillows, gold bun feet); 3 straight rows × 5 oval-back chairs per side (30; the client's design: limed oak, cream velvet, embroidered backs alternating a flowering tree and a peacock pair); 3 round tables per side |
-| Activities + tree highlights | 4 draped activity cabanas in two pairs (one by the stage, one by the entrance), each pair a Kundan Mehndi and a Thali Covers cabana, with name boards and chandeliers. **Kundan Mehndi:** guest sofa, artist stools, a tray of henna cones and bowls of kundan stones, and an easel of designs. **Design Your Thali Covers:** a craft table with thalis, colourful covers, ribbon and bead trims, four poufs and a display stand of finished covers. 2 feature trees lit with fairy lights, hanging light strings and lanterns |
-| DJ | Two matching consoles, one on each side of the main stage, angled to the guests, with truss, moving heads and speakers |
-| Entrances | Main floral arch at the west end, in the hedge by the south-west corner, with the welcome sign; a lantern-lined pathway along the south edge; an inner arch opening into the lawn onto the runner |
-| View cutter | Built to the client's reference: two peacocks perched on a gold branch, made in 3D from pearls threaded on twelve rows of strings hung one behind the other, inside a frame wrapped in jasmine and greens with magenta, lime and jasmine swags, jasmine latkans and urns of white and purple flowers. Behind it, a 42 × 19 ft deep-green velvet wall with white line-art lotus panels |
+| Activities + tree highlights | 4 draped activity cabanas in two pairs (one midway along the south side, one by the entrance), each pair a Kundan Mehndi and a Thali Covers cabana, with name boards and chandeliers. **Kundan Mehndi:** guest sofa, artist stools, a tray of henna cones and bowls of kundan stones, and an easel of designs. **Design Your Thali Covers:** a craft table with thalis, colourful covers, ribbon and bead trims, four poufs and a display stand of finished covers. 2 feature trees lit with fairy lights, hanging light strings and lanterns |
+| DJ | Two matching consoles, one on each side: the left one beside the main stage, the right one by the south hedge just past the tree highlight (client mark-up), both angled to the guests, with truss, moving heads and speakers |
+| Entrances | Main floral arch at the west end of the bus parking, with the welcome sign; a lantern-lined pathway on the parking beside the south hedge; an inner arch in a gap in the south hedge, opening into the lawn onto the runner |
+| View cutter | Built to the client's reference: two peacocks perched on a gold branch, made in 3D from pearls threaded on twelve rows of strings hung one behind the other, inside a frame wrapped in jasmine and greens with magenta, lime and jasmine swags, jasmine latkans and urns of white and purple flowers. Free-standing on a white plinth, with no backdrop wall (client feedback) |
 | Dining | Ring tables to the client's reference (≈ 9 ft white ring top, gold rims and baluster legs, flowers rising from the open centre, 12 gold fan-back chairs with white leather seats each; 4 here and 6 behind the ceremony seating); a 6 × 6 ft square plate station in the middle with stacks of plates around a floral centrepiece |
 | Standing tables | 10 cocktail tables (2 ft top × 3.5 ft high) from the client catalogue, alternating **Gold Black** (black glass top, gold rods with a mid collar, disc base) and **Golden Pipes** (white marble top, gold wire hourglass frame) |
 | Food counters | Large U (north arm, west run, south arm) with backlit gold fascia, marble tops, chafing dishes, lanterns and palms |
@@ -83,12 +83,12 @@ Everything else is a proportional estimate from the decor drawing plus standard 
 | Stage to first sofas | ≈ 25 ft |
 | Activity cabanas | ≈ 13 × 12 ft |
 | Curved sofas | ≈ 8.5 × 3.4 ft |
-| View cutter | ≈ 42 × 19 ft |
+| View cutter | ≈ 25 × 18 ft |
 | Dining tables | ≈ 9 ft ring tables, 12 seats; plate station ≈ 6 × 6 ft |
 | Vanity caravan | ≈ 36 × 8.5 ft, 12 ft high |
 | Food counters | ≈ 107 ft west run, 2 × 66 ft arms, 3 ft deep |
 | Entrance arches | ≈ 14 ft opening, 16 ft high |
-| Entrance pathway | ≈ 100 × 7 ft |
+| Entrance pathway | ≈ 95 × 7 ft |
 
 The standing cocktail tables (2 × 3.5 ft) come from the client's catalogue.
 

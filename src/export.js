@@ -142,7 +142,7 @@ export function bakeVenue(root, { scale = FT, flowerStride = 1, lite = false } =
   walk(root)
 
   const out = new THREE.Group()
-  out.name = 'WeddingVenue'
+  out.name = 'CradleCeremony'
   let i = 0
   for (const { material, geos } of buckets.values()) {
     const merged = mergeGeometries(geos, false)
@@ -175,7 +175,7 @@ export async function exportGLB(scene, { save = true } = {}) {
   s.add(baked)
   const result = await new GLTFExporter().parseAsync(s, { binary: true, maxTextureSize: 1024 })
   const blob = new Blob([result], { type: 'model/gltf-binary' })
-  if (save) download(blob, 'wedding-venue.glb')
+  if (save) download(blob, 'cradle-ceremony.glb')
   return blob
 }
 
@@ -189,7 +189,7 @@ export async function exportUSDZ(scene, { save = true, scale = FT / 100 } = {}) 
   const ex = new USDZExporter()
   const arr = ex.parseAsync ? await ex.parseAsync(s, { maxTextureSize: 1024 }) : await ex.parse(s, { maxTextureSize: 1024 })
   const blob = new Blob([arr], { type: 'model/vnd.usdz+zip' })
-  if (save) download(blob, 'wedding-venue.usdz')
+  if (save) download(blob, 'cradle-ceremony.usdz')
   return blob
 }
 
