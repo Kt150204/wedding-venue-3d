@@ -82,6 +82,40 @@ export const hedgeTexture = () =>
     return tex(c)
   })
 
+/* ---------------- Bouclé / jacquard upholstery (lounge sofas) ----------------
+   Near-white so the material colour sets the tone; faint tone-on-tone swirls
+   plus fine loop noise read as the textured cream fabric of the sofa reference. */
+export const boucleTexture = () =>
+  memo('boucle', () => {
+    const S = 512
+    const [c, g] = canvas(S, S)
+    const r = rng(41)
+    g.fillStyle = '#f2efe9'
+    g.fillRect(0, 0, S, S)
+    // fine bouclé loops
+    for (let i = 0; i < 16000; i++) {
+      const x = r() * S, y = r() * S
+      g.fillStyle = r() > 0.5 ? 'rgba(255,255,255,0.35)' : 'rgba(120,100,80,0.08)'
+      g.beginPath()
+      g.arc(x, y, 0.8 + r() * 1.4, 0, Math.PI * 2)
+      g.fill()
+    }
+    // tone-on-tone jacquard swirls (drawn 3x3 so the tile wraps seamlessly)
+    g.lineCap = 'round'
+    for (let i = 0; i < 70; i++) {
+      const x = r() * S, y = r() * S, rad = 10 + r() * 22, a0 = r() * 6.28, sweep = 2.4 + r() * 2.6
+      g.strokeStyle = `rgba(150,128,100,${0.06 + r() * 0.06})`
+      g.lineWidth = 1.4 + r() * 1.2
+      for (const ox of [-S, 0, S]) for (const oy of [-S, 0, S]) {
+        g.beginPath()
+        g.arc(x + ox, y + oy, rad, a0, a0 + sweep)
+        g.arc(x + ox + Math.cos(a0 + sweep) * rad * 0.55, y + oy + Math.sin(a0 + sweep) * rad * 0.55, rad * 0.45, a0 + sweep + Math.PI, a0 + sweep + Math.PI + 2.6, true)
+        g.stroke()
+      }
+    }
+    return tex(c, { repeat: [1, 1] })
+  })
+
 /* ---------------- Stage floor (ivory stone tiles) ---------------- */
 export const floorTexture = () =>
   memo('floor', () => {

@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import {
-  floorTexture, goldSlatsTexture, goldStringsTexture, hedgeTexture, marbleTexture, rugTexture, runnerTexture,
+  boucleTexture, floorTexture, goldSlatsTexture, goldStringsTexture, hedgeTexture, marbleTexture, rugTexture, runnerTexture,
 } from './textures'
 
 const std = (o) => new THREE.MeshStandardMaterial(o)
@@ -45,6 +45,20 @@ export const M = {
   ivoryGloss: std({ color: '#f3e9d4', roughness: 0.28 }),
   cream: std({ color: '#ecdfc4', roughness: 0.45 }),
   fabric: std({ color: '#f3ead8', roughness: 0.92 }),
+  // curved lounge sofa: warm cream bouclé / jacquard (client reference)
+  boucle: std({ map: boucleTexture(), bumpMap: boucleTexture(), bumpScale: 0.6, color: '#d8c4a3', roughness: 0.96 }),
+  boucleLight: std({ map: boucleTexture(), bumpMap: boucleTexture(), bumpScale: 0.6, color: '#e2d1b4', roughness: 0.96 }),
+  context: std({ color: '#e8e2d6', roughness: 0.9 }),
+  contextRoof: std({ color: '#c9c3b8', roughness: 0.85 }),
+  contextGlass: std({ color: '#5d6e78', roughness: 0.15, metalness: 0.4 }),
+  // flat site ground layers draw in renderOrder without depth writes (no z-fighting from far away)
+  paving: std({ color: '#bdb5a6', roughness: 0.95, depthWrite: false }),
+  gravel: std({ color: '#a8977c', roughness: 1, depthWrite: false }),
+  paint: std({ color: '#e9e4d8', roughness: 0.8, depthWrite: false }),
+  pondLawn: std({ color: '#4b6a36', roughness: 0.95, depthWrite: false }),
+  water: std({ color: '#3f7f95', roughness: 0.08, metalness: 0.2 }),
+  shedRoof: std({ color: '#aeb3b6', roughness: 0.5, metalness: 0.6 }),
+  screenWall: std({ color: '#efe6d4', roughness: 0.75 }),
   cover: std({ color: '#f7f3ea', roughness: 0.85 }),
   sash: std({ color: '#d9992e', roughness: 0.38, metalness: 0.35 }),
   cushionGreen: std({ color: '#8f9b3a', roughness: 0.75 }),

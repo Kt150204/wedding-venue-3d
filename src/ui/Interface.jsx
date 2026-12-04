@@ -184,7 +184,7 @@ export function HUD() {
 }
 
 /* ---------------- Section chips ---------------- */
-const CHIPS = [{ id: 'aerial', short: 'Overview' }, ...['stage', 'cradle', 'seating', 'cabanas', 'entrance', 'viewcutter', 'dining', 'buffet', 'dj'].map((id) => SECTION_BY_ID[id])]
+const CHIPS = [{ id: 'aerial', short: 'Overview' }, ...['stage', 'cradle', 'seating', 'cabanas', 'entrance', 'viewcutter', 'dining', 'buffet', 'dj', 'kitchen'].map((id) => SECTION_BY_ID[id])]
 function SectionBar() {
   const selected = useStore((s) => s.selected)
   const select = useStore((s) => s.select)
@@ -456,17 +456,19 @@ function About({ onClose }) {
         </div>
         <div className="info-body">
           <p>
-            Built in feet. Only two dimensions are given on the design plan; everything else is a proportional estimate from the plan and
-            standard event-furniture sizes. Turn on <b>Labels</b> (ruler icon) to see measurements in the scene.
+            Built in feet on the <b>Party Lawn</b> of the convention-hall master plan (40,000 sq.ft). The lawn outline and kitchen shed come
+            from that plan; the stage and cradle sizes come from the decor plan. Everything else is a proportional estimate from the decor
+            plan and standard event-furniture sizes. Turn on <b>Labels</b> (ruler icon) to see measurements in the scene.
           </p>
           <table>
             <tbody>
               <tr><td>Main curve stage</td><td>60 × 12 ft <span className="badge ok">From plan</span></td></tr>
               <tr><td>Cradle stage</td><td>24 × 20 ft <span className="badge ok">From plan</span></td></tr>
-              <tr><td>Overall lawn</td><td>≈ 124 × 124 ft <span className="badge est">Estimated</span></td></tr>
+              <tr><td>Party lawn</td><td>303 / 278′-5″ × 135′-11″ (40,000 sq.ft) <span className="badge ok">From plan</span></td></tr>
+              <tr><td>Kitchen shed</td><td>20 × 60 ft, 15 ft screen wall <span className="badge ok">From plan</span></td></tr>
               <tr><td>Stage height</td><td>≈ 3 ft <span className="badge est">Estimated</span></td></tr>
               <tr><td>Backdrop height</td><td>≈ 18 ft above stage <span className="badge est">Estimated</span></td></tr>
-              <tr><td>Lounge sofas</td><td>≈ 7.5 × 3 ft <span className="badge est">Estimated</span></td></tr>
+              <tr><td>Lounge sofas</td><td>Curved bouclé, ≈ 8.5 × 3.4 ft <span className="badge est">Estimated</span></td></tr>
               <tr><td>Cabanas</td><td>≈ 13 × 12 ft <span className="badge est">Estimated</span></td></tr>
               <tr><td>View cutter</td><td>≈ 26 × 16 ft <span className="badge est">Estimated</span></td></tr>
               <tr><td>Dining tables</td><td>≈ 6 ft round <span className="badge est">Estimated</span></td></tr>
@@ -475,7 +477,9 @@ function About({ onClose }) {
           </table>
           <p className="muted">
             Cradle stage orientation: the plan draws it as 20 ft across × 24 ft tall while labelling it 24 ft (W) × 20 ft (D); it is modelled facing
-            the guests (toward the centre) so both readings hold. Chair count (46) and exact spacing are estimates.
+            the guests (toward the centre) so both readings hold. Chair count (46) and exact spacing are estimates. The decor plan is laid
+            along the lawn with the stage at the east end and the buffet in front of the kitchen screen wall; the master plan is marked
+            N.T.S., so its written dimensions are used. Surrounding buildings are context only (approximate footprints, estimated heights).
           </p>
         </div>
       </div>

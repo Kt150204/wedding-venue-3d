@@ -8,7 +8,7 @@ import { STEPS, useStore } from '../store'
 import { G } from '../three/materials'
 import { isSmallScreen, isTouch } from '../three/util'
 import { SECTIONS } from '../config/layout'
-import { Atmosphere, Boundary, Ground } from './Environment'
+import { Atmosphere, Boundary, Ground, KitchenShed, SiteContext } from './Environment'
 import { MainStage } from './MainStage'
 import { CradleStage } from './CradleStage'
 import { Seating } from './Seating'
@@ -29,6 +29,7 @@ function LawnAndSky() {
     <>
       <Atmosphere shadowSize={SHADOW} />
       <Ground />
+      <SiteContext />
     </>
   )
 }
@@ -40,7 +41,7 @@ function Lounges() {
     </>
   )
 }
-const PARTS = [LawnAndSky, Boundary, MainStage, CradleStage, Seating, Lounges, Entrance, ViewCutter, Dining, FoodCounter, Flowers]
+const PARTS = [LawnAndSky, Boundary, MainStage, CradleStage, Seating, Lounges, Entrance, ViewCutter, Dining, FoodCounter, KitchenShed, Flowers]
 
 /** Mounts the venue one section per frame so the loader shows real progress and the UI never freezes. */
 function Progressive() {

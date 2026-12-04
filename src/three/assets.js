@@ -13,28 +13,153 @@ const once = (k, fn) => {
 }
 const lathe = (pts, seg = 20) => new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), seg)
 
-/* ---------------- Lounge sofa (3-seater, 7.5 ft) ---------------- */
+/* ---------------- Curved lounge sofa (client reference) ----------------
+   Kidney / crescent sofa in cream bouclé: one continuous curved seat, a thick
+   rounded back that wraps around both ends into drum-shaped arms, four
+   matching throw pillows and small gold bun feet.  ≈ 8.5 ft wide × 3.4 ft deep.
+   Plan geometry: arcs around a centre C = (0, CZ) in front of the sofa.        */
+const SOFA_R = 6.2 // outer back radius
+const SOFA_TH = 0.66 // half sweep angle (rad)
+const SOFA_RI = 3.3 // seat front radius
+const SOFA_CZ = 4.6 // arc centre (back of sofa at z ≈ -1.6)
+const sofaPt = (r, a) => [r * Math.sin(a), SOFA_CZ - r * Math.cos(a)] // world [x, z]
+
+/** Closed "bean" outline (annular sector with round ends) as a THREE.Shape in extrude space (x, -z). */
+function beanShape(r0, r1, a, n = 24, capN = 10) {
+  const pts = []
+  const m = (r0 + r1) / 2, cr = (r1 - r0) / 2
+  for (let i = 0; i <= n; i++) pts.push(sofaPt(r1, -a + (2 * a * i) / n))
+  for (const s of [1, -1]) {
+    const ea = s * a
+    const [mx, mz] = sofaPt(m, ea)
+    const rad = [Math.sin(ea), -Math.cos(ea)] // outward
+    const tan = [s * Math.cos(ea), s * Math.sin(ea)] // away from the middle
+    for (let j = 1; j < capN; j++) {
+      const ps = (Math.PI * j) / capN
+      const k = s > 0 ? 1 : -1
+      pts.push([mx + cr * (k * Math.cos(ps) * rad[0] + Math.sin(ps) * tan[0]), mz + cr * (k * Math.cos(ps) * rad[1] + Math.sin(ps) * tan[1])])
+    }
+    if (s > 0) for (let i = 0; i <= n; i++) pts.push(sofaPt(r0, a - (2 * a * i) / n))
+  }
+  return new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x, -z)))
+}
+/** Extrude a plan shape upward between y0 and y1 with a soft upholstered bevel. */
+function puffy(shape, y0, y1, b) {
+  const g = new THREE.ExtrudeGeometry(shape, { depth: Math.max(0.01, y1 - y0 - 2 * b), bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 3, curveSegments: 8 })
+  g.rotateX(-Math.PI / 2)
+  g.translate(0, y0 + b, 0)
+  return g
+}
+/** Sweep a rounded-rectangle (superellipse) section along a plan path; heights vary per point; domed ends. */
+function sweepBolster(path, halfW, yBottom, tops, M = 14) {
+  const rings = []
+  const n = path.length
+  for (let k = 0; k < n; k++) {
+    const a = path[Math.max(0, k - 1)], b = path[Math.min(n - 1, k + 1)]
+    const t = new THREE.Vector2(b[0] - a[0], b[1] - a[1]).normalize()
+    rings.push({ p: path[k], t, nrm: [-t.y, t.x], top: tops[k], s: 1, off: 0 })
+  }
+  // domed caps
+  const cap = (end, dir) => {
+    const out = []
+    for (let i = 1; i <= 5; i++) {
+      const g = (i / 5) * (Math.PI / 2)
+      out.push({ ...end, s: Math.cos(g), off: dir * halfW * Math.sin(g) * 0.95 })
+    }
+    return out
+  }
+  const all = [...cap(rings[0], -1).reverse(), ...rings, ...cap(rings[n - 1], 1)]
+  const pos = [], uv = [], idx = []
+  let dist = 0
+  all.forEach((r, k) => {
+    if (k) dist += Math.hypot(r.p[0] - all[k - 1].p[0], r.p[1] - all[k - 1].p[1]) + Math.abs(r.off - all[k - 1].off)
+    const yc = (yBottom + r.top) / 2, h = (r.top - yBottom) / 2
+    const px = r.p[0] + r.t.x * r.off, pz = r.p[1] + r.t.y * r.off
+    for (let j = 0; j <= M; j++) {
+      const be = (j / M) * Math.PI * 2
+      const c = Math.cos(be), s = Math.sin(be)
+      const cx = Math.sign(c) * Math.abs(c) ** 0.7 * halfW * r.s
+      const cy = Math.sign(s) * Math.abs(s) ** 0.7 * h * r.s
+      pos.push(px + r.nrm[0] * cx, yc + cy, pz + r.nrm[1] * cx)
+      uv.push(dist, (j / M) * 3.2)
+    }
+  })
+  for (let k = 0; k < all.length - 1; k++)
+    for (let j = 0; j < M; j++) {
+      const a = k * (M + 1) + j, b = a + M + 1
+      idx.push(a, b, a + 1, b, b + 1, a + 1)
+    }
+  const g = new THREE.BufferGeometry()
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3))
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2))
+  g.setIndex(idx)
+  return safeNormals(g)
+}
+/** Soft square throw pillow (front faces +Z), pinched thinner at the corners. */
+function pillowGeo(w = 1.5) {
+  const g = new THREE.SphereGeometry(1, 14, 10)
+  const p = g.attributes.position
+  for (let i = 0; i < p.count; i++) {
+    let x = p.getX(i), y = p.getY(i), z = p.getZ(i)
+    x = Math.sign(x) * Math.abs(x) ** 0.4
+    y = Math.sign(y) * Math.abs(y) ** 0.4
+    const pinch = 1 - 0.55 * Math.max(Math.abs(x), Math.abs(y)) ** 3
+    p.setXYZ(i, (x * w) / 2, (y * w) / 2, z * 0.3 * pinch)
+  }
+  g.deleteAttribute('normal')
+  return safeNormals(g)
+}
+
 export const sofaGeo = () =>
   once('sofa', () => {
-    const fabric = merge([
-      xf(rbox(7.4, 0.95, 3.0, 0.3, 3), { p: [0, 0.78, 0] }),
-      xf(bendZ(rbox(7.6, 1.95, 0.75, 0.35, 3), 0.012), { p: [0, 1.95, -1.15] }),
-      xf(rbox(0.82, 1.25, 3.05, 0.38, 3), { p: [-3.45, 1.45, 0.02] }),
-      xf(rbox(0.82, 1.25, 3.05, 0.38, 3), { p: [3.45, 1.45, 0.02] }),
-    ])
-    const seat = merge([
-      xf(rbox(3.0, 0.42, 2.35, 0.18, 3), { p: [-1.52, 1.43, 0.22] }),
-      xf(rbox(3.0, 0.42, 2.35, 0.18, 3), { p: [1.52, 1.43, 0.22] }),
-      xf(rbox(2.0, 1.2, 0.45, 0.2, 3), { p: [0, 2.15, -0.62], r: [-0.22, 0, 0] }),
-    ])
-    const green = merge([
-      xf(rbox(1.4, 1.2, 0.42, 0.2, 3), { p: [-2.35, 2.12, -0.5], r: [-0.25, 0.25, 0] }),
-      xf(rbox(1.4, 1.2, 0.42, 0.2, 3), { p: [2.35, 2.12, -0.5], r: [-0.25, -0.25, 0] }),
-    ])
-    const legs = []
-    for (const x of [-3.5, 3.5]) for (const z of [-1.3, 1.3]) legs.push(xf(cyl(0.1, 0.07, 0.34, 10), { p: [x, 0.17, z] }))
-    legs.push(xf(box(7.2, 0.07, 0.07), { p: [0, 0.34, 1.5] }))
-    return { fabric, cushionIvory: seat, cushionGreen: green, gold: merge(legs) }
+    const R = SOFA_R, TH = SOFA_TH, RI = SOFA_RI
+    const RO = R - 0.15 // base outline radius
+    const base = puffy(beanShape(RI + 0.2, RO - 0.2, TH), 0.22, 1.2, 0.2)
+    const seat = puffy(beanShape(RI + 0.15, R - 0.65, TH - 0.03), 1.1, 1.6, 0.17)
+    // back + arms: one bolster that follows the back arc and wraps round both end caps to the front
+    const HW = 0.42
+    const m = (RI + RO) / 2, cr = (RO - RI) / 2 - HW
+    const path = [], tops = []
+    const capPts = (s) => {
+      const ea = s * TH
+      const [mx, mz] = sofaPt(m, ea)
+      const rad = [Math.sin(ea), -Math.cos(ea)], tan = [s * Math.cos(ea), s * Math.sin(ea)]
+      const out = []
+      for (let j = 0; j <= 10; j++) {
+        const ps = (Math.PI * 0.86 * j) / 10
+        out.push([mx + cr * (Math.cos(ps) * rad[0] + Math.sin(ps) * tan[0]), mz + cr * (Math.cos(ps) * rad[1] + Math.sin(ps) * tan[1]), j / 10])
+      }
+      return out
+    }
+    const left = capPts(-1).reverse()
+    for (const [x, z, f] of left) { path.push([x, z]); tops.push(2.75 - 0.6 * f ** 1.3) }
+    for (let i = 1; i < 26; i++) {
+      const a = -TH + (2 * TH * i) / 26
+      path.push(sofaPt(RO - HW, a))
+      const e = Math.min(1, (TH - Math.abs(a)) / 0.18) // ease the back height into the arms
+      tops.push(2.75 - 0.03 * (1 - e))
+    }
+    for (const [x, z, f] of capPts(1)) { path.push([x, z]); tops.push(2.75 - 0.6 * f ** 1.3) }
+    const bolster = sweepBolster(path, HW, 0.3, tops)
+
+    const pillows = []
+    for (const s of [-1, 1]) {
+      for (const [da, yaw, h] of [[0.06, 0.32, 2.3], [0.36, 0.1, 2.33]]) {
+        const a = s * (TH - da)
+        const [x, z] = sofaPt(RO - HW * 2 - 0.32, a)
+        const g = pillowGeo(1.45)
+        g.rotateX(-0.3)
+        g.rotateY(-a - s * yaw)
+        g.translate(x, h, z)
+        pillows.push(g)
+      }
+    }
+    const feet = []
+    for (const [r, a] of [[RO - 0.55, TH - 0.12], [RO - 0.55, -(TH - 0.12)], [RI + 0.55, TH - 0.05], [RI + 0.55, -(TH - 0.05)], [RO - 0.55, 0]]) {
+      const [x, z] = sofaPt(r, a)
+      feet.push(xf(cyl(0.13, 0.1, 0.26, 12), { p: [x, 0.13, z] }))
+    }
+    return { boucle: merge([base, seat, bolster]), boucleLight: merge(pillows), gold: merge(feet) }
   })
 
 /* ---------------- Ceremony chair with cover & gold sash ---------------- */

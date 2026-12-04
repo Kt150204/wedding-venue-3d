@@ -2,7 +2,7 @@ import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Html, Line } from '@react-three/drei'
 import { useStore } from '../store'
-import { CRADLE, SECTIONS, SECTION_BY_ID, STAGE } from '../config/layout'
+import { COUNTER, CRADLE, KITCHEN, LAWN, SECTIONS, SECTION_BY_ID, STAGE, VIEW_CUTTER } from '../config/layout'
 
 /* ---------------- Dimension line with label ---------------- */
 function Dim({ a, b, label, ok, tick = [0, 0, 1] }) {
@@ -21,7 +21,7 @@ function Dim({ a, b, label, ok, tick = [0, 0, 1] }) {
   )
 }
 
-const LABEL_Y = { stage: 24, cradle: 17, seating: 6, cabanas: 15, dj: 13, entrance: 19, viewcutter: 19, dining: 7, buffet: 7 }
+const LABEL_Y = { stage: 24, cradle: 17, seating: 6, cabanas: 15, dj: 13, entrance: 19, viewcutter: 19, dining: 7, buffet: 7, kitchen: 18 }
 
 export function Labels() {
   const labels = useStore((s) => s.labels)
@@ -36,11 +36,16 @@ export function Labels() {
       <Dim a={[33, 3.3, sz]} b={[33, 3.3, sz + 12]} label="12 ft" ok tick={[1, 0, 0]} />
       <Dim a={[cx + 10 + 4.6, 2.5, cz - 12]} b={[cx + 10 + 4.6, 2.5, cz + 12]} label="24 ft" ok tick={[1, 0, 0]} />
       <Dim a={[cx - 10, 2.5, cz - 13.5]} b={[cx + 10, 2.5, cz - 13.5]} label="20 ft" ok />
+      {/* party lawn — master plan */}
+      <Dim a={[LAWN.xN - 4, 0.6, LAWN.zE]} b={[LAWN.xN - 4, 0.6, LAWN.zWN]} label="303 ft · north edge" ok tick={[1, 0, 0]} />
+      <Dim a={[LAWN.xS + 4, 0.6, LAWN.zE]} b={[LAWN.xS + 4, 0.6, LAWN.zWS]} label="278 ft 5 in · south edge" ok tick={[1, 0, 0]} />
+      <Dim a={[LAWN.xN, 0.6, LAWN.zE - 4]} b={[LAWN.xS, 0.6, LAWN.zE - 4]} label="135 ft 11 in · east edge" ok />
+      <Dim a={[LAWN.xN, 0.6, LAWN.zWN + 4]} b={[LAWN.xS, 0.6, LAWN.zWS + 4]} label="135 ft 2 in · west edge" ok />
+      <Dim a={[-KITCHEN.length / 2, 12.5, KITCHEN.zWall + KITCHEN.depth + 1.5]} b={[KITCHEN.length / 2, 12.5, KITCHEN.zWall + KITCHEN.depth + 1.5]} label="Kitchen shed 60 ft" ok />
+      <Dim a={[KITCHEN.length / 2 + 2, 12.5, KITCHEN.zWall]} b={[KITCHEN.length / 2 + 2, 12.5, KITCHEN.zWall + KITCHEN.depth]} label="20 ft" ok tick={[1, 0, 0]} />
       {/* estimated */}
-      <Dim a={[-62, 0.6, 67]} b={[62, 0.6, 67]} label="≈ 124 ft (est.)" />
-      <Dim a={[-65, 0.6, -60]} b={[-65, 0.6, 64]} label="≈ 124 ft (est.)" tick={[1, 0, 0]} />
-      <Dim a={[-13, 0.5, 19.5]} b={[13, 0.5, 19.5]} label="≈ 26 ft" />
-      <Dim a={[-47.5, 0.5, 62]} b={[47.5, 0.5, 62]} label="≈ 95 ft" />
+      <Dim a={[-13, 0.5, VIEW_CUTTER.z + 3.5]} b={[13, 0.5, VIEW_CUTTER.z + 3.5]} label="≈ 26 ft" />
+      <Dim a={[-47.5, 0.5, COUNTER.zFront + 4]} b={[47.5, 0.5, COUNTER.zFront + 4]} label="≈ 95 ft" />
       {SECTIONS.map((s) => (
         <Html key={s.id} position={[s.center[0], LABEL_Y[s.id] ?? 8, s.center[1]]} center zIndexRange={[30, 0]}>
           <button className="sec-tag" onClick={() => select(s.id)}>

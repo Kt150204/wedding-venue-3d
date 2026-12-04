@@ -2,7 +2,7 @@ import { create } from 'zustand'
 import { isSmallScreen, isTouch } from './three/util'
 
 export const STEPS = [
-  'Lawn, sky & landscape',
+  'Party lawn & site',
   'Decorative boundary',
   'Main curve stage',
   'Cradle stage',
@@ -12,6 +12,7 @@ export const STEPS = [
   'View cutter',
   'Dining tables',
   'Buffet counter',
+  'Kitchen shed & screen wall',
   'Floral installations',
   'Lighting & materials',
 ]

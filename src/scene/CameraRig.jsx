@@ -4,7 +4,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { CameraControls } from '@react-three/drei'
 import CameraControlsImpl from 'camera-controls'
 import { useStore } from '../store'
-import { EYE, SECTION_BY_ID, VENUE, VIEWS, WALK_START } from '../config/layout'
+import { EYE, LAWN, SECTION_BY_ID, VIEWS, WALK_START, lawnWestZ } from '../config/layout'
 
 const { ACTION } = CameraControlsImpl
 
@@ -25,13 +25,14 @@ export function goToView(c, camera, v, smooth = true, sheet = false) {
   // phones: the info sheet covers the lower half, so lift the subject into the upper half
   c.setFocalOffset(0, sheet && portrait ? d * 0.2 : 0, 0, smooth)
   const [tx, ty, tz] = v.target
+  const az = portrait && v.azPortrait !== undefined ? v.azPortrait : v.az
   const sp = Math.sin(v.polar), cp = Math.cos(v.polar)
-  return c.setLookAt(tx + d * sp * Math.sin(v.az), ty + d * cp, tz + d * sp * Math.cos(v.az), tx, ty, tz, smooth)
+  return c.setLookAt(tx + d * sp * Math.sin(az), ty + d * cp, tz + d * sp * Math.cos(az), tx, ty, tz, smooth)
 }
 
 function configureOrbit(c) {
   c.minDistance = 6
-  c.maxDistance = 750
+  c.maxDistance = 900
   c.minPolarAngle = 0
   c.maxPolarAngle = Math.PI * 0.485
   c.azimuthRotateSpeed = 1
@@ -48,7 +49,7 @@ function configureOrbit(c) {
   c.dollyToCursor = true
   c.smoothTime = 0.55
   c.draggingSmoothTime = 0.1
-  c.setBoundary(new THREE.Box3(new THREE.Vector3(-160, 0, -160), new THREE.Vector3(160, 60, 160)))
+  c.setBoundary(new THREE.Box3(new THREE.Vector3(-260, 0, -190), new THREE.Vector3(220, 80, 330)))
   c.zoomTo(1, true)
 }
 
@@ -70,8 +71,9 @@ function configureWalk(c) {
   c.draggingSmoothTime = 0.08
 }
 
-const clampX = (x) => THREE.MathUtils.clamp(x, VENUE.xMin + 2, VENUE.xMax + 6)
-const clampZ = (z) => THREE.MathUtils.clamp(z, VENUE.zMin + 2, VENUE.zMax - 2)
+// walkthrough stays on the lawn (slanted west edge) — plus a few feet out through the south entrance
+const clampX = (x) => THREE.MathUtils.clamp(x, LAWN.xN + 2, LAWN.xS + 6)
+const clampZ = (z, x = 0) => THREE.MathUtils.clamp(z, LAWN.zE + 2, lawnWestZ(THREE.MathUtils.clamp(x, LAWN.xN, LAWN.xS)) - 2)
 
 export function CameraRig() {
   const ref = useRef()
@@ -83,6 +85,7 @@ export function CameraRig() {
 
   useEffect(() => {
     rig.controls = ref.current
+    window.__rig = rig // used by the screenshot scripts
     configureOrbit(ref.current)
     goToView(ref.current, camera, VIEWS.intro, false)
   }, [camera])
@@ -109,7 +112,7 @@ export function CameraRig() {
         const dir = new THREE.Vector3(x, 0, z).sub(c.getPosition(_p).setY(0)).normalize()
         const stand = new THREE.Vector3(x, EYE, z).addScaledVector(dir, -Math.max(s.size[0], s.size[1]) * 0.55 - 4)
         stand.x = clampX(stand.x)
-        stand.z = clampZ(stand.z)
+        stand.z = clampZ(stand.z, stand.x)
         c.setLookAt(stand.x, EYE, stand.z, stand.x + dir.x, EYE + 0.15, stand.z + dir.z, true)
       } else goToView(c, camera, s.view, true, true)
     } else if (cmd.type === 'walk') {
@@ -130,7 +133,7 @@ export function CameraRig() {
       dir.normalize()
       const stop = Math.max(0, len - 2.5)
       const nx = clampX(pos.x + dir.x * stop)
-      const nz = clampZ(pos.z + dir.z * stop)
+      const nz = clampZ(pos.z + dir.z * stop, nx)
       c.setLookAt(nx, EYE, nz, nx + dir.x, EYE, nz + dir.z, true)
     }
   }, [cmd, camera])
@@ -186,7 +189,7 @@ export function CameraRig() {
       if (walkInput.s) c.truck(walkInput.s * step, 0, false)
       c.getPosition(_p)
       c.getTarget(_t)
-      const nx = clampX(_p.x), nz = clampZ(_p.z)
+      const nx = clampX(_p.x), nz = clampZ(_p.z, nx)
       if (nx !== _p.x || nz !== _p.z || Math.abs(_p.y - EYE) > 0.01) {
         c.setLookAt(nx, EYE, nz, nx + (_t.x - _p.x), EYE + (_t.y - _p.y), nz + (_t.z - _p.z), false)
       }

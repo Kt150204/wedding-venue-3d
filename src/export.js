@@ -164,8 +164,8 @@ export async function exportGLB(scene, { save = true } = {}) {
   return blob
 }
 
-/** USDZ for iPhone/iPad AR Quick Look — tabletop scale 1:40 so it fits on a table. */
-export async function exportUSDZ(scene, { save = true, scale = FT / 40 } = {}) {
+/** USDZ for iPhone/iPad AR Quick Look — 1:100 scale, so the 303-ft lawn is ≈ 0.9 m long on a table or floor. */
+export async function exportUSDZ(scene, { save = true, scale = FT / 100 } = {}) {
   const { USDZExporter } = await import('three/examples/jsm/exporters/USDZExporter.js')
   const root = scene.getObjectByName('venue')
   const baked = bakeVenue(root, { scale, flowerStride: 3 })

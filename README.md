@@ -1,8 +1,28 @@
 # Wedding Venue Design — Interactive 3D
 
-A browser-based, to-scale 3D model of the wedding venue plan. Clients open a link on their phone, tablet or computer and can orbit, zoom, walk through at eye level and tap any structure for details. Nothing needs to be installed.
+A browser-based, to-scale 3D model of the wedding decor plan, set on the real **Party Lawn** (40,000 sq.ft) of the convention-hall master plan. Clients open a link on their phone, tablet or computer and can orbit, zoom, walk through at eye level and tap any structure for details. Nothing needs to be installed.
 
 ![Aerial view](screenshots/01-aerial-day.jpg)
+
+## The site
+
+The decor sits on the Party Lawn from the master plan (*AR_CON_MASTER PLAN LVL-R5*, rev. R2, 20-02-2025):
+
+- The lawn is a trapezoid:
+  - 303 ft north edge
+  - 278 ft 5 in south edge
+  - 135 ft 11 in east edge
+  - 135 ft 2 in slanted west edge
+- The existing **kitchen shed** (20 × 60 ft) and its **15 ft screen wall** stand at the west end.
+- The convention hall, lobby, lotus pond, driveways and bus parking are shown around the lawn as plain context blocks. Their footprints are approximate and their heights are estimated.
+
+The decor reference was drawn portrait, with the stage at the top and the 60 ft stage spanning about half the width. That matches the lawn's 136 ft short side, so the decor runs along the lawn's length:
+
+- **Main stage** at the east end.
+- **Buffet** at the west end, in front of the kitchen screen wall, for the shortest service run.
+- **Entrance** on the south edge, from the bus-parking side, facing into the lawn. This is "right side, facing left" in the decor drawing.
+
+The **Top** view shows north-up on computers, matching the master plan, and stage-up on phones, matching the decor drawing.
 
 ## What's in the venue
 
@@ -10,13 +30,14 @@ A browser-based, to-scale 3D model of the wedding venue plan. Clients open a lin
 |---|---|
 | Main curve stage | 60 × 12 ft curved platform with a radiating staircase, a flute and twin-peacock-feather backdrop, two LED screens, gold slat panels, candle pillars and colonnade wings |
 | Cradle stage | 24 × 20 ft raised platform with a hanging gilded swing, floral canopy, drapes, chandelier and string-light curtain |
-| Guest seating | 3 rows × 4 lounge sofas with side tables, then 3 curved rows of sash chairs (46) |
+| Guest seating | 3 rows × 4 curved cream bouclé sofas (the client's sofa design: one curved seat, drum arms, 4 matching pillows, gold bun feet) with side tables, then 3 curved rows of sash chairs (46) |
 | Cabanas + DJ | 2 draped cabanas with sofas and chandeliers; DJ console with truss, moving heads and speakers in between |
 | Entrance | Floral arch facing into the venue, jasmine and rose strings, urns, a welcome sign and a lantern-lined runner |
 | View cutter | Twin golden peacocks on a bead curtain with marigold and magenta torans |
 | Dining | 3 round tables with linen, chargers, glassware, centrepieces and gold chiavari chairs |
 | Buffet | U-shaped counter with backlit gold fascia, chafing dishes, lanterns and palms |
-| Boundary | Floral hedge with twinkling fairy lights and lantern posts |
+| Boundary | Floral hedge along the lawn outline, with twinkling fairy lights and lantern posts |
+| Kitchen shed | Existing 20 × 60 ft shed with a 15 ft screen wall behind the buffet (from the master plan) |
 
 About 12,600 individual flowers are drawn in a single GPU pass.
 
@@ -37,21 +58,25 @@ On iPhone, Safari doesn't allow true full-screen for web pages. Use **Share → 
 
 ## Dimensions: what's verified and what's estimated
 
-Units are feet. Only two dimensions come from the plan:
+Units are feet. These come from the drawings:
 
-- **Main stage:** 60 ft wide × 12 ft deep
-- **Cradle stage:** 24 ft wide × 20 ft deep
+- **Party lawn:** 303 ft / 278 ft 5 in × 135 ft 11 in (40,000 sq.ft), from the master plan
+- **Kitchen shed:** 20 × 60 ft, with a 15 ft screen wall, from the master plan
+- **Main stage:** 60 ft wide × 12 ft deep, from the decor plan
+- **Cradle stage:** 24 ft wide × 20 ft deep, from the decor plan
 
-Everything else is a proportional estimate from the drawing plus standard event-furniture sizes. The app labels each one "Estimated" in the info cards and in the Labels mode:
+The master plan is marked N.T.S. (not to scale), so its written dimensions are used. Positions such as the kitchen shed's are scaled from the drawing.
+
+Everything else is a proportional estimate from the decor drawing plus standard event-furniture sizes. The app labels each one "Estimated" in the info cards and in the Labels mode:
 
 | Item | Estimate |
 |---|---|
-| Overall lawn | ≈ 124 × 124 ft |
+| Screen wall length | ≈ 80 ft (scaled from the plan) |
 | Stage height | ≈ 3 ft (4 risers of 9") |
 | Backdrop height | ≈ 18 ft above the stage |
 | LED screens | ≈ 14 × 8 ft |
 | Cabanas | ≈ 13 × 12 ft |
-| Sofas | ≈ 7.5 × 3 ft |
+| Curved sofas | ≈ 8.5 × 3.4 ft |
 | View cutter | ≈ 26 × 16 ft |
 | Dining tables | ≈ 6 ft round |
 | Buffet | ≈ 95 ft front run, 12 ft arms, 3 ft deep |
@@ -62,6 +87,8 @@ All positions and sizes live in one file, [src/config/layout.js](src/config/layo
 **Cradle orientation.** The plan draws the cradle stage as 20 ft across × 24 ft tall but labels it "24 ft (W) × 20 ft (D)". It is modelled facing the guests, toward the centre of the lawn, so both readings hold.
 
 The plan has no exact chair count; 46 is an estimate.
+
+**Open lawn.** The decor drawing compresses the lawn's length. At true scale, the listed items fill the east (ceremony) and west (dining) ends, leaving open lawn around the view cutter. That space can take more dining tables, lounges or a dance floor; change the counts and positions in [src/config/layout.js](src/config/layout.js).
 
 ## Run locally
 
@@ -85,8 +112,8 @@ The build uses relative paths, so it also works from a sub-folder.
 
 ## 3D model downloads
 
-- `public/models/wedding-venue.glb`: complete venue at real scale (meters), about 18 MB. Opens in Blender, Windows 3D Viewer, online glTF viewers and similar tools.
-- `public/models/wedding-venue.usdz`: iPhone and iPad AR Quick Look at **1:40 tabletop scale**, about 38 MB, with a lighter flower density.
+- `public/models/wedding-venue.glb`: the party lawn and all decor at real scale (meters), about 21 MB. The surrounding buildings are not included. Opens in Blender, Windows 3D Viewer, online glTF viewers and similar tools.
+- `public/models/wedding-venue.usdz`: iPhone and iPad AR Quick Look at **1:100 scale**, so the lawn is about 0.9 m long. About 44 MB, with a lighter flower density.
 
 After changing the design, regenerate both files with `npm run dev` and then, in a second terminal, `npm run export-models`. To re-capture `./screenshots`, run `npm run screenshots` the same way. Both scripts drive a locally installed Chrome or Edge.
 
