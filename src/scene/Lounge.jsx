@@ -11,6 +11,7 @@ import { Asset, FairyLights, WarmLight } from './common'
 /* ======================= Cabana ======================= */
 const CW = CABANA.width // 13 (local X, front width)
 const CD = CABANA.depth // 12 (local Z)
+const CABS = CABANAS.filter((c) => c.style !== 'stall') // the entrance pair are open stalls (ActivityStall.jsx)
 const PH = 10 // post height
 const PX = CW / 2 - 0.4
 const PZ = CD / 2 - 0.4
@@ -46,7 +47,7 @@ function buildCabana() {
 }
 
 export function cabanaFlora(F) {
-  for (const c of CABANAS) {
+  for (const c of CABS) {
     F.frame([c.x, 0, c.z], CABANA.rotY, () => {
       F.garland(archXY(PX * 2 + 0.8, BASE + PH + 0.2, 2.3, 30, PZ + 0.1), 380, 1.15, { up: 0.55, size: [0.38, 0.56] })
       F.garland([new THREE.Vector3(-PX - 0.3, BASE + PH, PZ), new THREE.Vector3(-PX - 0.3, BASE + PH - 3.5, PZ)], 40, 0.6, { up: 0 })
@@ -160,14 +161,14 @@ export function Cabanas() {
   const g = useMemo(buildCabana, [])
   const fit = useMemo(() => ({ mehndi: buildMehndi(), thali: buildThali() }), [])
   const signs = useMemo(
-    () => Object.fromEntries(CABANAS.map((c) => {
+    () => Object.fromEntries(CABS.map((c) => {
       const map = bannerTexture(c.title, c.sub)
       return [c.id, new THREE.MeshStandardMaterial({ map, emissiveMap: map, emissive: '#ffffff', emissiveIntensity: 0.18, roughness: 0.6 })]
     })),
     [],
   )
   const designBoard = useMemo(() => new THREE.MeshStandardMaterial({ map: mehndiTexture(), roughness: 0.7 }), [])
-  return CABANAS.map((c) => (
+  return CABS.map((c) => (
     <group key={c.id} name={c.id} position={[c.x, 0, c.z]} rotation-y={CABANA.rotY}>
       <mesh geometry={g.deck} material={M.ivoryGloss} castShadow receiveShadow />
       <mesh geometry={g.trim} material={G.warm} />

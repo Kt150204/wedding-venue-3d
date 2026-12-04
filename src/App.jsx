@@ -9,7 +9,7 @@ export default function App() {
   useEffect(() => {
     const done = () => setFontsReady(true)
     Promise.race([
-      Promise.all([document.fonts.load('600 40px "Cormorant Garamond"'), document.fonts.load('italic 600 40px "Cormorant Garamond"'), document.fonts.load('500 20px "Jost"')]),
+      Promise.all([document.fonts.load('600 40px "Cormorant Garamond"'), document.fonts.load('italic 600 40px "Cormorant Garamond"'), document.fonts.load('500 20px "Jost"'), document.fonts.load('700 40px "Jost"')]),
       new Promise((r) => setTimeout(r, 1500)),
     ]).then(done, done)
   }, [])

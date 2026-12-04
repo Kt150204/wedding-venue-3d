@@ -25,6 +25,7 @@ const shots = [
   ['08b-kundan-mehndi', (s) => { s.clearSelection(); window.__rig.controls.setLookAt(37, 7.5, 34, 57, 3.2, 24, true) }],
   ['08c-thali-covers', (s) => { s.clearSelection(); window.__rig.controls.setLookAt(37, 8, 52, 57, 3.5, 42, true) }],
   ['08e-activities-entrance', (s) => s.select('cabanas2')],
+  ['08f-activity-stalls', (s) => { s.clearSelection(); window.__rig.controls.setLookAt(38, 7, 87, 58, 4, 87, true) }],
   ['08d-stage-wing', (s) => { s.clearSelection(); window.__rig.controls.setLookAt(24, 9, -18, 34, 5, -48, true) }],
   ['09-dj', (s) => s.select('dj')],
   ['09a-dj-right', (s) => s.select('dj2')],

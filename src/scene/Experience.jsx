@@ -15,6 +15,7 @@ import { CradleStage } from './CradleStage'
 import { TablaStation } from './TablaStation'
 import { Seating } from './Seating'
 import { Cabanas, DJBooth, FeatureTrees } from './Lounge'
+import { ActivityStalls } from './ActivityStall'
 import { Entrance } from './Entrance'
 import { ViewCutter } from './ViewCutter'
 import { Dining, FoodCounter } from './Dining'
@@ -56,6 +57,7 @@ function Lounges() {
   return (
     <>
       <Cabanas />
+      <ActivityStalls />
       <DJBooth />
       <FeatureTrees />
     </>

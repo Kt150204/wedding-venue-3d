@@ -72,8 +72,9 @@ const THALI = { kind: 'thali', title: 'Design Your Thali Covers', sub: 'decorate
 export const CABANAS = [
   { id: 'mehndi', x: 57, z: 24, ...MEHNDI },
   { id: 'thali', x: 57, z: 42, ...THALI },
-  { id: 'mehndi2', x: 57, z: 79, ...MEHNDI },
-  { id: 'thali2', x: 57, z: 95, ...THALI },
+  // by the entrance: open activity stalls, a flex backdrop with a table in front (client reference)
+  { id: 'mehndi2', x: 57, z: 79, ...MEHNDI, style: 'stall', lines: ['KUNDAN', 'MEHNDI'] },
+  { id: 'thali2', x: 57, z: 95, ...THALI, style: 'stall', lines: ['DESIGN YOUR', 'THALI COVERS'] },
 ]
 export const CABANA = { width: 13, depth: 12, rotY: -Math.PI / 2 } // faces -X (into venue)
 // DJ consoles on both sides of the stage (client feedback), angled toward the guests. The right-hand one stands on
@@ -208,15 +209,15 @@ export const SECTIONS = [
   },
   {
     id: 'cabanas2',
-    name: 'Activities by the Entrance: Kundan Mehndi & Thali Covers',
+    name: 'Activity Stalls by the Entrance: Kundan Mehndi & Thali Covers',
     short: 'Activities 2',
-    center: [57, 87], size: [14, 30], height: 13,
-    desc: 'A second pair of the same two activity cabanas on the south side, between the second tree highlight and the inner entrance arch (client map mark-up), so guests arriving along the runner find Kundan Mehndi and Design Your Thali Covers close by. Fitted out exactly like the first pair: a mehndi artist’s corner with a guest sofa, artist stools and trays of henna cones and kundan stones, and a craft table set with thalis, colourful covers and trims, under gilded posts, floral crowns, sheer champagne drapes and chandeliers.',
+    center: [57, 87], size: [14, 30], height: 9,
+    desc: 'Two open activity stalls on the south side, between the second tree highlight and the inner entrance arch (client reference). Each has a printed flex backdrop with a sunburst print and a framed signboard, in a pink frame, and a long table in front with a white top cloth over a pleated pink and lavender skirt. Kundan Mehndi: trays of henna cones, bowls of kundan stones, hand-rest cushions and a stand of design cards, with stools for the artists and guests. Design Your Thali Covers: thalis with decorated dome covers, fabric covers in progress, ribbon spools and dishes of beads and sequins.',
     dims: [
       { k: 'Activities', v: 'Kundan Mehndi · Thali Covers', ok: true },
       { k: 'Position', v: 'Between the second tree and the entrance', ok: true },
-      { k: 'Footprint (each)', v: '≈ 13 × 12 ft', ok: false },
-      { k: 'Height', v: '≈ 12 ft to floral crown', ok: false },
+      { k: 'Flex backdrop (each)', v: '≈ 10 × 8 ft', ok: false },
+      { k: 'Table (each)', v: '≈ 8 × 2.6 ft, 2.6 ft high', ok: false },
     ],
     view: { target: [55, 5, 87], az: -1.2, polar: 1.12, radius: 24, azPortrait: -1.45, radiusPortrait: 32 },
   },

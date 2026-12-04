@@ -1208,3 +1208,215 @@ export const quiltTexture = () =>
     }
     return tex(c, { repeat: [1 / 0.9, 1 / 0.9] })
   })
+
+/* ---------------- Activity stall flex backdrop (client reference: printed sunburst flex, framed signboard) ---------------- */
+const FLEX_THEMES = {
+  mehndi: { rays: ['#f7b733', '#fbd46b'], title: '#b0124f', accent: '#e8317a', sub: '#7a2a06' },
+  thali: { rays: ['#45c9c6', '#86e1dc'], title: '#11908e', accent: '#ec3f86', sub: '#0b4f4e' },
+}
+function capsuleStroke(g, pts, w, col) {
+  g.strokeStyle = col
+  g.lineWidth = w
+  g.lineCap = 'round'
+  g.beginPath()
+  g.moveTo(pts[0], pts[1])
+  g.lineTo(pts[2], pts[3])
+  g.stroke()
+}
+/** Henna-decorated hand (palm up), drawn around (0, 0), about 260 px tall. */
+function hennaHand(g) {
+  const fingers = [[-34, -62, -46, -150], [-11, -72, -13, -178], [12, -72, 16, -170], [33, -60, 44, -136]]
+  const thumb = [-46, -6, -98, -58]
+  for (const [w, col] of [[40, '#6b3410'], [30, '#f6d7b8']]) {
+    for (const f of [...fingers, thumb]) capsuleStroke(g, f, w, col)
+    g.fillStyle = col
+    g.beginPath()
+    g.ellipse(0, -14, 54 + (w - 30) / 2, 64 + (w - 30) / 2, 0, 0, Math.PI * 2)
+    g.fill()
+    g.fillRect(-28 - (w - 30) / 2, 30, 56 + (w - 30), 70)
+  }
+  g.strokeStyle = '#8a3b0c'
+  g.fillStyle = '#8a3b0c'
+  g.lineWidth = 3
+  // mandala in the palm
+  for (const r of [10, 20, 30]) { g.beginPath(); g.arc(0, -16, r, 0, Math.PI * 2); g.stroke() }
+  for (let i = 0; i < 10; i++) {
+    const a = (i / 10) * Math.PI * 2
+    g.beginPath(); g.ellipse(Math.cos(a) * 40, -16 + Math.sin(a) * 40, 9, 5, a, 0, Math.PI * 2); g.stroke()
+  }
+  // henna tips and bands on the fingers
+  for (const [, , x, y] of [...fingers, thumb]) { g.beginPath(); g.arc(x, y, 12, 0, Math.PI * 2); g.fill() }
+  for (const [x0, y0, x1, y1] of fingers) for (const t of [0.35, 0.6]) {
+    const x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t
+    g.beginPath(); g.moveTo(x - 12, y); g.lineTo(x + 12, y); g.stroke()
+    g.beginPath(); g.arc(x, y - 7, 3, 0, Math.PI * 2); g.fill()
+  }
+  // wrist band
+  for (let x = -26; x <= 26; x += 9) { g.beginPath(); g.arc(x, 72, 4, 0, Math.PI * 2); g.fill() }
+}
+/** Henna cone, tip down. */
+function hennaCone(g) {
+  g.fillStyle = '#7a3a12'
+  g.beginPath(); g.moveTo(-26, -70); g.lineTo(26, -70); g.lineTo(0, 70); g.closePath(); g.fill()
+  g.fillStyle = '#e9b949'
+  g.fillRect(-28, -78, 56, 16)
+  g.fillStyle = '#ffffff'
+  for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(0, -40 + i * 24, 4, 0, Math.PI * 2); g.fill() }
+}
+/** Decorated thali with kumkum bowls and a diya. */
+function thaliDoodle(g) {
+  g.fillStyle = '#c98f1f'; g.beginPath(); g.arc(0, 0, 112, 0, Math.PI * 2); g.fill()
+  g.fillStyle = '#f2c94c'; g.beginPath(); g.arc(0, 0, 100, 0, Math.PI * 2); g.fill()
+  g.fillStyle = '#c98f1f'
+  for (let i = 0; i < 28; i++) { const a = (i / 28) * Math.PI * 2; g.beginPath(); g.arc(Math.cos(a) * 88, Math.sin(a) * 88, 5, 0, Math.PI * 2); g.fill() }
+  // flower petals round the rim, four kumkum/haldi/rice bowls on the diagonals, diya in the middle
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2
+    g.fillStyle = i % 2 ? '#e8317a' : '#ff9f1c'
+    g.beginPath(); g.ellipse(Math.cos(a) * 70, Math.sin(a) * 70, 11, 6, a, 0, Math.PI * 2); g.fill()
+  }
+  for (const [a, c] of [[0.785, '#d7263d'], [2.356, '#f6c50e'], [3.927, '#ffffff'], [5.498, '#2f9e44']]) {
+    const x = Math.cos(a) * 44, y = Math.sin(a) * 44
+    g.fillStyle = '#b07a12'; g.beginPath(); g.arc(x, y, 17, 0, Math.PI * 2); g.fill()
+    g.fillStyle = c; g.beginPath(); g.arc(x, y, 12, 0, Math.PI * 2); g.fill()
+  }
+  g.fillStyle = '#b5541c'; g.beginPath(); g.ellipse(0, 10, 24, 11, 0, 0, Math.PI * 2); g.fill()
+  g.fillStyle = '#ff9f1c'; g.beginPath(); g.moveTo(0, -30); g.quadraticCurveTo(12, -6, 0, 4); g.quadraticCurveTo(-12, -6, 0, -30); g.fill()
+  g.fillStyle = '#ffe066'; g.beginPath(); g.moveTo(0, -18); g.quadraticCurveTo(6, -6, 0, 0); g.quadraticCurveTo(-6, -6, 0, -18); g.fill()
+}
+/** Decorated dome thali cover. */
+function coverDoodle(g) {
+  g.fillStyle = '#e8317a'; g.beginPath(); g.ellipse(0, 40, 110, 22, 0, 0, Math.PI * 2); g.fill()
+  g.fillStyle = '#f472b6'; g.beginPath(); g.arc(0, 40, 92, Math.PI, 0); g.fill()
+  g.fillStyle = '#ffd166'
+  for (let i = 0; i < 9; i++) { const a = Math.PI + ((i + 0.5) / 9) * Math.PI; g.beginPath(); g.arc(Math.cos(a) * 66, 40 + Math.sin(a) * 66, 8, 0, Math.PI * 2); g.fill() }
+  g.strokeStyle = '#ffffff'; g.lineWidth = 6
+  g.beginPath(); g.arc(0, 40, 40, Math.PI, 0); g.stroke()
+  g.fillStyle = '#ffd166'; g.beginPath(); g.arc(0, -56, 14, 0, Math.PI * 2); g.fill()
+}
+function sparkle(g, x, y, r, col = '#ffffff') {
+  g.fillStyle = col
+  g.beginPath()
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2, rr = i % 2 ? r * 0.28 : r
+    g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr)
+  }
+  g.fill()
+}
+export const flexBackdropTexture = (kind, lines, sub) =>
+  memo('flex' + kind + lines.join('|'), () => {
+    const T = FLEX_THEMES[kind]
+    const W = 1200, H = 960
+    const [c, g] = canvas(W, H)
+    const r = rng(kind === 'mehndi' ? 71 : 73)
+    // sunburst
+    const cx = W / 2, cy = H * 0.38
+    const N = 36
+    for (let i = 0; i < N; i++) {
+      const a0 = (i / N) * Math.PI * 2, a1 = ((i + 1) / N) * Math.PI * 2
+      g.fillStyle = T.rays[i % 2]
+      g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, 1600, a0, a1); g.closePath(); g.fill()
+    }
+    const glowG = g.createRadialGradient(cx, cy, 40, cx, cy, 620)
+    glowG.addColorStop(0, 'rgba(255,255,255,0.55)')
+    glowG.addColorStop(1, 'rgba(255,255,255,0)')
+    g.fillStyle = glowG
+    g.fillRect(0, 0, W, H)
+    // bunting along the top
+    const cols = ['#e8317a', '#ffd166', '#a78bfa', '#ffffff', '#38bdf8']
+    g.strokeStyle = '#ffffff'; g.lineWidth = 4
+    const by = (x) => 36 + 34 * Math.sin((Math.PI * x) / W)
+    g.beginPath(); for (let x = 0; x <= W; x += 20) g.lineTo(x, by(x)); g.stroke()
+    for (let i = 0, x = 40; x < W - 30; x += 62, i++) {
+      g.fillStyle = cols[i % cols.length]
+      g.beginPath(); g.moveTo(x - 22, by(x - 22)); g.lineTo(x + 22, by(x + 22)); g.lineTo(x, by(x) + 48); g.closePath(); g.fill()
+    }
+    // confetti and sparkles
+    for (let i = 0; i < 70; i++) {
+      g.fillStyle = cols[i % cols.length]
+      g.globalAlpha = 0.85
+      g.beginPath(); g.arc(r() * W, 120 + r() * (H - 160), 4 + r() * 6, 0, Math.PI * 2); g.fill()
+    }
+    g.globalAlpha = 1
+    for (const [x, y, s] of [[120, 160, 26], [1080, 170, 24], [300, 560, 18], [900, 560, 20], [160, 470, 16], [1050, 470, 18], [600, 650, 16]]) sparkle(g, x, y, s)
+    // signboard: circus-tent top, scalloped pink border, white card
+    const SW = 720, SH = 330, sx = cx - SW / 2, sy = 172
+    const tentW = 300, tentH = 90
+    for (let i = 0; i < 6; i++) {
+      g.fillStyle = i % 2 ? '#ffffff' : T.accent
+      const x0 = cx - tentW / 2 + (i * tentW) / 6, x1 = cx - tentW / 2 + ((i + 1) * tentW) / 6
+      g.beginPath(); g.moveTo(cx, sy - tentH); g.lineTo(x0, sy + 6); g.lineTo(x1, sy + 6); g.closePath(); g.fill()
+    }
+    g.fillStyle = T.accent; g.beginPath(); g.moveTo(cx, sy - tentH - 34); g.lineTo(cx + 34, sy - tentH - 22); g.lineTo(cx, sy - tentH - 10); g.fill()
+    g.fillRect(cx - 3, sy - tentH - 34, 6, 36)
+    g.fillStyle = T.accent
+    const rr = (x, y, w, h, k) => { g.beginPath(); g.roundRect(x, y, w, h, k); g.fill() }
+    rr(sx - 14, sy - 14, SW + 28, SH + 28, 46)
+    for (let x = sx + 10; x <= sx + SW - 10; x += 34) for (const y of [sy - 14, sy + SH + 14]) { g.beginPath(); g.arc(x, y, 16, 0, Math.PI * 2); g.fill() }
+    for (let y = sy + 20; y <= sy + SH - 20; y += 34) for (const x of [sx - 14, sx + SW + 14]) { g.beginPath(); g.arc(x, y, 16, 0, Math.PI * 2); g.fill() }
+    g.fillStyle = '#ffffff'
+    rr(sx + 10, sy + 10, SW - 20, SH - 20, 36)
+    g.strokeStyle = T.rays[0]; g.lineWidth = 5
+    g.beginPath(); g.roundRect(sx + 26, sy + 26, SW - 52, SH - 52, 26); g.stroke()
+    // mini bunting inside the card
+    for (let i = 0, x = sx + 70; x < sx + SW - 60; x += 46, i++) {
+      g.fillStyle = cols[i % cols.length === 3 ? 4 : i % cols.length]
+      g.beginPath(); g.moveTo(x - 16, sy + 40); g.lineTo(x + 16, sy + 40); g.lineTo(x, sy + 72); g.closePath(); g.fill()
+    }
+    // title
+    g.textAlign = 'center'
+    g.textBaseline = 'alphabetic'
+    let fs = 104
+    do { g.font = `700 ${fs}px "Jost", Arial, sans-serif`; fs -= 4 } while (Math.max(...lines.map((l) => g.measureText(l).width)) > SW - 110 && fs > 40)
+    const lh = fs * 1.08
+    const y0 = sy + SH / 2 + 26 - ((lines.length - 1) * lh) / 2 + fs * 0.35
+    lines.forEach((l, i) => {
+      g.fillStyle = 'rgba(0,0,0,0.18)'
+      g.fillText(l, cx + 4, y0 + i * lh + 5)
+      g.fillStyle = T.title
+      g.fillText(l, cx, y0 + i * lh)
+    })
+    // doodles either side of the sign
+    const draw = (fn, x, y, s, rot = 0) => { g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s); fn(g); g.restore() }
+    if (kind === 'mehndi') {
+      draw(hennaHand, 150, 380, 1.05, -0.18)
+      draw(hennaCone, 1060, 360, 1.25, 0.5)
+      draw(hennaHand, 1000, 600, 0.55, 0.3)
+    } else {
+      draw(thaliDoodle, 140, 360, 1.0)
+      draw(coverDoodle, 1060, 360, 1.0)
+      draw(thaliDoodle, 1010, 610, 0.5)
+    }
+    // tagline under the sign
+    g.font = '500 50px "Jost", Arial, sans-serif'
+    g.strokeStyle = T.sub
+    g.lineWidth = 9
+    g.lineJoin = 'round'
+    g.strokeText(sub, cx, sy + SH + 82)
+    g.fillStyle = '#ffffff'
+    g.fillText(sub, cx, sy + SH + 82)
+    return tex(c, { repeat: [1, 1] })
+  })
+
+/** Box-pleated table skirt: pink upper, lavender lower band, with pleat shading. */
+export const pleatSkirtTexture = () =>
+  memo('pleatSkirt', () => {
+    const W = 64, H = 256
+    const [c, g] = canvas(W, H)
+    const gr = g.createLinearGradient(0, 0, 0, H)
+    gr.addColorStop(0, '#f58bb9')
+    gr.addColorStop(0.66, '#ef6fa7')
+    gr.addColorStop(0.7, '#b98ad9')
+    gr.addColorStop(1, '#9d72c8')
+    g.fillStyle = gr
+    g.fillRect(0, 0, W, H)
+    const sh = g.createLinearGradient(0, 0, W, 0)
+    sh.addColorStop(0, 'rgba(0,0,0,0.16)')
+    sh.addColorStop(0.5, 'rgba(255,255,255,0.12)')
+    sh.addColorStop(1, 'rgba(0,0,0,0.16)')
+    g.fillStyle = sh
+    g.fillRect(0, 0, W, H)
+    const t = tex(c)
+    t.wrapT = THREE.ClampToEdgeWrapping
+    return t
+  })
