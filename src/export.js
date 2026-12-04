@@ -25,6 +25,19 @@ function lowPolyFlower() {
   return lowFlower
 }
 
+/* AR (1:100) only: bead installations are baked lighter. Seed pearls and the hair-thin strings are
+   invisible at that scale and are left out; the remaining beads become octahedra. */
+const isBeads = (name) => /(^|-)beads-/.test(name)
+const isSeedBeads = (name) => isBeads(name) && /(seed|fine)$/.test(name)
+let lowBead
+function lowPolyBead(r) {
+  if (!lowBead) {
+    lowBead = mergeVertices(new THREE.OctahedronGeometry(r, 0).deleteAttribute('normal').deleteAttribute('uv'))
+    lowBead.computeVertexNormals()
+  }
+  return lowBead
+}
+
 function toExportMaterial(mat, tint) {
   let m
   if (mat.isMeshStandardMaterial) {
@@ -70,7 +83,7 @@ function splitGroups(geo, materials) {
   })
 }
 
-export function bakeVenue(root, { scale = FT, flowerStride = 1 } = {}) {
+export function bakeVenue(root, { scale = FT, flowerStride = 1, lite = false } = {}) {
   root.updateMatrixWorld(true)
   const buckets = new Map() // key -> { material, geos }
   const cleaned = new Map()
@@ -98,9 +111,11 @@ export function bakeVenue(root, { scale = FT, flowerStride = 1 } = {}) {
   const walk = (o) => {
     if (!o.visible || o.userData.noExport) return
     if (o.isPoints || o.isLine || o.isLineSegments || o.isSprite) return
+    if (lite && (isSeedBeads(o.name) || o.name === 'bead-strings')) return
     if (o.isInstancedMesh) {
       const isFlower = o.name === 'flowers'
-      const geo = isFlower ? lowPolyFlower() : o.geometry
+      if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere()
+      const geo = isFlower ? lowPolyFlower() : lite && isBeads(o.name) ? lowPolyBead(o.geometry.boundingSphere.radius * 1.15) : o.geometry
       const cache = new Map()
       const stride = isFlower || o.name === 'leaves' ? flowerStride : 1
       for (let i = 0; i < o.count; i += stride) {
@@ -168,7 +183,7 @@ export async function exportGLB(scene, { save = true } = {}) {
 export async function exportUSDZ(scene, { save = true, scale = FT / 100 } = {}) {
   const { USDZExporter } = await import('three/examples/jsm/exporters/USDZExporter.js')
   const root = scene.getObjectByName('venue')
-  const baked = bakeVenue(root, { scale, flowerStride: 3 })
+  const baked = bakeVenue(root, { scale, flowerStride: 3, lite: true })
   const s = new THREE.Scene()
   s.add(baked)
   const ex = new USDZExporter()

@@ -225,7 +225,7 @@ export const ovalChairGeo = (kind = 'tree') =>
 /* ---------------- Fan-back dining chair (client reference) ----------------
    Polished gold frame with cabriole legs, a round hoop back holding a fanned
    sunburst, and a white leather seat.                                         */
-const tube = (pts, r, seg = 10) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)), false, 'centripetal'), seg, r, 5, false)
+const tube = (pts, r, seg = 8) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)), false, 'centripetal'), seg, r, 4, false)
 export const RING_CHAIR = { hoopR: 0.78, hoopY: 2.92, hoopZ: -0.7 }
 export const fanChairGeo = () =>
   once('fanChair', () => {
@@ -239,22 +239,22 @@ export const fanChairGeo = () =>
       gold.push(tube([[s * 0.6, 1.42, -0.58], [s * 0.64, 1.85, -0.64], [s * 0.74, 2.35, hoopZ], [s * hoopR, hoopY, hoopZ]], 0.05))
     }
     // seat frame
-    gold.push(xf(rbox(1.42, 0.12, 1.32, 0.05), { p: [0, 1.44, 0] }))
+    gold.push(xf(box(1.42, 0.12, 1.32), { p: [0, 1.44, 0] }))
     // hoop back
-    gold.push(xf(new THREE.TorusGeometry(hoopR, 0.065, 6, 32), { p: [0, hoopY, hoopZ], s: [1, 1, 0.6] }))
-    gold.push(xf(new THREE.TorusGeometry(hoopR - 0.11, 0.025, 4, 32), { p: [0, hoopY, hoopZ] }))
+    gold.push(xf(new THREE.TorusGeometry(hoopR, 0.065, 5, 24), { p: [0, hoopY, hoopZ], s: [1, 1, 0.6] }))
+    gold.push(xf(new THREE.TorusGeometry(hoopR - 0.11, 0.025, 3, 24), { p: [0, hoopY, hoopZ] }))
     // fanned sunburst blades from a pivot low in the hoop
     const py = hoopY - hoopR + 0.2
     for (let i = 0; i < 9; i++) {
       const a = -1.05 + (i * 2.1) / 8
       const len = 0.52 - Math.abs(a) * 0.08
-      const blade = xf(new THREE.SphereGeometry(1, 6, 5), { s: [0.085, len, 0.03] })
+      const blade = xf(new THREE.SphereGeometry(1, 5, 4), { s: [0.085, len, 0.03] })
       xf(blade, { r: [0, 0, a] })
       gold.push(xf(blade, { p: [-Math.sin(a) * (len + 0.04), py + Math.cos(a) * (len + 0.04), hoopZ] }))
     }
-    gold.push(xf(new THREE.TorusGeometry(0.2, 0.03, 4, 12, Math.PI), { p: [0, py, hoopZ] }))
-    gold.push(xf(new THREE.SphereGeometry(0.07, 6, 5), { p: [0, py, hoopZ] }))
-    const leather = xf(rbox(1.34, 0.2, 1.24, 0.08), { p: [0, 1.59, 0.02] })
+    gold.push(xf(new THREE.TorusGeometry(0.2, 0.03, 3, 8, Math.PI), { p: [0, py, hoopZ] }))
+    gold.push(xf(new THREE.SphereGeometry(0.07, 5, 4), { p: [0, py, hoopZ] }))
+    const leather = xf(rbox(1.34, 0.2, 1.24, 0.08, 1), { p: [0, 1.59, 0.02] })
     return { gold: merge(gold), leather }
   })
 

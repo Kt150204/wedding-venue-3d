@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import {
-  boucleTexture, caneTexture, embroideryTexture, chevronTexture, damaskTexture, floorTexture, goldSlatsTexture, goldStringsTexture, hedgeTexture,
+  boucleTexture, caneTexture, embroideryTexture, damaskTexture, floorTexture, goldSlatsTexture, hedgeTexture,
   lotusBorderTexture, lotusFloorTexture, marbleTexture, pearlTexture, pichwaiTexture, rugTexture, runnerTexture,
 } from './textures'
 
@@ -86,7 +86,6 @@ export const M = {
   rug: std({ map: rugTexture(), roughness: 0.9 }),
   runner: std({ map: runnerTexture(), roughness: 0.9 }),
   marble: std({ map: marbleTexture(), roughness: 0.22 }),
-  strings: std({ map: goldStringsTexture(), emissiveMap: goldStringsTexture(), emissive: '#ffffff', emissiveIntensity: 0.35, metalness: 0.6, roughness: 0.35 }),
   slats: std({ map: goldSlatsTexture(), emissiveMap: goldSlatsTexture(), emissive: '#ffffff', emissiveIntensity: 0.25, metalness: 0.7, roughness: 0.3 }),
   // ring dining table & fan-back chairs (client reference)
   tableTop: std({ color: '#f6f3ec', roughness: 0.3 }),
@@ -100,9 +99,8 @@ export const M = {
   grass: std({ color: '#7f9a4c', roughness: 0.7, side: THREE.DoubleSide }),
   caneWeave: std({ map: caneTexture(), roughness: 0.8, side: THREE.DoubleSide }),
   caneFrame: std({ color: '#c08f55', roughness: 0.55 }),
-  // view cutter (client reference): sage damask sheers, chevron stage, pearl sculpture
+  // main stage centrepiece (client reference): sage damask sheers, pearl sculpture
   damask: std({ map: damaskTexture(), roughness: 0.9, side: THREE.DoubleSide, transparent: true, opacity: 0.94 }),
-  chevron: std({ map: chevronTexture(), roughness: 0.6 }),
   pearl: std({ color: '#f7f4ee', map: pearlTexture(), bumpMap: pearlTexture(), bumpScale: 2.5, roughness: 0.3, metalness: 0.05 }),
   // ceremony chairs (client reference): limed oak frame, cream velvet, embroidered oval backs
   oak: std({ color: '#cfae82', roughness: 0.62 }),
@@ -122,7 +120,6 @@ M.slatsCounter.map.needsUpdate = true
 
 /* emissive-map materials also scale with time of day */
 const emissiveRegistry = [
-  [M.strings, 0.35, 0.9],
   [M.slats, 0.25, 0.75],
   [M.slatsCounter, 0.25, 0.8],
   [M.crystal, 0.4, 1.6],

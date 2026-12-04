@@ -7,7 +7,8 @@ import { stageFlora } from './MainStage'
 import { cradleFlora } from './CradleStage'
 import { tablaFlora } from './TablaStation'
 import { cabanaFlora, featureTreeFlora } from './Lounge'
-import { entranceFlora, viewCutterFlora } from './Entrance'
+import { entranceFlora } from './Entrance'
+import { viewCutterFlora } from './ViewCutter'
 import { counterFlora, diningFlora } from './Dining'
 
 const flowerMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.62, metalness: 0 })

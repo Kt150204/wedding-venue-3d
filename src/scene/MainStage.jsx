@@ -1,11 +1,12 @@
 import * as THREE from 'three'
 import { useMemo } from 'react'
 import { G, M } from '../three/materials'
-import { featherTexture, ledForestTexture } from '../three/textures'
+import { ledForestTexture } from '../three/textures'
 import { candlePillarGeo, columnGeo } from '../three/assets'
 import { box, cyl, merge, rbox, tubeAlong, xf } from '../three/util'
 import { STAGE } from '../config/layout'
 import { Asset, WarmLight } from './common'
+import { FluteBackdrop, fluteFlora } from './FluteBackdrop'
 
 /* Local frame: origin = centre of the back edge of the stage, +Z toward guests. */
 const H = STAGE.height // 3 ft
@@ -77,6 +78,7 @@ function buildPlatform() {
   return { platform, steps: merge(steps), leds: merge(leds), trims: merge(trims) }
 }
 const sortX = (pts) => pts.slice().sort((a, b) => a.x - b.x)
+const SCREEN_X = 21.8, SCREEN_Y = H + 7.6
 
 function buildBackdrop() {
   const ivory = [
@@ -94,38 +96,17 @@ function buildBackdrop() {
     xf(rbox(60.6, 0.35, 0.8, 0.08), { p: [0, H + 0.2, 1.0] }),
   ]
   // LED screen bezels
+  // LED screens: 12 x 12 ft each (client)
   for (const sx of [-1, 1]) {
-    const cx = sx * 21.8, cy = H + 7.6
-    gold.push(xf(rbox(14.8, 0.45, 0.5, 0.08), { p: [cx, cy + 4.2, 0.95] }))
-    gold.push(xf(rbox(14.8, 0.45, 0.5, 0.08), { p: [cx, cy - 4.2, 0.95] }))
-    gold.push(xf(rbox(0.45, 8.8, 0.5, 0.08), { p: [cx - 7.2, cy, 0.95] }))
-    gold.push(xf(rbox(0.45, 8.8, 0.5, 0.08), { p: [cx + 7.2, cy, 0.95] }))
+    const cx = sx * SCREEN_X, cy = SCREEN_Y
+    gold.push(xf(rbox(12.8, 0.4, 0.5, 0.08), { p: [cx, cy + 6.2, 0.95] }))
+    gold.push(xf(rbox(12.8, 0.4, 0.5, 0.08), { p: [cx, cy - 6.2, 0.95] }))
+    gold.push(xf(rbox(0.4, 12.8, 0.5, 0.08), { p: [cx - 6.2, cy, 0.95] }))
+    gold.push(xf(rbox(0.4, 12.8, 0.5, 0.08), { p: [cx + 6.2, cy, 0.95] }))
   }
-  // flute (Krishna's bansuri) with gold bands and a tassel
-  const fluteRot = [0, 0, Math.PI / 2 - 0.13]
-  const flute = xf(cyl(0.32, 0.32, 15, 24), { p: [0, H + 8.6, 1.9], r: fluteRot })
-  const bands = []
-  const dir = new THREE.Vector3(Math.cos(-0.13), Math.sin(-0.13), 0)
-  for (const t of [-6.8, -6.2, -2.9, 3.4, 6.2, 6.8]) {
-    const c = new THREE.Vector3(0, H + 8.6, 1.9).addScaledVector(dir, t)
-    bands.push(xf(new THREE.TorusGeometry(0.33, 0.07, 8, 24), { p: c.toArray(), r: [0, Math.PI / 2, -0.13] }))
-  }
-  const holes = []
-  for (const t of [-1.6, -0.6, 0.4, 1.4, 2.4, 4.6]) {
-    const c = new THREE.Vector3(0, H + 8.6, 1.9).addScaledVector(dir, t).add(new THREE.Vector3(0, 0.05, 0.3))
-    holes.push(xf(cyl(0.09, 0.09, 0.05, 10), { p: c.toArray(), r: [Math.PI / 2, 0, 0] }))
-  }
-  const left = new THREE.Vector3(0, H + 8.6, 1.9).addScaledVector(dir, -6.5)
-  const tassel = [
-    xf(cyl(0.03, 0.03, 1.8, 5), { p: [left.x, left.y - 0.9, left.z] }),
-    xf(new THREE.SphereGeometry(0.22, 12, 8), { p: [left.x, left.y - 1.9, left.z] }),
-    xf(new THREE.ConeGeometry(0.4, 1.4, 16, 1, true), { p: [left.x, left.y - 2.7, left.z] }),
-  ]
   return {
     ivory: merge(ivory),
-    gold: merge([...gold, ...bands, ...tassel]),
-    flute: merge([flute]),
-    holes: merge(holes),
+    gold: merge(gold),
   }
 }
 
@@ -207,7 +188,9 @@ function buildWings() {
 export function stageFlora(F) {
   F.frame([0, 0, STAGE.z], 0, () => {
     // garland lining the back of the stage floor
-    F.band([-29.5, H, 2.3], [29.5, H, 2.3], 4.2, 1.5, { size: [0.36, 0.52], height: 0.6 })
+    F.band([-29.5, H, 2.3], [-13.8, H, 2.3], 4.2, 1.5, { size: [0.36, 0.52], height: 0.6 })
+    F.band([13.8, H, 2.3], [29.5, H, 2.3], 4.2, 1.5, { size: [0.36, 0.52], height: 0.6 })
+    fluteFlora(F)
     // bouquets
     for (const sx of [-1, 1]) {
       F.dome([sx * 32.8, 0, 10.2], [2.4, 2.4, 2.2], 210, { size: [0.42, 0.62] })
@@ -240,26 +223,20 @@ export function MainStage() {
   const w = useMemo(buildWings, [])
   const wf = useMemo(buildWingFloors, [])
   const mats = useMemo(() => {
+    // square 12 x 12 ft screens show the middle of the 16:9 forest loop
     const screen = G.screen
-    screen.map = ledForestTexture()
+    const map = ledForestTexture().clone()
+    map.repeat.set(576 / 1024, 1)
+    map.offset.set((1 - 576 / 1024) / 2, 0)
+    map.needsUpdate = true
+    screen.map = map
     screen.needsUpdate = true
-    const ft = featherTexture()
-    const feather = new THREE.MeshStandardMaterial({
-      map: ft, alphaTest: 0.2, side: THREE.DoubleSide, roughness: 0.5, metalness: 0.2, emissiveMap: ft, emissive: '#ffffff', emissiveIntensity: 0.22,
-    })
-    const flute = new THREE.MeshStandardMaterial({ color: '#d9b25a', metalness: 0.8, roughness: 0.3 })
-    const holes = new THREE.MeshStandardMaterial({ color: '#3b1d0c', roughness: 0.8 })
-    const strings = M.strings.clone()
-    strings.map = M.strings.map.clone()
-    strings.map.repeat.set(2.2, 1)
-    strings.map.needsUpdate = true
-    strings.emissiveMap = strings.map
     const slats = M.slats.clone()
     slats.map = M.slats.map.clone()
     slats.map.repeat.set(9, 1)
     slats.map.needsUpdate = true
     slats.emissiveMap = slats.map
-    return { screen, feather, flute, holes, strings, slats }
+    return { screen, slats }
   }, [])
   const candlesShort = [{ p: [-14.8, H, 3.6] }, { p: [14.8, H, 3.6] }]
   const candlesTall = [{ p: [-29.4, H, 1.6] }, { p: [29.4, H, 1.6] }]
@@ -275,28 +252,18 @@ export function MainStage() {
       {/* backdrop */}
       <mesh geometry={b.ivory} material={M.ivory} castShadow receiveShadow />
       <mesh geometry={b.gold} material={M.gold} castShadow />
-      <mesh position={[0, H + 9.3, 0.55]} material={mats.strings}>
-        <planeGeometry args={[26.3, 18.4]} />
-      </mesh>
       {[-1, 1].map((sx) => (
         <group key={sx}>
           <mesh position={[sx * 21.8, H + 7.2, 0.52]} material={mats.slats}>
             <planeGeometry args={[16, 14]} />
           </mesh>
-          <mesh position={[sx * 21.8, H + 7.6, 0.9]} material={mats.screen}>
-            <planeGeometry args={[14, 8]} />
+          <mesh position={[sx * SCREEN_X, SCREEN_Y, 0.9]} material={mats.screen}>
+            <planeGeometry args={[12, 12]} />
           </mesh>
         </group>
       ))}
-      {/* Krishna motif: twin peacock feathers behind a golden flute */}
-      <mesh position={[-2.1, H + 11.0, 1.15]} rotation-z={0.3} material={mats.feather} castShadow>
-        <planeGeometry args={[3.8, 13]} />
-      </mesh>
-      <mesh position={[2.1, H + 11.0, 1.25]} rotation-z={-0.3} material={mats.feather} castShadow>
-        <planeGeometry args={[3.8, 13]} />
-      </mesh>
-      <mesh geometry={b.flute} material={mats.flute} castShadow />
-      <mesh geometry={b.holes} material={mats.holes} />
+      {/* Krishna's flute centrepiece (client reference): pearl sculpture, 3D beaded feathers, damask sheers */}
+      <FluteBackdrop />
 
       <Asset geo={candlePillarGeo(5)} items={candlesShort} />
       <Asset geo={candlePillarGeo(12)} items={candlesTall} />

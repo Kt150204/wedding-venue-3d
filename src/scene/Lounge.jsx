@@ -188,7 +188,7 @@ export function Cabanas() {
       <mesh material={M.gold} position={[0, BOARD_Y + 1.12, PZ + 0.3]}>
         <boxGeometry args={[7.6, 0.12, 0.2]} />
       </mesh>
-      {c.id === 'mehndi' && (
+      {c.kind === 'mehndi' && (
         <>
           <Asset geo={sofaGeo()} items={CABANA_SOFA} />
           <Asset geo={sideTableGeo()} items={CABANA_TABLE} />
@@ -201,7 +201,7 @@ export function Cabanas() {
           </group>
         </>
       )}
-      {c.id === 'thali' && <Asset geo={fit.thali.set} items={ORIGIN} mats={FAB} />}
+      {c.kind === 'thali' && <Asset geo={fit.thali.set} items={ORIGIN} mats={FAB} />}
       <Asset geo={chandelierGeo(0.75)} items={CABANA_CHANDELIER} castShadow={false} />
       <Asset geo={lanternGeo(1.8)} items={CABANA_LANTERNS} />
       <WarmLight position={[0, 7.5, 1]} intensity={70} distance={26} flicker={0.4} />

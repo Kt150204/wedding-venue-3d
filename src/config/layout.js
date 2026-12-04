@@ -64,10 +64,16 @@ export const TABLA = { x: -56, z: 104, rotY: Math.PI / 2 }
 export const SOFA_ARC = { cz: -46, radii: [36, 45, 54], perSide: 3, aisle: 5, pitch: 11.1 }
 export const CHAIR_ROWS = { z: [18, 22.5, 27], x: [9.5, 12.5, 15.5, 18.5, 21.5] } // per side (mirrored)
 
-// two activity cabanas side by side on the south (right) side; the tree highlight stands between them and the stage
+// activity cabanas on the south (right) side, in two pairs (client map mark-up): one pair beside the tree highlight
+// near the stage, and a second pair with the same two activities further along, between the second tree and the
+// inner entrance arch
+const MEHNDI = { kind: 'mehndi', title: 'Kundan Mehndi', sub: 'henna art with kundan stones' }
+const THALI = { kind: 'thali', title: 'Design Your Thali Covers', sub: 'decorate & take home' }
 export const CABANAS = [
-  { id: 'mehndi', x: 57, z: -24, title: 'Kundan Mehndi', sub: 'henna art with kundan stones' },
-  { id: 'thali', x: 57, z: -8, title: 'Design Your Thali Covers', sub: 'decorate & take home' },
+  { id: 'mehndi', x: 57, z: -24, ...MEHNDI },
+  { id: 'thali', x: 57, z: -8, ...THALI },
+  { id: 'mehndi2', x: 57, z: 79, ...MEHNDI },
+  { id: 'thali2', x: 57, z: 95, ...THALI },
 ]
 export const CABANA = { width: 13, depth: 12, rotY: -Math.PI / 2 } // faces -X (into venue)
 // DJ beside the stage (north / left side), angled toward the guests
@@ -98,7 +104,7 @@ export const RUNNER = { x0: 15, x1: 47, z: 116, width: 6 } // inner arch -> view
 export const PATHWAY = { x: MAIN_X, z0: 110, z1: lawnWestZ(MAIN_X) - 10, width: 7, lanterns: [128, 200] } // along the south edge
 
 // set back from the runner so it screens the dining area without blocking the entrance way (client mark-up)
-export const VIEW_CUTTER = { x: -4, z: 123.5, width: 42, height: 16 }
+export const VIEW_CUTTER = { x: -4, z: 123.5, width: 42, height: 19 }
 
 // vanity caravan parked on the paving behind the main stage, door side facing the stage
 export const CARAVAN = { x: 0, z: -73, length: 36, width: 8.5, height: 12, rotY: 0 }
@@ -129,7 +135,7 @@ export const SECTIONS = [
     name: 'Main Curve Stage',
     short: 'Main Stage',
     center: [0, -46.5], size: [93, 16], height: 22,
-    desc: 'A 60-ft curved ceremony stage with a radiating staircase. The backdrop centres on a Krishna-inspired golden flute with twin peacock feathers over shimmering gold strings, flanked by two LED screens, gold slat panels and candle pillars. The stage floor continues out under the curved colonnade wings on either side, so the colonnades stand on the stage. Floral garlands and warm LED edge lighting trim every step.',
+    desc: 'A 60-ft curved ceremony stage with a radiating staircase. The backdrop centres on Krishna’s flute, built in 3D (client reference design): a pearl-encrusted sculpture of two hands, wrists stacked with bangles, holding a bansuri with a hanging tassel, rising from a meadow of hydrangea, roses and delphinium. Behind it, sage damask sheers hang in two layers, with five rows of pearl strings in front of them, one behind the other, so the two beaded peacock feathers curl forward out of the curtain. Two LED screens, gold slat panels and candle pillars flank the centre. The stage floor continues out under the curved colonnade wings on either side, so the colonnades stand on the stage. Floral garlands and warm LED edge lighting trim every step.',
     dims: [
       { k: 'Main stage', v: '60 × 32 ft', ok: true },
       { k: 'Semi-circle stage depth', v: '16 ft', ok: true },
@@ -196,6 +202,20 @@ export const SECTIONS = [
     view: { target: [55, 5, -26], az: -1.2, polar: 1.12, radius: 32, azPortrait: -1.45, radiusPortrait: 40 },
   },
   {
+    id: 'cabanas2',
+    name: 'Activities by the Entrance: Kundan Mehndi & Thali Covers',
+    short: 'Activities 2',
+    center: [57, 87], size: [14, 30], height: 13,
+    desc: 'A second pair of the same two activity cabanas on the south side, between the second tree highlight and the inner entrance arch (client map mark-up), so guests arriving along the runner find Kundan Mehndi and Design Your Thali Covers close by. Fitted out exactly like the pair near the stage: a mehndi artist’s corner with a guest sofa, artist stools and trays of henna cones and kundan stones, and a craft table set with thalis, colourful covers and trims, under gilded posts, floral crowns, sheer champagne drapes and chandeliers.',
+    dims: [
+      { k: 'Activities', v: 'Kundan Mehndi · Thali Covers', ok: true },
+      { k: 'Position', v: 'Between the second tree and the entrance', ok: true },
+      { k: 'Footprint (each)', v: '≈ 13 × 12 ft', ok: false },
+      { k: 'Height', v: '≈ 12 ft to floral crown', ok: false },
+    ],
+    view: { target: [55, 5, 87], az: -1.2, polar: 1.12, radius: 24, azPortrait: -1.45, radiusPortrait: 32 },
+  },
+  {
     id: 'dj',
     name: 'DJ Console',
     short: 'DJ',
@@ -247,16 +267,16 @@ export const SECTIONS = [
   },
   {
     id: 'viewcutter',
-    name: 'Krishna Flute View Cutter',
+    name: 'Peacock Bead View Cutter',
     short: 'View Cutter',
-    center: [-4, 123.5], size: [44, 3], height: 17,
-    desc: 'A view cutter separating the ceremony from dining (client reference design). Sage damask sheers hang in two layers, and strings of pearls in front pick out two peacock feathers with green, gold, teal and navy eyes. In the centre, a pearl-encrusted sculpture of two hands, wrists stacked with bangles, holds a bansuri with a hanging tassel. It rises from a meadow of hydrangeas, roses, delphiniums and greenery on a low stage with a blue chevron front. Set back from the runner so the entrance way stays open.',
+    center: [-4, 123.5], size: [44, 7], height: 19,
+    desc: 'A view cutter separating the ceremony from dining (client reference design). Two peacocks perched on a gold branch, heads meeting at the top and trains sweeping down to the base, are built in 3D from pearls threaded on twelve rows of strings hung one behind the other, so the birds have real depth and change as you walk past. The strings hang inside a frame wrapped in jasmine and greens, crowned with swags of magenta, lime and jasmine, with jasmine latkans hanging inside the posts and urns of white and purple flowers along the front. Behind stands a deep-green velvet wall with white line-art lotus panels. Set back from the runner so the entrance way stays open.',
     dims: [
-      { k: 'Width', v: '≈ 42 ft', ok: false },
-      { k: 'Height', v: '≈ 16 ft', ok: false },
-      { k: 'Flute sculpture', v: '≈ 16 ft long', ok: false },
+      { k: 'Velvet wall', v: '≈ 42 × 19 ft', ok: false },
+      { k: 'Flower frame', v: '≈ 22 × 17.5 ft', ok: false },
+      { k: 'Bead installation', v: '≈ 20 × 16 ft, 3.3 ft deep', ok: false },
     ],
-    view: { target: [-4, 7.5, 123.5], az: Math.PI - 0.12, polar: 1.4, radius: 23, azPortrait: Math.PI, radiusPortrait: 25, polarPortrait: 1.15 },
+    view: { target: [-4, 8.5, 123.5], az: Math.PI - 0.12, polar: 1.4, radius: 24, azPortrait: Math.PI, radiusPortrait: 25, polarPortrait: 1.15 },
   },
   {
     id: 'dining',

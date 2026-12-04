@@ -9,7 +9,7 @@ export const STEPS = [
   'Guest seating',
   'Activities, DJ & tree highlights',
   'Entrance arches & pathway',
-  'Flute view cutter',
+  'Peacock view cutter',
   'Dining & cocktail tables',
   'Food counters',
   'Kitchen shed & screen wall',

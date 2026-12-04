@@ -188,26 +188,6 @@ export const rugTexture = () =>
     return t
   })
 
-/* ---------------- Gold strings backdrop ---------------- */
-export const goldStringsTexture = () =>
-  memo('goldStrings', () => {
-    const W = 512, H = 512
-    const [c, g] = canvas(W, H)
-    const r = rng(21)
-    const bg = g.createLinearGradient(0, 0, 0, H)
-    bg.addColorStop(0, '#5a4210')
-    bg.addColorStop(0.5, '#8a6a1c')
-    bg.addColorStop(1, '#6a4e12')
-    g.fillStyle = bg
-    g.fillRect(0, 0, W, H)
-    for (let x = 0; x < W; x += 4) {
-      const l = 55 + r() * 25
-      g.fillStyle = hsl(44 + r() * 6, 70 + r() * 20, l, 0.85)
-      g.fillRect(x, 0, 1.6 + r(), H)
-    }
-    return tex(c)
-  })
-
 /* ---------------- Gold slats (side panels / counter fascia) ---------------- */
 export const goldSlatsTexture = () =>
   memo('goldSlats', () => {
@@ -294,158 +274,6 @@ export const ledForestTexture = () =>
     const t = tex(c)
     t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping
     return t
-  })
-
-/* ---------------- Peacock feather (alpha) ---------------- */
-export const featherTexture = () =>
-  memo('feather', () => {
-    const W = 256, H = 1024
-    const [c, g] = canvas(W, H)
-    const r = rng(44)
-    const cx = W / 2
-    const eyeY = 250
-    // barbs: fine, airy filaments in bronze-gold and iridescent green/teal
-    for (let y = 1000; y > 120; y -= 3.4) {
-      const t = 1 - (y - 120) / 880 // 0 bottom .. 1 top
-      const len = 14 + Math.sin(Math.min(1, t * 1.1) * Math.PI * 0.92) * 108
-      for (const side of [-1, 1]) {
-        const k = r()
-        g.strokeStyle = k < 0.45 ? hsl(48 + r() * 14, 60, 42 + r() * 18, 0.55) : k < 0.8 ? hsl(95 + r() * 40, 55, 30 + r() * 14, 0.5) : hsl(172 + r() * 20, 60, 32 + r() * 10, 0.5)
-        g.lineWidth = 0.9
-        g.beginPath()
-        g.moveTo(cx, y)
-        g.quadraticCurveTo(cx + side * len * 0.55, y - 6, cx + side * len, y - 30 - r() * 14)
-        g.stroke()
-      }
-    }
-    // eye
-    const rings = [
-      [112, 150, 'rgba(176,170,60,0.85)'],
-      [84, 112, '#9c6b2a'],
-      [70, 94, '#1d8f86'],
-      [52, 70, '#1b5fae'],
-      [32, 44, '#0b1d4a'],
-    ]
-    for (const [rx, ry, col] of rings) {
-      g.fillStyle = col
-      g.beginPath()
-      g.ellipse(cx, eyeY, rx * 0.95, ry, 0, 0, Math.PI * 2)
-      g.fill()
-    }
-    // heart highlight
-    g.fillStyle = 'rgba(90,140,255,0.5)'
-    g.beginPath(); g.ellipse(cx - 6, eyeY - 10, 10, 14, 0, 0, Math.PI * 2); g.fill()
-    // shaft
-    g.strokeStyle = '#d9c27a'
-    g.lineWidth = 4
-    g.beginPath(); g.moveTo(cx, 1020); g.lineTo(cx, eyeY + 60); g.stroke()
-    const t = tex(c)
-    t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping
-    return t
-  })
-
-/* ---------------- Twin peacocks (view cutter) ---------------- */
-export const peacockTexture = () =>
-  memo('peacock', () => {
-    const S = 1024
-    const [c, g] = canvas(S, S)
-    const r = rng(77)
-    const gold = (x0, y0, x1, y1) => {
-      const gr = g.createLinearGradient(x0, y0, x1, y1)
-      gr.addColorStop(0, '#fff0b8')
-      gr.addColorStop(0.45, '#e2b75a')
-      gr.addColorStop(1, '#a87a22')
-      return gr
-    }
-    const drawPeacock = () => {
-      // tail: sweeping teardrop that forms one half of a heart
-      const tail = new Path2D()
-      tail.moveTo(470, 610)
-      tail.bezierCurveTo(330, 600, 150, 640, 170, 790)
-      tail.bezierCurveTo(190, 900, 380, 960, 505, 985)
-      tail.bezierCurveTo(470, 900, 470, 760, 470, 610)
-      g.save()
-      g.clip(tail)
-      g.fillStyle = 'rgba(214,170,78,0.35)'
-      g.fillRect(0, 0, S, S)
-      // feather eyes in rows
-      for (let row = 0; row < 9; row++) {
-        for (let k = 0; k < 14; k++) {
-          const x = 170 + k * 25 + (row % 2) * 12 + (r() - 0.5) * 4
-          const y = 640 + row * 38
-          g.fillStyle = gold(x - 10, y - 12, x + 10, y + 12)
-          g.beginPath(); g.ellipse(x, y, 10, 14, 0, 0, Math.PI * 2); g.fill()
-          g.fillStyle = 'rgba(120,80,20,0.85)'
-          g.beginPath(); g.ellipse(x, y + 2, 4, 6, 0, 0, Math.PI * 2); g.fill()
-        }
-      }
-      g.restore()
-      g.strokeStyle = '#f2d488'
-      g.lineWidth = 6
-      g.stroke(tail)
-      // body
-      g.fillStyle = gold(380, 480, 480, 660)
-      g.beginPath()
-      g.moveTo(470, 640)
-      g.bezierCurveTo(380, 640, 360, 540, 420, 470)
-      g.bezierCurveTo(450, 440, 480, 470, 478, 520)
-      g.closePath()
-      g.fill()
-      // neck & head (curving toward the other bird)
-      g.lineCap = 'round'
-      g.strokeStyle = gold(420, 300, 480, 480)
-      g.lineWidth = 34
-      g.beginPath()
-      g.moveTo(440, 480)
-      g.bezierCurveTo(400, 390, 420, 300, 480, 270)
-      g.stroke()
-      g.fillStyle = '#f6dc90'
-      g.beginPath(); g.arc(486, 266, 24, 0, Math.PI * 2); g.fill()
-      g.fillStyle = '#b07d25'
-      g.beginPath(); g.moveTo(506, 258); g.lineTo(532, 270); g.lineTo(506, 278); g.fill()
-      g.fillStyle = '#5a3a0a'
-      g.beginPath(); g.arc(494, 260, 4, 0, Math.PI * 2); g.fill()
-      // crest
-      g.strokeStyle = '#f2d488'
-      g.lineWidth = 3
-      for (let i = -1; i <= 1; i++) {
-        g.beginPath(); g.moveTo(482, 244); g.lineTo(470 + i * 14, 205); g.stroke()
-        g.fillStyle = '#f2d488'
-        g.beginPath(); g.arc(470 + i * 14, 203, 6, 0, Math.PI * 2); g.fill()
-      }
-      // wing detail
-      g.strokeStyle = 'rgba(120,80,20,0.6)'
-      g.lineWidth = 3
-      for (let i = 0; i < 5; i++) {
-        g.beginPath(); g.arc(440, 560 + i * 14, 30 - i * 3, Math.PI * 0.6, Math.PI * 1.4); g.stroke()
-      }
-    }
-    drawPeacock()
-    g.save()
-    g.translate(S, 0)
-    g.scale(-1, 1)
-    drawPeacock()
-    g.restore()
-    const t = tex(c)
-    t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping
-    return t
-  })
-
-/* ---------------- Pearl & gold bead curtain (alpha) ---------------- */
-export const beadCurtainTexture = () =>
-  memo('beads', () => {
-    const W = 256, H = 256
-    const [c, g] = canvas(W, H)
-    for (let x = 6; x < W; x += 16) {
-      for (let y = 4; y < H; y += 9) {
-        const pearl = ((y / 9) | 0) % 3 !== 0
-        g.fillStyle = pearl ? '#fff8e8' : '#e0b356'
-        g.beginPath(); g.arc(x, y, pearl ? 2.6 : 3.2, 0, Math.PI * 2); g.fill()
-      }
-      g.fillStyle = 'rgba(255,240,200,0.5)'
-      g.fillRect(x - 0.5, 0, 1, H)
-    }
-    return tex(c)
   })
 
 /* ---------------- Aisle runner ---------------- */
@@ -889,30 +717,6 @@ export const damaskTexture = () =>
     return tex(c, { repeat: [1 / 3, 1 / 3] })
   })
 
-/* ---------------- View cutter stage fascia: blue chevrons (1 tile = 3 ft) ---------------- */
-export const chevronTexture = () =>
-  memo('chevron', () => {
-    const W = 512, H = 128
-    const [c, g] = canvas(W, H)
-    g.fillStyle = '#e8f0ee'
-    g.fillRect(0, 0, W, H)
-    g.fillStyle = '#86bf98'
-    g.fillRect(0, 0, W, 14)
-    g.fillStyle = '#5d8fd0'
-    g.fillRect(0, H - 10, W, 10)
-    g.strokeStyle = '#3f6fb8'
-    g.lineWidth = 4
-    for (let i = 0; i < 8; i++) {
-      const x = i * 64 + 8
-      g.fillStyle = '#9fbfe8'
-      g.beginPath()
-      g.moveTo(x, 30); g.lineTo(x + 30, 30); g.lineTo(x + 50, 70); g.lineTo(x + 30, 110); g.lineTo(x, 110); g.lineTo(x + 20, 70); g.closePath()
-      g.fill()
-      g.stroke()
-    }
-    return tex(c, { repeat: [1 / 3, 1] })
-  })
-
 /* ---------------- Pearl-encrusted surface (bump + colour), for the sculpture ---------------- */
 export const pearlTexture = () =>
   memo('pearl', () => {
@@ -1228,4 +1032,79 @@ export const embroideryTexture = (kind = 'tree') =>
       else bloom(x, y, 0.45 + r() * 0.45, kind === 'tree' ? ['#e48fb0', '#8fb3e0', '#f0a65a', '#b79be0'][(r() * 4) | 0] : ['#e0679a', '#f2a6c2', '#d74f86', '#b79be0'][(r() * 4) | 0])
     }
     return tex(c, { repeat: [1, 1] })
+  })
+
+/* ---------------- View cutter wall: deep-green velvet with white line-art lotus (1 tile ≈ 7 ft wide, full height) ---------------- */
+export const velvetLotusTexture = () =>
+  memo('velvetLotus', () => {
+    const W = 384, H = 1024
+    const [c, g] = canvas(W, H)
+    const r = rng(41)
+    g.fillStyle = '#0f3b35'
+    g.fillRect(0, 0, W, H)
+    // velvet pile: soft vertical sheen and speckle
+    for (let x = 0; x < W; x += 3) {
+      g.fillStyle = `rgba(120,190,170,${0.025 + 0.025 * Math.sin(x / 23)})`
+      g.fillRect(x, 0, 2, H)
+    }
+    for (let i = 0; i < 2500; i++) {
+      g.fillStyle = r() < 0.5 ? 'rgba(0,0,0,0.12)' : 'rgba(150,210,190,0.06)'
+      g.fillRect(r() * W, r() * H, 2, 2)
+    }
+    g.strokeStyle = 'rgba(244,240,228,0.9)'
+    g.lineWidth = 3.2
+    g.lineCap = 'round'
+    const cx = W / 2
+    // tall stem rising from the base
+    g.beginPath()
+    g.moveTo(cx, H - 30)
+    g.bezierCurveTo(cx - 30, H - 260, cx + 30, H - 480, cx, H - 640)
+    g.stroke()
+    // pairs of leaves along the stem
+    for (const [y, s, k] of [[H - 170, -1, 1], [H - 300, 1, 0.9], [H - 430, -1, 0.8], [H - 540, 1, 0.65]]) {
+      g.beginPath()
+      g.moveTo(cx, y)
+      g.bezierCurveTo(cx + s * 70 * k, y - 20 * k, cx + s * 110 * k, y - 90 * k, cx + s * 80 * k, y - 140 * k)
+      g.bezierCurveTo(cx + s * 40 * k, y - 110 * k, cx + s * 10 * k, y - 60 * k, cx, y)
+      g.stroke()
+    }
+    // lotus bloom: layered petals
+    const ly = H - 650
+    g.beginPath()
+    g.ellipse(cx, ly - 70, 26, 80, 0, 0, Math.PI * 2)
+    g.stroke()
+    for (const s of [-1, 1]) {
+      g.beginPath()
+      g.moveTo(cx, ly)
+      g.bezierCurveTo(cx + s * 70, ly - 10, cx + s * 85, ly - 90, cx + s * 40, ly - 140)
+      g.stroke()
+      g.beginPath()
+      g.moveTo(cx, ly)
+      g.bezierCurveTo(cx + s * 110, ly + 5, cx + s * 130, ly - 60, cx + s * 105, ly - 95)
+      g.stroke()
+    }
+    g.beginPath()
+    g.moveTo(cx - 120, ly + 4)
+    g.quadraticCurveTo(cx, ly + 30, cx + 120, ly + 4)
+    g.stroke()
+    // a fine border arch at the top and a line at the base
+    g.lineWidth = 2
+    g.beginPath()
+    g.moveTo(26, H - 14)
+    g.lineTo(26, 220)
+    g.quadraticCurveTo(26, 60, cx, 40)
+    g.quadraticCurveTo(W - 26, 60, W - 26, 220)
+    g.lineTo(W - 26, H - 14)
+    g.stroke()
+    // small buds scattered in the arch
+    for (const [x, y] of [[90, 260], [W - 90, 300], [110, 520], [W - 110, 560]]) {
+      g.beginPath()
+      g.ellipse(x, y, 10, 22, 0, 0, Math.PI * 2)
+      g.stroke()
+      g.beginPath()
+      g.moveTo(x, y + 22)
+      g.lineTo(x, y + 60)
+      g.stroke()
+    }
+    return tex(c)
   })

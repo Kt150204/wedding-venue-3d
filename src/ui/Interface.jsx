@@ -184,7 +184,7 @@ export function HUD() {
 }
 
 /* ---------------- Section chips ---------------- */
-const CHIPS = [{ id: 'aerial', short: 'Overview' }, ...['stage', 'caravan', 'cradle', 'tabla', 'seating', 'cabanas', 'dj', 'viewcutter', 'dining', 'buffet', 'entrance', 'pathway', 'kitchen'].map((id) => SECTION_BY_ID[id])]
+const CHIPS = [{ id: 'aerial', short: 'Overview' }, ...['stage', 'caravan', 'cradle', 'tabla', 'seating', 'cabanas', 'cabanas2', 'dj', 'viewcutter', 'dining', 'buffet', 'entrance', 'pathway', 'kitchen'].map((id) => SECTION_BY_ID[id])]
 function SectionBar() {
   const selected = useStore((s) => s.selected)
   const select = useStore((s) => s.select)
@@ -471,7 +471,7 @@ function About({ onClose }) {
               <tr><td>Backdrop height</td><td>≈ 18 ft above stage <span className="badge est">Estimated</span></td></tr>
               <tr><td>Lounge sofas</td><td>Curved bouclé, ≈ 8.5 × 3.4 ft <span className="badge est">Estimated</span></td></tr>
               <tr><td>Activity cabanas</td><td>≈ 13 × 12 ft <span className="badge est">Estimated</span></td></tr>
-              <tr><td>View cutter</td><td>≈ 42 × 16 ft <span className="badge est">Estimated</span></td></tr>
+              <tr><td>View cutter</td><td>≈ 42 × 19 ft <span className="badge est">Estimated</span></td></tr>
               <tr><td>Vanity caravan</td><td>≈ 36 × 8.5 ft <span className="badge est">Estimated</span></td></tr>
               <tr><td>Standing cocktail tables</td><td>2 × 3.5 ft (10) <span className="badge ok">From catalogue</span></td></tr>
               <tr><td>Dining tables</td><td>≈ 9 ft ring tables, 12 seats (10); square plate station ≈ 6 × 6 ft <span className="badge est">Estimated</span></td></tr>
