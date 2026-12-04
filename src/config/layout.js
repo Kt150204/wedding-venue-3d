@@ -236,7 +236,7 @@ export const SECTIONS = [
       { k: 'Height', v: '≈ 16 ft', ok: false },
       { k: 'Flute sculpture', v: '≈ 16 ft long', ok: false },
     ],
-    view: { target: [-4, 7.5, 123.5], az: Math.PI - 0.12, polar: 1.4, radius: 23, azPortrait: Math.PI, radiusPortrait: 25 },
+    view: { target: [-4, 7.5, 123.5], az: Math.PI - 0.12, polar: 1.4, radius: 23, azPortrait: Math.PI, radiusPortrait: 25, polarPortrait: 1.15 },
   },
   {
     id: 'dining',

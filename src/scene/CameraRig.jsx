@@ -26,7 +26,8 @@ export function goToView(c, camera, v, smooth = true, sheet = false) {
   c.setFocalOffset(0, sheet && portrait ? d * 0.2 : 0, 0, smooth)
   const [tx, ty, tz] = v.target
   const az = portrait && v.azPortrait !== undefined ? v.azPortrait : v.az
-  const sp = Math.sin(v.polar), cp = Math.cos(v.polar)
+  const polar = portrait && v.polarPortrait !== undefined ? v.polarPortrait : v.polar
+  const sp = Math.sin(polar), cp = Math.cos(polar)
   return c.setLookAt(tx + d * sp * Math.sin(az), ty + d * cp, tz + d * sp * Math.cos(az), tx, ty, tz, smooth)
 }
 
