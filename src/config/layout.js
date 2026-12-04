@@ -166,7 +166,7 @@ export const SECTIONS = [
       { k: 'Lamp posts', v: '≈ 11 ft', ok: false },
       { k: 'Rug', v: '≈ 12 × 9 ft', ok: false },
     ],
-    view: { target: [-55, 4.5, -8], az: 1.35, polar: 1.3, radius: 9.5, radiusPortrait: 10 },
+    view: { target: [-55, 4.5, -8], az: 1.35, polar: 1.3, radius: 9.5, radiusPortrait: 10, polarPortrait: 1.0 },
   },
   {
     id: 'seating',
