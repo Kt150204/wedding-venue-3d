@@ -1070,3 +1070,162 @@ export const jaaliTexture = () =>
     g.strokeRect(5, 5, S - 10, S - 10)
     return tex(c, { repeat: [1, 1] })
   })
+
+/* ---------------- Embroidered oval chair backs (client reference) ----------------
+   Cream velvet with thread-work: 'tree' = a symmetrical flowering tree with a lotus heart
+   and two small birds; 'peacock' = a tree of life in pinks with a pair of peacocks.      */
+export const embroideryTexture = (kind = 'tree') =>
+  memo('embroidery-' + kind, () => {
+    const W = 512, H = 704
+    const [c, g] = canvas(W, H)
+    const r = rng(kind === 'tree' ? 81 : 82)
+    g.fillStyle = '#f1e9da'
+    g.fillRect(0, 0, W, H)
+    for (let i = 0; i < 140; i++) {
+      g.fillStyle = `rgba(255,255,255,${0.05 + r() * 0.08})`
+      g.beginPath()
+      g.ellipse(r() * W, r() * H, 20 + r() * 50, 8 + r() * 20, r() * 3, 0, Math.PI * 2)
+      g.fill()
+    }
+    const cx = W / 2
+    const stem = (pts, col = '#6f8a5a', w = 4) => {
+      g.strokeStyle = col
+      g.lineWidth = w
+      g.lineCap = 'round'
+      g.beginPath()
+      g.moveTo(...pts[0])
+      for (let i = 1; i < pts.length - 2; i += 3) g.bezierCurveTo(...pts[i], ...pts[i + 1], ...pts[i + 2])
+      g.stroke()
+    }
+    const leaf = (x, y, a, s = 1, col = '#7f9b63') => {
+      g.save()
+      g.translate(x, y)
+      g.rotate(a)
+      g.fillStyle = col
+      g.beginPath()
+      g.ellipse(0, -10 * s, 5 * s, 11 * s, 0, 0, Math.PI * 2)
+      g.fill()
+      g.restore()
+    }
+    const bloom = (x, y, s, col, ctr = '#f3c86a') => {
+      g.fillStyle = col
+      for (let k = 0; k < 5; k++) {
+        const a = (k / 5) * Math.PI * 2
+        g.beginPath()
+        g.ellipse(x + Math.cos(a) * 7 * s, y + Math.sin(a) * 7 * s, 6 * s, 4 * s, a, 0, Math.PI * 2)
+        g.fill()
+      }
+      g.fillStyle = ctr
+      g.beginPath()
+      g.arc(x, y, 3.5 * s, 0, Math.PI * 2)
+      g.fill()
+    }
+    const lotusFlower = (x, y, s, col, edge) => {
+      g.save()
+      g.translate(x, y)
+      g.scale(s, s)
+      lotus(g, 70, col, edge, '#7f9b63')
+      g.restore()
+    }
+    const bird = (x, y, flip, body, wing) => {
+      g.save()
+      g.translate(x, y)
+      g.scale(flip, 1)
+      g.fillStyle = body
+      g.beginPath()
+      g.ellipse(0, 0, 16, 10, -0.3, 0, Math.PI * 2)
+      g.fill()
+      g.beginPath()
+      g.arc(13, -9, 7, 0, Math.PI * 2)
+      g.fill()
+      g.fillStyle = wing
+      g.beginPath()
+      g.ellipse(-4, -2, 10, 6, -0.5, 0, Math.PI * 2)
+      g.fill()
+      g.fillStyle = '#e9a23b'
+      g.beginPath()
+      g.moveTo(19, -10); g.lineTo(26, -8); g.lineTo(19, -6); g.fill()
+      g.strokeStyle = body
+      g.lineWidth = 3
+      g.beginPath(); g.moveTo(-14, 4); g.lineTo(-28, 12); g.stroke()
+      g.restore()
+    }
+    if (kind === 'tree') {
+      const base = H * 0.8
+      stem([[cx, base], [cx, base - 150], [cx, base - 300], [cx, 170]], '#6f8a5a', 5)
+      for (const s of [-1, 1]) {
+        stem([[cx, base - 40], [cx + s * 40, base - 140], [cx + s * 150, base - 180], [cx + s * 120, base - 330], [cx + s * 100, base - 420], [cx + s * 130, base - 470], [cx + s * 110, 170]], '#6f8a5a', 3.5)
+        stem([[cx, base - 200], [cx + s * 60, base - 230], [cx + s * 80, base - 300], [cx + s * 60, base - 360]], '#6f8a5a', 3)
+        // lavender sprays at the foot
+        for (let k = 0; k < 9; k++) leaf(cx + s * (20 + k * 12), base + 6 - k * 1.5, s * (1.2 + k * 0.03), 0.9, '#9f8ac7')
+        for (let k = 0; k < 7; k++) {
+          const t = (k + 1) / 8
+          const y = base - 60 - t * 400, x = cx + s * (60 + Math.sin(t * 5) * 70)
+          leaf(x, y, s * (0.8 + r()), 1, '#7f9b63')
+          bloom(x + s * 18, y - 10, 0.9 + r() * 0.5, ['#e48fb0', '#8fb3e0', '#f0a65a', '#b79be0', '#f2b9c9'][(r() * 5) | 0])
+        }
+        bird(cx + s * 105, 150, -s, s < 0 ? '#5a9a6a' : '#4a7fc0', s < 0 ? '#e0b84a' : '#9fd0e8')
+      }
+      lotusFlower(cx, base - 190, 0.9, '#f2b3c2', '#d77d98')
+      bloom(cx, 175, 1.3, '#8fb3e0')
+      bloom(cx, 300, 1.1, '#e48fb0')
+    } else {
+      const base = H * 0.84
+      stem([[cx, base], [cx, base - 150], [cx, base - 330], [cx, 120]], '#6f8a5a', 5)
+      for (const s of [-1, 1]) {
+        for (let k = 0; k < 5; k++) {
+          const y0 = base - 60 - k * 95
+          stem([[cx, y0], [cx + s * 40, y0 - 20], [cx + s * 110, y0 - 10], [cx + s * 150 - k * s * 18, y0 - 60]], '#6f8a5a', 3)
+          bloom(cx + s * (150 - k * 18), y0 - 64, 1.3, ['#e0679a', '#f2a6c2', '#d74f86'][k % 3], '#f6d8e2')
+          leaf(cx + s * 80, y0 - 22, s * 1.2, 1.1)
+          leaf(cx + s * 60, y0 - 8, s * 2.2, 0.9)
+        }
+        // peacock facing the centre: body, neck, crest and a long tail with eyes sweeping outward-down
+        g.save()
+        g.translate(cx + s * 44, base - 250)
+        g.scale(s, 1) // head toward the centre, tail sweeping outward
+        g.fillStyle = '#3a4f7a'
+        g.beginPath()
+        g.moveTo(0, 0)
+        g.quadraticCurveTo(70, 40, 110, 170)
+        g.lineTo(60, 175)
+        g.quadraticCurveTo(20, 80, -10, 20)
+        g.fill()
+        for (let k = 0; k < 6; k++) {
+          const t = k / 5
+          const x = 20 + t * 80, y = 40 + t * 120
+          g.fillStyle = '#2f8a6a'
+          g.beginPath(); g.ellipse(x, y, 9, 12, 0, 0, Math.PI * 2); g.fill()
+          g.fillStyle = '#e3c35a'
+          g.beginPath(); g.arc(x, y, 5, 0, Math.PI * 2); g.fill()
+          g.fillStyle = '#1e3570'
+          g.beginPath(); g.arc(x, y, 2.6, 0, Math.PI * 2); g.fill()
+        }
+        g.fillStyle = '#2d5fa0'
+        g.beginPath()
+        g.ellipse(-6, 4, 16, 24, 0.3, 0, Math.PI * 2)
+        g.fill()
+        g.strokeStyle = '#2d5fa0'
+        g.lineWidth = 8
+        g.beginPath(); g.moveTo(-10, -12); g.quadraticCurveTo(-22, -40, -10, -60); g.stroke()
+        g.fillStyle = '#2d5fa0'
+        g.beginPath(); g.arc(-8, -64, 8, 0, Math.PI * 2); g.fill()
+        g.strokeStyle = '#2d5fa0'
+        g.lineWidth = 2
+        for (const a of [-0.4, 0, 0.4]) { g.beginPath(); g.moveTo(-8, -70); g.lineTo(-8 + Math.sin(a) * 12, -84); g.stroke() }
+        g.fillStyle = '#e9a23b'
+        g.beginPath(); g.moveTo(-15, -67); g.lineTo(-25, -63); g.lineTo(-15, -60); g.fill()
+        g.restore()
+      }
+      bloom(cx, 120, 1.5, '#e0679a', '#f6d8e2')
+      for (let k = 0; k < 4; k++) leaf(cx + (k % 2 ? 1 : -1) * 6, base - 40 - k * 50, (k % 2 ? 1 : -1) * 0.9, 1)
+    }
+    // fine thread-work scattered through the motif
+    for (let i = 0; i < 46; i++) {
+      const a = r() * Math.PI * 2, rr = Math.sqrt(r())
+      const x = cx + Math.cos(a) * rr * 165, y = H * 0.47 + Math.sin(a) * rr * 250
+      if (r() < 0.45) leaf(x, y, a, 0.6 + r() * 0.4, r() < 0.5 ? '#7f9b63' : '#93ad78')
+      else bloom(x, y, 0.45 + r() * 0.45, kind === 'tree' ? ['#e48fb0', '#8fb3e0', '#f0a65a', '#b79be0'][(r() * 4) | 0] : ['#e0679a', '#f2a6c2', '#d74f86', '#b79be0'][(r() * 4) | 0])
+    }
+    return tex(c, { repeat: [1, 1] })
+  })

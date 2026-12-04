@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import {
-  boucleTexture, caneTexture, chevronTexture, damaskTexture, floorTexture, goldSlatsTexture, goldStringsTexture, hedgeTexture,
+  boucleTexture, caneTexture, embroideryTexture, chevronTexture, damaskTexture, floorTexture, goldSlatsTexture, goldStringsTexture, hedgeTexture,
   lotusBorderTexture, lotusFloorTexture, marbleTexture, pearlTexture, pichwaiTexture, rugTexture, runnerTexture,
 } from './textures'
 
@@ -61,7 +61,6 @@ export const M = {
   shedRoof: std({ color: '#aeb3b6', roughness: 0.5, metalness: 0.6 }),
   screenWall: std({ color: '#dccfb6', roughness: 0.75 }),
   cover: std({ color: '#ebe3d3', roughness: 0.85 }),
-  sash: std({ color: '#d9992e', roughness: 0.38, metalness: 0.35 }),
   cushionGreen: std({ color: '#8f9b3a', roughness: 0.75 }),
   cushionIvory: std({ color: '#efe2c4', roughness: 0.8 }),
   curtain: std({ color: '#f6e9c9', roughness: 0.9, side: THREE.DoubleSide, transparent: true, opacity: 0.9 }),
@@ -105,6 +104,11 @@ export const M = {
   damask: std({ map: damaskTexture(), roughness: 0.9, side: THREE.DoubleSide, transparent: true, opacity: 0.94 }),
   chevron: std({ map: chevronTexture(), roughness: 0.6 }),
   pearl: std({ color: '#f7f4ee', map: pearlTexture(), bumpMap: pearlTexture(), bumpScale: 2.5, roughness: 0.3, metalness: 0.05 }),
+  // ceremony chairs (client reference): limed oak frame, cream velvet, embroidered oval backs
+  oak: std({ color: '#cfae82', roughness: 0.62 }),
+  velvetCream: std({ color: '#efe6d6', roughness: 0.88 }),
+  embroideryTree: std({ map: embroideryTexture('tree'), roughness: 0.85 }),
+  embroideryPeacock: std({ map: embroideryTexture('peacock'), roughness: 0.85 }),
   // caravan
   caravan: std({ color: '#f4f2ee', roughness: 0.22, metalness: 0.15 }),
   tyre: std({ color: '#1b1b1b', roughness: 0.85 }),

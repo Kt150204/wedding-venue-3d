@@ -173,7 +173,7 @@ export const SECTIONS = [
     name: 'Guest Seating',
     short: 'Seating',
     center: [0, 22], size: [74, 80], height: 4,
-    desc: 'Eighteen curved cream bouclé sofas on three arcs around the stage, then three straight rows of sash-dressed chairs on each side and three round tables per side behind them, all facing the main stage with a wide central aisle.',
+    desc: 'Eighteen curved cream bouclé sofas on three arcs around the stage, then three straight rows of oval-back chairs on each side (client reference design: limed oak with carved rosettes and fluted legs, cream velvet seats, backs embroidered with a flowering tree or a pair of peacocks) and three round tables per side behind them, all facing the main stage with a wide central aisle.',
     dims: [
       { k: 'Curved sofas', v: '3 arcs × 6 = 18', ok: true },
       { k: 'Chairs', v: '3 rows × 5 per side = 30', ok: true },

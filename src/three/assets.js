@@ -162,27 +162,64 @@ export const sofaGeo = () =>
     return { boucle: merge([base, seat, bolster]), boucleLight: merge(pillows), gold: merge(feet) }
   })
 
-/* ---------------- Ceremony chair with cover & gold sash ---------------- */
-export const coverChairGeo = () =>
-  once('coverChair', () => {
-    const skirt = new THREE.CylinderGeometry(0.78, 0.92, 1.5, 4, 3, false)
-    skirt.rotateY(Math.PI / 4)
-    xf(skirt, { p: [0, 0.75, 0], s: [1.05, 1, 1.05] })
-    const cover = merge([
-      skirt,
-      xf(rbox(1.52, 0.18, 1.5, 0.08), { p: [0, 1.55, 0] }),
-      xf(rbox(1.46, 1.95, 0.3, 0.14, 3), { p: [0, 2.5, -0.62], r: [-0.06, 0, 0] }),
-    ])
-    const loop = (x, rz) => xf(new THREE.TorusGeometry(0.2, 0.06, 6, 14), { p: [x, 2.05, -0.86], r: [0, 0, rz], s: [1.2, 0.8, 0.6] })
-    const sash = merge([
-      xf(rbox(1.56, 0.38, 0.38, 0.06), { p: [0, 2.05, -0.62], r: [-0.06, 0, 0] }),
-      loop(-0.24, 0.2),
-      loop(0.24, -0.2),
-      xf(new THREE.SphereGeometry(0.1, 8, 6), { p: [0, 2.05, -0.86] }),
-      xf(box(0.14, 0.75, 0.04), { p: [-0.1, 1.62, -0.86], r: [0, 0, 0.18] }),
-      xf(box(0.14, 0.75, 0.04), { p: [0.12, 1.62, -0.86], r: [0, 0, -0.18] }),
-    ])
-    return { cover, sash }
+/* ---------------- Oval-back ceremony chair (client reference) ----------------
+   Louis-style chair in limed oak: fluted tapered legs under carved rosette blocks,
+   a moulded apron, a plump cream velvet seat and an oval medallion back upholstered
+   in cream velvet with embroidery on both faces ('tree' or 'peacock').             */
+const OVAL = { rx: 0.6, ry: 0.86, y: 3.05, z: -0.66 }
+function ovalPanel(face) {
+  const sh = new THREE.Shape()
+  sh.absellipse(0, 0, OVAL.rx, OVAL.ry, 0, Math.PI * 2)
+  const g = new THREE.ShapeGeometry(sh, 40)
+  // slight cushion bulge and 0..1 UVs across the oval
+  const p = g.attributes.position, uv = g.attributes.uv
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i)
+    const e = 1 - (x / OVAL.rx) ** 2 - (y / OVAL.ry) ** 2
+    p.setZ(i, 0.07 * Math.sqrt(Math.max(0, e)))
+    uv.setXY(i, face > 0 ? (x + OVAL.rx) / (2 * OVAL.rx) : (OVAL.rx - x) / (2 * OVAL.rx), (y + OVAL.ry) / (2 * OVAL.ry))
+  }
+  if (face < 0) g.rotateY(Math.PI)
+  g.computeVertexNormals()
+  return g.translate(0, OVAL.y, OVAL.z + face * 0.04)
+}
+export const ovalChairGeo = (kind = 'tree') =>
+  once('ovalChair-' + kind, () => {
+    const oak = []
+    const leg = lathe([[0, 0], [0.06, 0], [0.085, 0.08], [0.065, 0.16], [0.07, 0.22], [0.1, 0.3], [0.115, 1.0], [0.13, 1.05], [0.13, 1.12], [0, 1.12]], 8)
+    for (const x of [-0.66, 0.66]) for (const z of [0.6, -0.6]) {
+      oak.push(leg.clone().translate(x, 0, z))
+      oak.push(xf(box(0.27, 0.3, 0.27), { p: [x, 1.27, z] }))
+      if (z > 0) oak.push(xf(new THREE.TorusGeometry(0.07, 0.025, 4, 10), { p: [x, 1.27, z + 0.14] }), xf(new THREE.SphereGeometry(0.04, 6, 4), { p: [x, 1.27, z + 0.14] }))
+    }
+    // moulded apron (two mouldings per side)
+    for (const y of [1.2, 1.34]) {
+      oak.push(xf(box(1.08, 0.1, 0.1), { p: [0, y, 0.62] }), xf(box(1.08, 0.1, 0.1), { p: [0, y, -0.62] }))
+      oak.push(xf(box(0.1, 0.1, 1.0), { p: [-0.68, y, 0] }), xf(box(0.1, 0.1, 1.0), { p: [0.68, y, 0] }))
+    }
+    // back uprights curving into the oval frame
+    for (const s of [-1, 1]) {
+      oak.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(s * 0.6, 1.4, -0.62), new THREE.Vector3(s * 0.56, 1.8, -0.66), new THREE.Vector3(s * 0.42, 2.2, OVAL.z), new THREE.Vector3(s * 0.3, OVAL.y - OVAL.ry + 0.05, OVAL.z)]), 8, 0.06, 5, false))
+    }
+    // oval frame with an inner bead
+    const ring = (rx, ry, r) => {
+      const pts = []
+      for (let i = 0; i < 32; i++) {
+        const a = (i / 32) * Math.PI * 2
+        pts.push(new THREE.Vector3(Math.cos(a) * rx, OVAL.y + Math.sin(a) * ry, OVAL.z))
+      }
+      return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 40, r, 5, true)
+    }
+    oak.push(ring(OVAL.rx + 0.08, OVAL.ry + 0.08, 0.075), ring(OVAL.rx + 0.01, OVAL.ry + 0.01, 0.025))
+    // plump velvet seat with piping, and the back's velvet rim
+    const seat = xf(rbox(1.52, 0.34, 1.42, 0.15, 2), { p: [0, 1.55, 0.02] })
+    const pos = seat.attributes.position
+    for (let i = 0; i < pos.count; i++) if (pos.getY(i) > 1.6) pos.setY(i, pos.getY(i) + 0.06 * (1 - (pos.getX(i) / 0.76) ** 2) * (1 - (pos.getZ(i) / 0.71) ** 2))
+    seat.computeVertexNormals()
+    const piping = xf(box(1.56, 0.05, 1.46), { p: [0, 1.4, 0.02] })
+    const rim = xf(new THREE.CylinderGeometry(1, 1, 0.08, 28, 1, true), { p: [0, OVAL.y, OVAL.z], r: [Math.PI / 2, 0, 0], s: [OVAL.rx, 1, OVAL.ry] })
+    const key = kind === 'tree' ? 'embroideryTree' : 'embroideryPeacock'
+    return { oak: merge(oak), velvetCream: merge([seat, piping, rim]), [key]: merge([ovalPanel(1), ovalPanel(-1)]) }
   })
 
 /* ---------------- Fan-back dining chair (client reference) ----------------
