@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import {
-  boucleTexture, caneTexture, embroideryTexture, damaskTexture, floorTexture, goldSlatsTexture, hedgeTexture,
+  boucleTexture, caneTexture, quiltTexture, silverRepousseTexture, embroideryTexture, damaskTexture, floorTexture, goldSlatsTexture, hedgeTexture,
   lotusBorderTexture, lotusFloorTexture, marbleTexture, pearlTexture, pichwaiTexture, rugTexture, runnerTexture,
 } from './textures'
 
@@ -102,6 +102,9 @@ export const M = {
   // main stage centrepiece (client reference): sage damask sheers, pearl sculpture
   damask: std({ map: damaskTexture(), roughness: 0.9, side: THREE.DoubleSide, transparent: true, opacity: 0.94 }),
   pearl: std({ color: '#f7f4ee', map: pearlTexture(), bumpMap: pearlTexture(), bumpScale: 2.5, roughness: 0.3, metalness: 0.05 }),
+  // silver cradle (client reference): embossed silver, quilted lavender lining
+  silverCarved: std({ color: '#f4f4f7', map: silverRepousseTexture(), bumpMap: silverRepousseTexture(), bumpScale: 4, metalness: 0.5, roughness: 0.36, emissive: '#2a2a2e', emissiveIntensity: 0.6 }),
+  lavenderQuilt: std({ map: quiltTexture(), bumpMap: quiltTexture(), bumpScale: 2, roughness: 0.85 }),
   // ceremony chairs (client reference): limed oak frame, cream velvet, embroidered oval backs
   oak: std({ color: '#cfae82', roughness: 0.62 }),
   velvetCream: std({ color: '#efe6d6', roughness: 0.88 }),

@@ -21,7 +21,7 @@ function Dim({ a, b, label, ok, tick = [0, 0, 1] }) {
   )
 }
 
-const LABEL_Y = { stage: 24, cradle: 17, seating: 6, cabanas: 15, cabanas2: 15, dj: 13, entrance: 19, pathway: 8, viewcutter: 21, dining: 7, buffet: 7, kitchen: 18, caravan: 15, tabla: 14 }
+const LABEL_Y = { stage: 24, cradle: 17, seating: 6, cabanas: 15, cabanas2: 15, dj: 13, dj2: 13, entrance: 19, pathway: 8, viewcutter: 21, dining: 7, buffet: 7, kitchen: 18, caravan: 15, tabla: 14 }
 
 export function Labels() {
   const labels = useStore((s) => s.labels)

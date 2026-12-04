@@ -5,7 +5,7 @@ import { G, M, glow, registerGlow } from '../three/materials'
 import { chandelierGeo, drapeGeo, lanternGeo, sideTableGeo, sofaGeo, speakerGeo, treeGeo, trussGeo } from '../three/assets'
 import { archXY, box, cyl, merge, rbox, rng, tubeAlong, xf, safeNormals } from '../three/util'
 import { bannerTexture, mehndiTexture } from '../three/textures'
-import { CABANA, CABANAS, DJ, FEATURE_TREES } from '../config/layout'
+import { CABANA, CABANAS, DJ, DJS, FEATURE_TREES } from '../config/layout'
 import { Asset, FairyLights, WarmLight } from './common'
 
 /* ======================= Cabana ======================= */
@@ -288,8 +288,8 @@ export function DJBooth() {
   const g = useMemo(buildDJ, [])
   const purple = G.purple
   const speakers = useMemo(() => ({ sub: speakerGeo(2, 2.2, 2, 1), top: speakerGeo(1.5, 2.6, 1.4, 2) }), [])
-  return (
-    <group name="dj" position={[DJ.x, 0, DJ.z]} rotation-y={DJ.rotY}>
+  return DJS.map((d) => (
+    <group key={d.id} name={d.id} position={[d.x, 0, d.z]} rotation-y={d.rotY}>
       <mesh geometry={g.black} material={M.blackGloss} castShadow receiveShadow />
       <mesh geometry={g.truss} material={M.truss} castShadow />
       <mesh geometry={g.glowFront} material={purple} />
@@ -299,7 +299,7 @@ export function DJBooth() {
       <MovingHeads />
       <WarmLight position={[0, 8, 4]} intensity={60} distance={24} color="#b77bff" />
     </group>
-  )
+  ))
 }
 const SUBS = [{ p: [-4.6, 1, 0.6] }, { p: [4.6, 1, 0.6] }]
 const TOPS = [{ p: [-4.6, 3.2, 0.6] }, { p: [4.6, 3.2, 0.6] }]

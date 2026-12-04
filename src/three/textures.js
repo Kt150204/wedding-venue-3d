@@ -1108,3 +1108,96 @@ export const velvetLotusTexture = () =>
     }
     return tex(c)
   })
+
+/* ---------------- Silver cradle: embossed (repoussé) floral scrollwork, 1 tile ≈ 0.85 ft ---------------- */
+export const silverRepousseTexture = () =>
+  memo('silverRepousse', () => {
+    const S = 512
+    const [c, g] = canvas(S, S)
+    const r = rng(53)
+    g.fillStyle = '#a3a3a8'
+    g.fillRect(0, 0, S, S)
+    // fine chased ground
+    for (let i = 0; i < 9000; i++) {
+      g.fillStyle = r() < 0.5 ? 'rgba(60,60,66,0.35)' : 'rgba(235,235,240,0.3)'
+      g.fillRect(r() * S, r() * S, 2, 2)
+    }
+    // raised work: draw each motif dark (shadow), then light (relief), offset
+    const motif = (dx, dy, col, w) => {
+      g.strokeStyle = col
+      g.fillStyle = col
+      g.lineWidth = w
+      g.lineCap = 'round'
+      // acanthus scrolls in a wrapping grid
+      for (const [ox, oy, s] of [[0, 0, 1], [S / 2, S / 2, -1]]) {
+        for (const [tx, ty] of [[0, 0], [S, 0], [0, S], [S, S], [-S, 0], [0, -S]]) {
+          const x = ox + tx + dx, y = oy + ty + dy
+          g.beginPath()
+          g.moveTo(x + 20, y + 128)
+          g.bezierCurveTo(x + 60 * s + 64, y + 20, x + 180 * s + 64, y + 40, x + 170 * s + 64, y + 130)
+          g.bezierCurveTo(x + 160 * s + 64, y + 190, x + 100 * s + 64, y + 180, x + 110 * s + 64, y + 140)
+          g.stroke()
+          for (let k = 0; k < 5; k++) {
+            const t = k / 5
+            const lx = x + 20 + t * 140 * s + 30, ly = y + 120 - Math.sin(t * Math.PI) * 80
+            g.beginPath()
+            g.ellipse(lx, ly, 22, 9, (s * Math.PI) / 4 + t, 0, Math.PI * 2)
+            g.fill()
+          }
+        }
+      }
+      // rosettes
+      for (const [x, y] of [[S / 4, S * 0.78], [S * 0.75, S * 0.28], [S * 0.75 - S, S * 0.28], [S / 4, S * 0.78 - S]]) {
+        for (let p = 0; p < 12; p++) {
+          const a = (p / 12) * Math.PI * 2
+          g.beginPath()
+          g.ellipse(x + dx + Math.cos(a) * 26, y + dy + Math.sin(a) * 26, 16, 7, a, 0, Math.PI * 2)
+          g.fill()
+        }
+        g.beginPath()
+        g.arc(x + dx, y + dy, 13, 0, Math.PI * 2)
+        g.fill()
+      }
+    }
+    motif(4, 4, 'rgba(45,45,50,0.8)', 13)
+    motif(0, 0, 'rgba(238,238,242,1)', 10)
+    motif(-2, -2, 'rgba(255,255,255,0.7)', 4)
+    // a second, offset layer of smaller leaves fills the ground like dense chasing
+    g.save()
+    g.translate(S / 2, 0)
+    g.scale(0.55, 0.55)
+    motif(3, 3, 'rgba(45,45,50,0.6)', 9)
+    motif(0, 0, 'rgba(232,232,236,0.85)', 7)
+    g.restore()
+    return tex(c, { repeat: [1 / 0.85, 1 / 0.85] })
+  })
+
+/* ---------------- Quilted lavender velvet (diamond stitching), 1 tile ≈ 0.9 ft ---------------- */
+export const quiltTexture = () =>
+  memo('quilt', () => {
+    const S = 256
+    const [c, g] = canvas(S, S)
+    const grad = g.createRadialGradient(S / 2, S / 2, 10, S / 2, S / 2, S * 0.75)
+    grad.addColorStop(0, '#c8b1e3')
+    grad.addColorStop(1, '#a487c6')
+    g.fillStyle = grad
+    g.fillRect(0, 0, S, S)
+    g.strokeStyle = 'rgba(105,75,140,0.85)'
+    g.lineWidth = 4
+    for (const s of [-1, 1]) for (let k = -2; k <= 2; k++) {
+      g.beginPath()
+      g.moveTo(k * S, s > 0 ? 0 : S)
+      g.lineTo(k * S + S, s > 0 ? S : 0)
+      g.stroke()
+    }
+    g.strokeStyle = 'rgba(240,228,255,0.45)'
+    g.lineWidth = 1.5
+    g.setLineDash([6, 5])
+    for (const s of [-1, 1]) for (let k = -2; k <= 2; k++) {
+      g.beginPath()
+      g.moveTo(k * S + 4, s > 0 ? 0 : S)
+      g.lineTo(k * S + S + 4, s > 0 ? S : 0)
+      g.stroke()
+    }
+    return tex(c, { repeat: [1 / 0.9, 1 / 0.9] })
+  })

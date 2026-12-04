@@ -76,11 +76,16 @@ export const CABANAS = [
   { id: 'thali2', x: 57, z: 95, ...THALI },
 ]
 export const CABANA = { width: 13, depth: 12, rotY: -Math.PI / 2 } // faces -X (into venue)
-// DJ beside the stage (north / left side), angled toward the guests
+// DJ consoles on both sides of the stage (client feedback), angled toward the guests. The right-hand one sits
+// 2.5 ft further back so it clears the tree highlight beside the stage.
 export const DJ = { x: -54, z: -47, width: 12, depth: 7, rotY: 0.35 }
+export const DJS = [
+  { id: 'dj', ...DJ },
+  { id: 'dj2', ...DJ, x: 54, z: -49.5, rotY: -0.35 },
+]
 // lit "tree highlights" (client sketch): one beside the stage ahead of the activity cabanas, one further along the south side
 export const FEATURE_TREES = [
-  { x: 57, z: -43 },
+  { x: 57, z: -38.5 },
   { x: 57, z: 58 },
 ]
 
@@ -106,8 +111,11 @@ export const PATHWAY = { x: MAIN_X, z0: 110, z1: lawnWestZ(MAIN_X) - 10, width: 
 // set back from the runner so it screens the dining area without blocking the entrance way (client mark-up)
 export const VIEW_CUTTER = { x: -4, z: 123.5, width: 42, height: 19 }
 
-// vanity caravan parked on the paving behind the main stage, door side facing the stage
-export const CARAVAN = { x: 0, z: -73, length: 36, width: 8.5, height: 12, rotY: 0 }
+// vanity caravan (client feedback): parked on the service road behind the cradle stage, between the north hedge and
+// the convention hall, lengthwise along the hedge with its door side facing the lawn (+X). `front` = distance from its
+// centre line to the hedge, along the door side.
+const CARAVAN_X = -86
+export const CARAVAN = { x: CARAVAN_X, z: 45, length: 36, width: 8.5, height: 12, rotY: Math.PI / 2, front: LAWN.xN - CARAVAN_X }
 
 // Round tables (6 ft, 8 seats): 3 per side behind the chairs + 4 in the dining area
 export const DINING = [
@@ -148,13 +156,14 @@ export const SECTIONS = [
     name: 'Cradle Stage',
     short: 'Cradle',
     center: [-46, 20], size: [30, 30], height: 16,
-    desc: 'A raised stage on the north lawn, level with the chair block and turned to face the main stage (client reference design). A mint stage printed with pink lotuses, a hand-painted Pichwai-style jungle backdrop, and two green poles crowned with hoops of hanging jasmine, greenery and amaranth strings, with a rail of strings between them. Four cane chairs sit in front of the backdrop with gold vases of tall grass either side and flower beds along its foot.',
+    desc: 'A raised stage on the north lawn, level with the chair block and turned to face the main stage (client reference design). Front and centre stands the silver cradle (palna): two carved pillar stands on plinth bases with scroll brackets, joined by a scalloped arch with a leaf crest, with the cradle box hanging on chains, its embossed rosette panels lined in quilted lavender velvet. Behind it, a mint stage printed with pink lotuses, a hand-painted Pichwai-style jungle backdrop, and two green poles crowned with hoops of hanging jasmine, greenery and amaranth strings, with a rail of strings between them. Four cane chairs sit behind the cradle, in front of the backdrop with gold vases of tall grass either side and flower beds along its foot.',
     dims: [
       { k: 'Platform width', v: '24 ft', ok: true },
       { k: 'Platform depth', v: '20 ft', ok: true },
       { k: 'Platform height', v: '≈ 2.25 ft', ok: false },
       { k: 'Backdrop', v: '≈ 23 × 12.5 ft above platform', ok: false },
       { k: 'Garland poles', v: '≈ 15.5 ft above platform', ok: false },
+      { k: 'Silver cradle', v: '≈ 6 ft wide, 7 ft to the crest', ok: false },
     ],
     view: { target: [-48, 6, 22], az: CRADLE.rotY - 0.45, polar: 1.15, radius: 17 },
   },
@@ -217,10 +226,10 @@ export const SECTIONS = [
   },
   {
     id: 'dj',
-    name: 'DJ Console',
-    short: 'DJ',
+    name: 'DJ Console (Left)',
+    short: 'DJ Left',
     center: [-54, -47], size: [13, 9], height: 12,
-    desc: 'DJ console beside the main stage (north / left side), angled toward the guests, with a silver box truss, moving-head lights and speaker stacks.',
+    desc: 'One of two matching DJ consoles, one on each side of the main stage (client request). This one stands on the north (left) side, angled toward the guests, with a silver box truss, moving-head lights and speaker stacks.',
     dims: [
       { k: 'Footprint', v: '≈ 12 × 7 ft', ok: false },
       { k: 'Truss height', v: '≈ 11 ft', ok: false },
@@ -228,16 +237,28 @@ export const SECTIONS = [
     view: { target: [-53, 5, -46], az: 0.2, polar: 1.2, radius: 14 },
   },
   {
+    id: 'dj2',
+    name: 'DJ Console (Right)',
+    short: 'DJ Right',
+    center: [54, -49.5], size: [13, 9], height: 12,
+    desc: 'The matching DJ console on the south (right) side of the main stage (client request), angled toward the guests, with a silver box truss, moving-head lights and speaker stacks. It sits just in front of the lit tree highlight.',
+    dims: [
+      { k: 'Footprint', v: '≈ 12 × 7 ft', ok: false },
+      { k: 'Truss height', v: '≈ 11 ft', ok: false },
+    ],
+    view: { target: [53, 5, -48.5], az: -0.75, polar: 1.2, radius: 14 },
+  },
+  {
     id: 'caravan',
     name: 'Vanity Caravan',
     short: 'Caravan',
-    center: [0, -73], size: [40, 15], height: 13,
-    desc: 'A luxury vanity caravan parked on the paving directly behind the main stage, outside the east hedge, with its door, awning and steps facing the stage. A short carpet with potted palms and lanterns leads from the steps to the hedge.',
+    center: [-86, 45], size: [15, 40], height: 13,
+    desc: 'A luxury vanity caravan parked on the service road behind the cradle stage, between the north hedge and the convention hall, with its door, awning and steps facing the lawn. A short carpet with potted palms and lanterns leads from the steps to the hedge.',
     dims: [
       { k: 'Caravan', v: '≈ 36 × 8.5 ft, 12 ft high', ok: false },
-      { k: 'Position', v: 'Behind the main stage', ok: true },
+      { k: 'Position', v: 'Road behind the cradle stage', ok: true },
     ],
-    view: { target: [-3, 4, -70], az: 1.2, polar: 0.95, radius: 30 },
+    view: { target: [-84, 4, 45], az: 1.15, polar: 0.95, radius: 30 },
   },
   {
     id: 'entrance',

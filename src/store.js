@@ -4,8 +4,8 @@ import { isSmallScreen, isTouch } from './three/util'
 export const STEPS = [
   'Party lawn & site',
   'Decorative boundary',
-  'Main curve stage & caravan',
-  'Cradle stage & tabla station',
+  'Main curve stage',
+  'Cradle stage, caravan & tabla station',
   'Guest seating',
   'Activities, DJ & tree highlights',
   'Entrance arches & pathway',

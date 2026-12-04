@@ -40,7 +40,6 @@ function StageArea() {
   return (
     <>
       <MainStage />
-      <Caravan />
     </>
   )
 }
@@ -48,6 +47,7 @@ function CradleArea() {
   return (
     <>
       <CradleStage />
+      <Caravan />
       <TablaStation />
     </>
   )

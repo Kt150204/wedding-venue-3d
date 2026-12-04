@@ -184,7 +184,7 @@ export function HUD() {
 }
 
 /* ---------------- Section chips ---------------- */
-const CHIPS = [{ id: 'aerial', short: 'Overview' }, ...['stage', 'caravan', 'cradle', 'tabla', 'seating', 'cabanas', 'cabanas2', 'dj', 'viewcutter', 'dining', 'buffet', 'entrance', 'pathway', 'kitchen'].map((id) => SECTION_BY_ID[id])]
+const CHIPS = [{ id: 'aerial', short: 'Overview' }, ...['stage', 'caravan', 'cradle', 'tabla', 'seating', 'cabanas', 'cabanas2', 'dj', 'dj2', 'viewcutter', 'dining', 'buffet', 'entrance', 'pathway', 'kitchen'].map((id) => SECTION_BY_ID[id])]
 function SectionBar() {
   const selected = useStore((s) => s.selected)
   const select = useStore((s) => s.select)

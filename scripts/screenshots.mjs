@@ -27,6 +27,7 @@ const shots = [
   ['08e-activities-entrance', (s) => s.select('cabanas2')],
   ['08d-stage-wing', (s) => { s.clearSelection(); window.__rig.controls.setLookAt(24, 9, -18, 34, 5, -48, true) }],
   ['09-dj', (s) => s.select('dj')],
+  ['09a-dj-right', (s) => s.select('dj2')],
   ['09b-entrance-pathway', (s) => s.select('pathway')],
   ['10-view-cutter', (s) => s.select('viewcutter')],
   ['10b-peacock-beads', (s) => { s.clearSelection(); window.__rig.controls.setLookAt(4, 8.5, 106, -4, 8.5, 123.5, true) }],

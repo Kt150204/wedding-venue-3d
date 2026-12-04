@@ -5,11 +5,12 @@ import { caneChairGeo } from '../three/assets'
 import { bendZ, box, cyl, merge, rng, safeNormals, xf } from '../three/util'
 import { CRADLE } from '../config/layout'
 import { Asset, WarmLight } from './common'
+import { buildSilverCradle } from './SilverCradle'
 
 /* Cradle stage — client reference: a mint painted stage printed with pink lotuses, a
    Pichwai-style painted jungle backdrop, two green poles crowned with hoops of hanging
-   jasmine, greenery and amaranth strings (and a rail of strings between them), four
-   cane chairs, gold vases of tall grass and flower beds along the foot of the backdrop.
+   jasmine, greenery and amaranth strings (and a rail of strings between them), the
+   embossed silver cradle (palna) front and centre, four cane chairs behind it, gold vases of tall grass and flower beds along the foot of the backdrop.
    Local frame: origin at the platform centre on the ground; front (+Z) faces the main stage. */
 const W = CRADLE.width // 24 (local X)
 const D = CRADLE.depth // 20 (local Z)
@@ -27,6 +28,7 @@ const HOOP_R = 1.7
 const RAIL_Y = HP + 12.8
 const CHAIRS = [-3.3, -1.1, 1.1, 3.3].map((x) => ({ p: [x, HP, -3.0] }))
 const VASES = [-6.4, 6.4].map((x) => [x, 3.0])
+const PALNA = { z: 2.6, scale: 0.85 } // ≈ 6 ft wide, 7 ft to the crest
 
 /** A flat strip with its U in feet (printed border runs). */
 function strip(len, h) {
@@ -177,6 +179,7 @@ export function CradleStage() {
   const back = useMemo(buildBackdrop, [])
   const poles = useMemo(buildPoles, [])
   const vases = useMemo(buildVases, [])
+  const palna = useMemo(buildSilverCradle, [])
   const planterMat = useMemo(() => {
     const m = M.lotusBorder.clone()
     m.map = M.lotusBorder.map.clone()
@@ -196,6 +199,11 @@ export function CradleStage() {
       <mesh geometry={vases.gold} material={M.gold} castShadow />
       <mesh geometry={vases.grass} material={M.grass} castShadow />
       <Asset geo={caneChairGeo()} items={CHAIRS} />
+      <group name="silver-cradle" position={[0, HP, PALNA.z]} scale={PALNA.scale}>
+        <mesh geometry={palna.silverCarved} material={M.silverCarved} castShadow receiveShadow />
+        <mesh geometry={palna.lavenderQuilt} material={M.lavenderQuilt} receiveShadow />
+        <mesh geometry={palna.silver} material={M.silver} castShadow />
+      </group>
       <WarmLight position={[0, HP + 9, 6]} intensity={110} distance={36} />
       <WarmLight position={[0, HP + 1.5, BZ + 3]} intensity={45} distance={16} />
     </group>

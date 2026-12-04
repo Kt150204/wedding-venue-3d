@@ -3,11 +3,11 @@ import { useMemo } from 'react'
 import { M } from '../three/materials'
 import { lanternGeo, palmGeo } from '../three/assets'
 import { box, cyl, merge, rbox, xf } from '../three/util'
-import { CARAVAN, LAWN } from '../config/layout'
+import { CARAVAN } from '../config/layout'
 import { Asset, WarmLight } from './common'
 
-/* Luxury vanity caravan parked on the paving just behind the main stage (outside the
-   east hedge). Local frame: length along X, cab at +X, door side facing the lawn (+Z). */
+/* Luxury vanity caravan parked on the service road behind the cradle stage (outside the
+   north hedge). Local frame: length along X, cab at +X, door side facing the lawn (+Z). */
 const L = CARAVAN.length // 36
 const Wd = CARAVAN.width // 8.5
 const H = CARAVAN.height // 12 overall
@@ -70,30 +70,28 @@ function buildCaravan() {
 
 export function Caravan() {
   const geo = useMemo(buildCaravan, [])
-  // carpet from the caravan steps toward the back of the stage (stops at the hedge)
+  // carpet from the caravan steps to the hedge (caravan-local frame)
   const carpet = useMemo(() => {
-    const z0 = CARAVAN.z + SIDE + 3.6, z1 = LAWN.zE - 1.2
+    const z0 = SIDE + 3.6, z1 = CARAVAN.front - 1.2
     const len = z1 - z0
     const g = new THREE.PlaneGeometry(4, len)
     g.rotateX(-Math.PI / 2)
-    g.translate(CARAVAN.x + DOOR_X, 0.03, (z0 + z1) / 2)
+    g.translate(DOOR_X, 0.03, (z0 + z1) / 2)
     const m = M.runner.clone()
     m.map = M.runner.map.clone()
     m.map.repeat.set(1, len / 4)
     m.map.needsUpdate = true
     return [g, m]
   }, [])
-  const palms = useMemo(() => [-1, 1].map((s) => ({ p: [CARAVAN.x + DOOR_X + s * 3.6, 0, CARAVAN.z + SIDE + 4.2], s: 0.75 })), [])
-  const lanterns = useMemo(() => [-1, 1].map((s) => ({ p: [CARAVAN.x + DOOR_X + s * 2.6, 0, LAWN.zE - 2.4] })), [])
+  const palms = useMemo(() => [-1, 1].map((s) => ({ p: [DOOR_X + s * 3.6, 0, SIDE + 4.2], s: 0.75 })), [])
+  const lanterns = useMemo(() => [-1, 1].map((s) => ({ p: [DOOR_X + s * 2.6, 0, CARAVAN.front - 2.4] })), [])
   return (
-    <group name="caravan">
-      <group position={[CARAVAN.x, 0, CARAVAN.z]} rotation-y={CARAVAN.rotY}>
-        <Asset geo={geo} items={[{ p: [0, 0, 0] }]} />
-      </group>
+    <group name="caravan" position={[CARAVAN.x, 0, CARAVAN.z]} rotation-y={CARAVAN.rotY}>
+      <Asset geo={geo} items={[{ p: [0, 0, 0] }]} />
       <mesh geometry={carpet[0]} material={carpet[1]} receiveShadow />
       <Asset geo={palmGeo()} items={palms} mats={{ pot: M.pot }} />
       <Asset geo={lanternGeo(1.6)} items={lanterns} />
-      <WarmLight position={[CARAVAN.x + DOOR_X, 9, CARAVAN.z + SIDE + 4]} intensity={40} distance={18} />
+      <WarmLight position={[DOOR_X, 9, SIDE + 4]} intensity={40} distance={18} />
     </group>
   )
 }
