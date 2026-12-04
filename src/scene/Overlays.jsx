@@ -44,7 +44,7 @@ export function Labels() {
       <Dim a={[-KITCHEN.length / 2, 12.5, KITCHEN.zWall + KITCHEN.depth + 1.5]} b={[KITCHEN.length / 2, 12.5, KITCHEN.zWall + KITCHEN.depth + 1.5]} label="Kitchen shed 60 ft" ok />
       <Dim a={[KITCHEN.length / 2 + 2, 12.5, KITCHEN.zWall]} b={[KITCHEN.length / 2 + 2, 12.5, KITCHEN.zWall + KITCHEN.depth]} label="20 ft" ok tick={[1, 0, 0]} />
       {/* estimated */}
-      <Dim a={[-13, 0.5, VIEW_CUTTER.z + 3.5]} b={[13, 0.5, VIEW_CUTTER.z + 3.5]} label="≈ 26 ft" />
+      <Dim a={[VIEW_CUTTER.x - VIEW_CUTTER.width / 2, 0.5, VIEW_CUTTER.z - 3.5]} b={[VIEW_CUTTER.x + VIEW_CUTTER.width / 2, 0.5, VIEW_CUTTER.z - 3.5]} label={`≈ ${VIEW_CUTTER.width} ft`} />
       <Dim a={[COUNTER.xLeft - 1.5, 0.5, COUNTER.zFront + 4]} b={[COUNTER.xRight + 1.5, 0.5, COUNTER.zFront + 4]} label={`≈ ${Math.round(COUNTER.xRight - COUNTER.xLeft + 3)} ft`} />
       {SECTIONS.map((s) => (
         <Html key={s.id} position={[s.center[0], LABEL_Y[s.id] ?? 8, s.center[1]]} center zIndexRange={[30, 0]}>

@@ -35,7 +35,7 @@ The **Top** view shows north-up on computers, matching the master plan, and stag
 | Cabanas + tree highlights | 2 draped activity cabanas with sofas and chandeliers; 2 feature trees lit with fairy lights, hanging light strings and lanterns |
 | DJ | Console beside the main stage (south side), angled to the guests, with truss, moving heads and speakers |
 | Entrances | Main floral arch in the south hedge (bus-parking side) with the welcome sign; a lantern-lined pathway along the south edge; an inner arch opening into the lawn onto the runner |
-| View cutter | Gold bead-string curtain (about 2,500 beads on 95 strings) forming twin peacocks that face each other. Their necks frame a heart and their feathered tails flow to a beaded base. Marigold and magenta torans, white floral pillars and hanging lanterns |
+| View cutter | Gold bead-string curtain (about 180 strings) forming twin peacocks that face each other, flanked by jaali-lattice bead panels. Their necks frame a heart and their feathered tails flow to a beaded base. It stands just ahead of the dining area, set back from the runner so the entrance way stays open. Marigold and magenta torans, white floral pillars and hanging lanterns |
 | Dining | 4 round tables with linen, chargers, glassware, centrepieces and gold chiavari chairs; a 6 × 6 ft square plate station in the middle with stacks of plates around a floral centrepiece |
 | Standing tables | 10 cocktail tables (2 ft top × 3.5 ft high) from the client catalogue, alternating **Gold Black** (black glass top, gold rods with a mid collar, disc base) and **Golden Pipes** (white marble top, gold wire hourglass frame) |
 | Food counters | Large U (north arm, west run, south arm) with backlit gold fascia, marble tops, chafing dishes, lanterns and palms |
@@ -80,7 +80,7 @@ Everything else is a proportional estimate from the decor drawing plus standard 
 | LED screens | ≈ 14 × 8 ft |
 | Cabanas | ≈ 13 × 12 ft |
 | Curved sofas | ≈ 8.5 × 3.4 ft |
-| View cutter | ≈ 26 × 16 ft |
+| View cutter | ≈ 42 × 16 ft |
 | Dining tables | ≈ 6 ft round; plate station ≈ 6 × 6 ft |
 | Food counters | ≈ 107 ft west run, 2 × 66 ft arms, 3 ft deep |
 | Entrance arches | ≈ 14 ft opening, 16 ft high |
@@ -116,8 +116,8 @@ The build uses relative paths, so it also works from a sub-folder.
 
 ## 3D model downloads
 
-- `public/models/wedding-venue.glb`: the party lawn and all decor at real scale (meters), about 30 MB. The surrounding buildings are not included. Opens in Blender, Windows 3D Viewer, online glTF viewers and similar tools.
-- `public/models/wedding-venue.usdz`: iPhone and iPad AR Quick Look at **1:100 scale**, so the lawn is about 0.9 m long. About 65 MB, with a lighter flower density.
+- `public/models/wedding-venue.glb`: the party lawn and all decor at real scale (meters), about 31 MB. The surrounding buildings are not included. Opens in Blender, Windows 3D Viewer, online glTF viewers and similar tools.
+- `public/models/wedding-venue.usdz`: iPhone and iPad AR Quick Look at **1:100 scale**, so the lawn is about 0.9 m long. About 68 MB, with a lighter flower density.
 
 After changing the design, regenerate both files with `npm run dev` and then, in a second terminal, `npm run export-models`. To re-capture `./screenshots`, run `npm run screenshots` the same way. Both scripts drive a locally installed Chrome or Edge.
 

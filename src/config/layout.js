@@ -84,7 +84,8 @@ export const SOUTH_GAP = [189, 207]
 export const RUNNER = { x0: 15, x1: 47, z: 116, width: 6 } // inner arch -> view cutter (green bar)
 export const PATHWAY = { x: 60, z0: 110, z1: 198, width: 7, lanterns: [128, 186] } // along the south edge
 
-export const VIEW_CUTTER = { x: 0, z: 116, width: 26, height: 16 } // just ahead of the dining area
+// set back from the runner so it screens the dining area without blocking the entrance way (client mark-up)
+export const VIEW_CUTTER = { x: -4, z: 123.5, width: 42, height: 16 }
 
 // Round tables (6 ft, 8 seats): 3 per side behind the chairs + 4 in the dining area
 export const DINING = [
@@ -207,13 +208,13 @@ export const SECTIONS = [
     id: 'viewcutter',
     name: 'Peacock View Cutter',
     short: 'View Cutter',
-    center: [0, 116], size: [28, 3], height: 17,
-    desc: 'A string-curtain view cutter separating the ceremony from dining: thousands of gold beads on hanging strings form twin peacocks facing each other, their tails flowing to a beaded base around a heart-shaped opening. Crowned with marigold and magenta torans, white floral pillars and hanging lanterns.',
+    center: [-4, 123.5], size: [44, 3], height: 17,
+    desc: 'A string-curtain view cutter separating the ceremony from dining: thousands of gold beads on hanging strings form twin peacocks facing each other, their necks framing a heart and their tails flowing to a beaded base, flanked by jaali-lattice bead panels. Set back from the runner so the entrance way stays open. Crowned with marigold and magenta torans, white floral pillars and hanging lanterns.',
     dims: [
-      { k: 'Width', v: '≈ 26 ft', ok: false },
+      { k: 'Width', v: '≈ 42 ft', ok: false },
       { k: 'Height', v: '≈ 16 ft', ok: false },
     ],
-    view: { target: [0, 7.5, 116], az: Math.PI - 0.12, polar: 1.4, radius: 15, azPortrait: Math.PI, radiusPortrait: 17 },
+    view: { target: [-4, 7.5, 123.5], az: Math.PI - 0.12, polar: 1.4, radius: 23, azPortrait: Math.PI, radiusPortrait: 25 },
   },
   {
     id: 'dining',

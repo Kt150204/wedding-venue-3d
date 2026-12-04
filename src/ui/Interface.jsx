@@ -470,7 +470,7 @@ function About({ onClose }) {
               <tr><td>Backdrop height</td><td>≈ 18 ft above stage <span className="badge est">Estimated</span></td></tr>
               <tr><td>Lounge sofas</td><td>Curved bouclé, ≈ 8.5 × 3.4 ft <span className="badge est">Estimated</span></td></tr>
               <tr><td>Cabanas</td><td>≈ 13 × 12 ft <span className="badge est">Estimated</span></td></tr>
-              <tr><td>View cutter</td><td>≈ 26 × 16 ft <span className="badge est">Estimated</span></td></tr>
+              <tr><td>View cutter</td><td>≈ 42 × 16 ft <span className="badge est">Estimated</span></td></tr>
               <tr><td>Standing cocktail tables</td><td>2 × 3.5 ft (10) <span className="badge ok">From catalogue</span></td></tr>
               <tr><td>Dining tables</td><td>≈ 6 ft round (10); square plate station ≈ 6 × 6 ft <span className="badge est">Estimated</span></td></tr>
               <tr><td>Food counters (U)</td><td>≈ 107 ft west run + 2 × 66 ft arms, 3 ft deep <span className="badge est">Estimated</span></td></tr>
