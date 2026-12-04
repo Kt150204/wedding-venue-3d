@@ -966,3 +966,107 @@ export const caneTexture = () =>
     }
     return tex(c, { repeat: [3, 3] })
   })
+
+/* ---------------- Play the Tabla station: rust-red board (client reference) ----------------
+   8 × 10 ft board: script title and cocktail line at the top, a space for the drum skin
+   in the middle (3D), the tagline below.                                                   */
+export const tablaBoardTexture = () =>
+  memo('tablaBoard', () => {
+    const W = 820, H = 1024
+    const [c, g] = canvas(W, H)
+    const bg = g.createRadialGradient(W * 0.5, H * 0.42, 60, W * 0.5, H * 0.5, H * 0.75)
+    bg.addColorStop(0, '#d2502f')
+    bg.addColorStop(1, '#a8341d')
+    g.fillStyle = bg
+    g.fillRect(0, 0, W, H)
+    g.fillStyle = '#fbeee2'
+    g.textAlign = 'center'
+    g.textBaseline = 'alphabetic'
+    g.font = 'italic 600 118px "Cormorant Garamond", Georgia, serif'
+    g.fillText('Play the Tabla', W / 2, 225)
+    g.font = 'italic 500 34px "Cormorant Garamond", Georgia, serif'
+    g.fillText('& get your special “SPICED GUAVA” cocktail', W / 2 + 40, 277)
+    g.font = '600 40px "Cormorant Garamond", Georgia, serif'
+    g.fillText('You Handle The Beat, I’ll Handle', W / 2, 645)
+    g.fillText('The Shot!', W / 2, 693)
+    return tex(c, { repeat: [1, 1] })
+  })
+
+/* ---------------- Persian rug (deep red field, ivory and navy medallion, patterned borders) ---------------- */
+export const persianRugTexture = () =>
+  memo('persianRug', () => {
+    const W = 1024, H = 768
+    const [c, g] = canvas(W, H)
+    const r = rng(63)
+    g.fillStyle = '#e9d9b8'
+    g.fillRect(0, 0, W, H)
+    // borders
+    for (const [m, col] of [[0, '#7d1f1c'], [26, '#e9d9b8'], [40, '#9b2a22'], [92, '#e9d9b8'], [104, '#8a221e']]) {
+      g.fillStyle = col
+      g.fillRect(m, m, W - 2 * m, H - 2 * m)
+    }
+    // border motifs
+    g.fillStyle = '#1f2d4a'
+    for (let x = 60; x < W - 40; x += 34) for (const y of [66, H - 66]) { g.beginPath(); g.arc(x, y, 9, 0, Math.PI * 2); g.fill() }
+    for (let y = 60; y < H - 40; y += 34) for (const x of [66, W - 66]) { g.beginPath(); g.arc(x, y, 9, 0, Math.PI * 2); g.fill() }
+    // field pattern
+    for (let i = 0; i < 900; i++) {
+      g.fillStyle = ['#b33a2c', '#6e1a18', '#d9a861', '#1f2d4a', '#e9d9b8'][(r() * 5) | 0]
+      g.globalAlpha = 0.35
+      g.beginPath()
+      g.arc(110 + r() * (W - 220), 110 + r() * (H - 220), 3 + r() * 6, 0, Math.PI * 2)
+      g.fill()
+    }
+    g.globalAlpha = 1
+    // central medallion
+    g.save()
+    g.translate(W / 2, H / 2)
+    for (const [rx, ry, col] of [[250, 190, '#e9d9b8'], [220, 166, '#1f2d4a'], [180, 136, '#b33a2c'], [120, 92, '#e9d9b8'], [70, 54, '#1f2d4a'], [30, 24, '#d9a861']]) {
+      g.fillStyle = col
+      g.beginPath()
+      for (let k = 0; k <= 48; k++) {
+        const a = (k / 48) * Math.PI * 2
+        const w = 1 + 0.12 * Math.sin(a * 8)
+        g.lineTo(Math.cos(a) * rx * w, Math.sin(a) * ry * w)
+      }
+      g.fill()
+    }
+    g.restore()
+    for (const [x, y] of [[150, 150], [W - 150, 150], [150, H - 150], [W - 150, H - 150]]) {
+      g.fillStyle = '#e9d9b8'
+      g.beginPath()
+      g.arc(x, y, 34, 0, Math.PI * 2)
+      g.fill()
+      g.fillStyle = '#1f2d4a'
+      g.beginPath()
+      g.arc(x, y, 18, 0, Math.PI * 2)
+      g.fill()
+    }
+    const t = tex(c)
+    t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping
+    return t
+  })
+
+/* ---------------- White jaali (lattice) pedestal faces ---------------- */
+export const jaaliTexture = () =>
+  memo('jaali', () => {
+    const S = 256
+    const [c, g] = canvas(S, S)
+    g.fillStyle = '#f2ebdd'
+    g.fillRect(0, 0, S, S)
+    g.fillStyle = '#9d8a6a'
+    const cell = S / 3
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
+      const x = cell * (i + 0.5), y = cell * (j + 0.5)
+      // quatrefoil cut-out
+      for (const [dx, dy] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) {
+        g.beginPath()
+        g.arc(x + dx * cell * 0.17, y + dy * cell * 0.17, cell * 0.17, 0, Math.PI * 2)
+        g.fill()
+      }
+    }
+    g.strokeStyle = '#f2ebdd'
+    g.lineWidth = 10
+    g.strokeRect(5, 5, S - 10, S - 10)
+    return tex(c, { repeat: [1, 1] })
+  })

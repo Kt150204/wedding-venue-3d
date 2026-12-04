@@ -5,7 +5,7 @@ export const STEPS = [
   'Party lawn & site',
   'Decorative boundary',
   'Main curve stage & caravan',
-  'Cradle stage',
+  'Cradle stage & tabla station',
   'Guest seating',
   'Activities, DJ & tree highlights',
   'Entrance arches & pathway',

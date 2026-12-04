@@ -20,6 +20,7 @@ export const PALETTES = {
   pampas: ['#e9dcc0', '#ddcba6', '#f2e8d2'],
   hydrangea: ['#9fb8e8', '#b7c9ef', '#8aa3dc', '#c9d6f2'],
   meadow: ['#f4a7b9', '#fbf6ee', '#b48ad6', '#9fb8e8', '#e7779a', '#f7c2cf', '#d9b3ec', '#fff9f2'],
+  sunset: ['#f06a2a', '#f48a3a', '#e2492f', '#f6a24a', '#d63a5a', '#f2c06a', '#c2213b'],
   garden: ['#f4a7b9', '#fbf6ee', '#e7779a', '#f7c2cf', '#fff9f2', '#cf6f97'],
 }
 const colorCache = new Map()

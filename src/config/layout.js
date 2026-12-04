@@ -54,6 +54,10 @@ export const STAGE = { z: -52, width: 60, depth: 12, height: 3, sideDepth: 7, ar
 const CRADLE_AT = { x: -48, z: 22 }
 export const CRADLE = { ...CRADLE_AT, width: 24, depth: 20, height: 2.25, rotY: Math.atan2(0 - CRADLE_AT.x, -46 - CRADLE_AT.z) }
 
+// "Play the Tabla" activity station beside the cradle stage (client reference), on the stage side of it,
+// turned toward the open lawn and the guests
+export const TABLA = { x: -56, z: -8, rotY: 1.35 }
+
 /* Guest seating (client sketch, rev. 2): 18 curved sofas on three arcs around the stage,
    then three straight rows of 5 chairs per side, then 3 round tables per side. */
 // set back from the stage (client feedback): ≈ 25 ft from the bottom step to the first sofas
@@ -150,6 +154,19 @@ export const SECTIONS = [
       { k: 'Garland poles', v: '≈ 15.5 ft above platform', ok: false },
     ],
     view: { target: [-48, 6, 22], az: CRADLE.rotY - 0.45, polar: 1.15, radius: 17 },
+  },
+  {
+    id: 'tabla',
+    name: 'Play the Tabla Station',
+    short: 'Tabla',
+    center: [-55, -8], size: [14, 14], height: 12,
+    desc: 'An activity station beside the cradle stage (client reference design). Guests strike the drum skin set into a rust-red board, “Play the Tabla & get your special Spiced Guava cocktail”, framed by two vintage lamp posts with scalloped shades. On a Persian rug: tablas on white jaali pedestals, a carved wooden chest with an urn of orange flowers and amaranth, brass urns, pampas and tall grass, white lanterns, candles in glass and small spotlights on the board.',
+    dims: [
+      { k: 'Board', v: '≈ 8 × 10 ft', ok: false },
+      { k: 'Lamp posts', v: '≈ 11 ft', ok: false },
+      { k: 'Rug', v: '≈ 12 × 9 ft', ok: false },
+    ],
+    view: { target: [-55, 4.5, -8], az: 1.35, polar: 1.3, radius: 9.5, radiusPortrait: 10 },
   },
   {
     id: 'seating',

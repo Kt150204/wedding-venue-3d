@@ -17,6 +17,7 @@ const shots = [
   ['04-main-stage', (s) => s.select('stage')],
   ['04b-vanity-caravan', (s) => s.select('caravan')],
   ['05-cradle-stage', (s) => s.select('cradle')],
+  ['05b-tabla-station', (s) => s.select('tabla')],
   ['06-guest-seating', (s) => s.select('seating')],
   ['07-sofa-closeup', (s) => { s.clearSelection(); window.__rig.controls.setLookAt(10.5, 4.6, -19.8, 9.15, 1.7, -11.2, true) }],
   ['08-activities', (s) => s.select('cabanas')],

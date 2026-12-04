@@ -12,6 +12,7 @@ import { Atmosphere, Boundary, Ground, KitchenShed, SiteContext } from './Enviro
 import { MainStage } from './MainStage'
 import { Caravan } from './Caravan'
 import { CradleStage } from './CradleStage'
+import { TablaStation } from './TablaStation'
 import { Seating } from './Seating'
 import { Cabanas, DJBooth, FeatureTrees } from './Lounge'
 import { Entrance, ViewCutter } from './Entrance'
@@ -42,6 +43,14 @@ function StageArea() {
     </>
   )
 }
+function CradleArea() {
+  return (
+    <>
+      <CradleStage />
+      <TablaStation />
+    </>
+  )
+}
 function Lounges() {
   return (
     <>
@@ -51,7 +60,7 @@ function Lounges() {
     </>
   )
 }
-const PARTS = [LawnAndSky, Boundary, StageArea, CradleStage, Seating, Lounges, Entrance, ViewCutter, Dining, FoodCounter, KitchenShed, Flowers]
+const PARTS = [LawnAndSky, Boundary, StageArea, CradleArea, Seating, Lounges, Entrance, ViewCutter, Dining, FoodCounter, KitchenShed, Flowers]
 
 /** Mounts the venue one section per frame so the loader shows real progress and the UI never freezes. */
 function Progressive() {
