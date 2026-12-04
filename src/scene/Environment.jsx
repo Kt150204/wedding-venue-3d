@@ -7,7 +7,7 @@ import { M, setEmissiveLevel, setGlowLevel } from '../three/materials'
 import { grassTexture } from '../three/textures'
 import { lanternGeo, treeGeo } from '../three/assets'
 import { cyl, merge, rng, xf } from '../three/util'
-import { ENTRANCE_GAP, KITCHEN, LAWN, LAWN_CENTER, LAWN_POLY, PATHWAY, RUNNER, lawnWestZ } from '../config/layout'
+import { SOUTH_GAP, KITCHEN, LAWN, LAWN_CENTER, LAWN_POLY, PATHWAY, RUNNER, lawnWestZ } from '../config/layout'
 import { Asset, FairyLights, Inst } from './common'
 
 /* ================= Sky, sun, fog, reflections ================= */
@@ -193,7 +193,7 @@ export function Ground() {
     const items = []
     for (let x = RUNNER.x0 + 4; x < RUNNER.x1 - 4; x += 6.5)
       for (const s of [-1, 1]) items.push({ p: [x, 0, RUNNER.z + s * (RUNNER.width / 2 + 0.9)] })
-    for (let z = PATHWAY.z0 + 3; z < PATHWAY.z1 - 1; z += 7)
+    for (let z = PATHWAY.lanterns[0]; z <= PATHWAY.lanterns[1] + 0.1; z += (PATHWAY.lanterns[1] - PATHWAY.lanterns[0]) / 9)
       for (const s of [-1, 1]) items.push({ p: [PATHWAY.x + s * (PATHWAY.width / 2 + 0.9), 0, z] })
     return items
   }, [])
@@ -353,19 +353,15 @@ export function KitchenShed() {
 const HEDGE_H = 2.6
 const HEDGE_W = 1.6
 const [lcx, lcz] = LAWN_CENTER
-/** Hedge runs along the lawn outline; one gap on the slanted west edge at the SW corner (guest entry). */
-const GAP_END = (() => {
-  const [, , sw, nw] = LAWN_POLY
-  const len = Math.hypot(nw[0] - sw[0], nw[1] - sw[1])
-  const t = ENTRANCE_GAP / len
-  return [sw[0] + (nw[0] - sw[0]) * t, sw[1] + (nw[1] - sw[1]) * t]
-})()
+/** Hedge runs along the lawn outline; one gap in the south edge for the main entrance arch. */
 function boundarySegments() {
   const [ne, se, sw, nw] = LAWN_POLY
+  const [g0, g1] = SOUTH_GAP
   return [
     [ne, se],
-    [se, sw],
-    [GAP_END, nw],
+    [se, [se[0], g0]],
+    [[se[0], g1], sw],
+    [sw, nw],
     [nw, ne],
   ]
 }
@@ -385,14 +381,7 @@ function cornerSpots() {
   })
 }
 
-/** Corner urns plus one marking the far side of the entry gap. */
-function urnSpots() {
-  const [nx, nz] = inward(GAP_END, LAWN_POLY[3])
-  const [, , sw, nw] = LAWN_POLY
-  const len = Math.hypot(nw[0] - sw[0], nw[1] - sw[1])
-  const dx = (nw[0] - sw[0]) / len, dz = (nw[1] - sw[1]) / len
-  return [...cornerSpots(), [GAP_END[0] + dx * 2.5 + nx * 2.5, GAP_END[1] + dz * 2.5 + nz * 2.5]]
-}
+const urnSpots = () => cornerSpots()
 
 export function boundaryFlora(F) {
   for (const [[x0, z0], [x1, z1]] of boundarySegments()) {

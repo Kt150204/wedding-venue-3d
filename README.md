@@ -18,10 +18,10 @@ The decor sits on the Party Lawn from the master plan (*AR_CON_MASTER PLAN LVL-R
 
 The decor reference was drawn portrait, with the stage at the top and the 60 ft stage spanning about half the width. That matches the lawn's 136 ft short side, so the decor runs along the lawn's length. The layout follows the client's hand-drawn sketch (rev. 2):
 
-- **Ceremony half (east):** main stage, with the DJ beside it on the north side, then sofas on three arcs, three straight rows of chairs, and three round tables per side. The cradle stage is on the north side; two activity cabanas and two lit "tree highlights" are on the south side.
-- **Peacock view cutter** across the middle of the lawn.
+- **Ceremony half (east):** main stage, with the DJ beside it on the south (right) side, then sofas on three arcs, three straight rows of chairs, and three round tables per side. The cradle stage is on the north side; two activity cabanas with a lit "tree highlight" at either end are on the south side.
+- **Peacock view cutter** just ahead of the dining area.
 - **Dining half (west):** a large U of food counters wraps four round tables, a square feature table and ten standing cocktail tables (the green dots in the sketch), in front of the kitchen screen wall.
-- **Arrival:** guests enter through a gap in the hedge at the south-west corner and pass the main floral arch. A lantern-lined pathway then runs along the south edge, behind the food counters, to an inner arch beside the view cutter. From there a runner leads to the view cutter.
+- **Arrival:** guests come from the bus parking through the main floral arch in the south hedge, near the food counters. A lantern-lined pathway runs along the south edge, behind the counters, to the inner arch. The inner arch opens sideways into the lawn onto a runner (the green bar in the sketch) that leads to the view cutter.
 
 The **Top** view shows north-up on computers, matching the master plan, and stage-up on phones, matching the decor drawing.
 
@@ -33,8 +33,8 @@ The **Top** view shows north-up on computers, matching the master plan, and stag
 | Cradle stage | 24 × 20 ft raised platform with a hanging gilded swing, floral canopy, drapes, chandelier and string-light curtain |
 | Guest seating | 18 curved cream bouclé sofas on 3 arcs around the stage (the client's sofa design: one curved seat, drum arms, 4 matching pillows, gold bun feet) with gold side tables; 3 straight rows × 5 sash chairs per side (30); 3 round tables per side |
 | Cabanas + tree highlights | 2 draped activity cabanas with sofas and chandeliers; 2 feature trees lit with fairy lights, hanging light strings and lanterns |
-| DJ | Console beside the main stage (north side), angled to the guests, with truss, moving heads and speakers |
-| Entrances | Main floral arch at the south-west hedge gap with the welcome sign; a lantern-lined pathway along the south edge; an inner arch opening onto the runner |
+| DJ | Console beside the main stage (south side), angled to the guests, with truss, moving heads and speakers |
+| Entrances | Main floral arch in the south hedge (bus-parking side) with the welcome sign; a lantern-lined pathway along the south edge; an inner arch opening into the lawn onto the runner |
 | View cutter | Gold bead-string curtain (about 2,500 beads on 95 strings) forming twin peacocks that face each other. Their necks frame a heart and their feathered tails flow to a beaded base. Marigold and magenta torans, white floral pillars and hanging lanterns |
 | Dining | 4 round tables and a 6 × 6 ft square feature table with linen, chargers, glassware, centrepieces and gold chiavari chairs |
 | Standing tables | 10 cocktail tables (2 ft top × 3.5 ft high) from the client catalogue, alternating **Gold Black** (black glass top, gold rods with a mid collar, disc base) and **Golden Pipes** (white marble top, gold wire hourglass frame) |
@@ -82,9 +82,9 @@ Everything else is a proportional estimate from the decor drawing plus standard 
 | Curved sofas | ≈ 8.5 × 3.4 ft |
 | View cutter | ≈ 26 × 16 ft |
 | Dining tables | ≈ 6 ft round, 6 × 6 ft square |
-| Food counters | ≈ 107 ft west run, 2 × 75 ft arms, 3 ft deep |
+| Food counters | ≈ 107 ft west run, 2 × 66 ft arms, 3 ft deep |
 | Entrance arches | ≈ 14 ft opening, 16 ft high |
-| Entrance pathway | ≈ 95 × 7 ft |
+| Entrance pathway | ≈ 80 × 7 ft |
 
 The standing cocktail tables (2 × 3.5 ft) come from the client's catalogue.
 

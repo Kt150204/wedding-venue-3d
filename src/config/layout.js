@@ -63,27 +63,28 @@ export const CABANAS = [
   { id: 'cabanaB', x: 56, z: 34 },
 ]
 export const CABANA = { width: 13, depth: 12, rotY: -Math.PI / 2 } // faces -X (into venue)
-// DJ moved beside the stage (north side), facing the guests
-export const DJ = { x: -54, z: -47, width: 12, depth: 7, rotY: 0.35 }
-// lit "tree highlights" (client sketch): beside the stage and after the cabanas, south side
+// DJ beside the stage (south / right side), angled toward the guests
+export const DJ = { x: 54, z: -47, width: 12, depth: 7, rotY: -0.35 }
+// lit "tree highlights" (client sketch): either side of the activity cabanas, south side
 export const FEATURE_TREES = [
-  { x: 54, z: -44 },
+  { x: 57, z: -17 },
   { x: 57, z: 58 },
 ]
 
-// Main entrance arch near the SW corner (hedge gap); a lantern-lined pathway runs along the south edge
-// to the inner arch, which opens onto the runner leading to the view cutter. Both arches face -Z (direction of travel).
+// Arrival (client sketch): guests come from the bus parking through the main arch in the south hedge
+// near the west end, walk a lantern-lined pathway along the south edge (behind the food counters) to the
+// inner arch, which opens sideways into the lawn at the head of the runner leading to the view cutter.
 export const ENTRANCES = [
-  { id: 'inner', x: 55.5, z: 108, rotY: Math.PI, sign: false },
-  { id: 'main', x: 55.5, z: 210, rotY: Math.PI, sign: true },
+  { id: 'inner', x: 57, z: 116, rotY: -Math.PI / 2, sign: false }, // faces -X, into the lawn
+  { id: 'main', x: 63, z: 198, rotY: -Math.PI / 2, sign: true },
 ]
 export const ENTRANCE = { ...ENTRANCES[0], opening: 14 }
-/** Hedge gap on the slanted west edge, from the SW corner (guests arrive from the SW). */
-export const ENTRANCE_GAP = 24 // ft along the west edge
-export const RUNNER = { x0: 15, x1: 50, z: 100, width: 6 } // inner entrance -> view cutter
-export const PATHWAY = { x: 55.5, z0: 113, z1: 199.5, width: 7 } // along the south edge, between the arches
+/** Hedge gap in the south edge for the main arch (z range). */
+export const SOUTH_GAP = [189, 207]
+export const RUNNER = { x0: 15, x1: 47, z: 116, width: 6 } // inner arch -> view cutter (green bar)
+export const PATHWAY = { x: 60, z0: 110, z1: 198, width: 7, lanterns: [128, 186] } // along the south edge
 
-export const VIEW_CUTTER = { x: 0, z: 95, width: 26, height: 16 }
+export const VIEW_CUTTER = { x: 0, z: 116, width: 26, height: 16 } // just ahead of the dining area
 
 // Round tables (6 ft, 8 seats): 3 per side behind the chairs + 4 in the dining area
 export const DINING = [
@@ -100,7 +101,7 @@ export const COCKTAIL = [
 ].map((t, i) => ({ ...t, type: i % 2 ? 'pipes' : 'black' }))
 
 // U-shaped food counters wrapping the dining area (north arm, west run, south arm)
-export const COUNTER = { zFront: 191, xLeft: -60, xRight: 44, zArm: 115, depth: 3, height: 3 }
+export const COUNTER = { zFront: 191, xLeft: -60, xRight: 44, zArm: 124, depth: 3, height: 3 }
 
 /* ---------------- Sections (tap targets, info panel, camera) ----------------
    view: target [x,y,z], az (radians, 0 = camera on +Z side looking toward -Z),
@@ -154,65 +155,65 @@ export const SECTIONS = [
     id: 'cabanas',
     name: 'Activity Cabanas',
     short: 'Cabanas',
-    center: [56, 18], size: [13, 45], height: 13,
-    desc: 'Two activity cabanas along the south edge with gilded posts, floral crowns, sheer champagne drapes, chandeliers, plush sofas and glowing lanterns. Two lit feature trees ("tree highlights") stand on the same side — one beside the stage, one past the cabanas.',
+    center: [56, 17], size: [14, 62], height: 13,
+    desc: 'Two activity cabanas along the south edge with gilded posts, floral crowns, sheer champagne drapes, chandeliers, plush sofas and glowing lanterns, with a lit feature tree ("tree highlight") at either end.',
     dims: [
       { k: 'Cabanas', v: '2', ok: true },
       { k: 'Tree highlights', v: '2', ok: true },
       { k: 'Footprint (each)', v: '≈ 13 × 12 ft', ok: false },
       { k: 'Height', v: '≈ 12 ft to floral crown', ok: false },
     ],
-    view: { target: [53, 5, 14], az: -1.2, polar: 1.12, radius: 30 },
+    view: { target: [54, 6, 16], az: -1.15, polar: 1.12, radius: 34 },
   },
   {
     id: 'dj',
     name: 'DJ Console',
     short: 'DJ',
-    center: [-54, -47], size: [13, 9], height: 12,
-    desc: 'DJ console beside the main stage (north side), angled toward the guests, with a silver box truss, moving-head lights and speaker stacks.',
+    center: [54, -47], size: [13, 9], height: 12,
+    desc: 'DJ console beside the main stage (south side), angled toward the guests, with a silver box truss, moving-head lights and speaker stacks.',
     dims: [
       { k: 'Footprint', v: '≈ 12 × 7 ft', ok: false },
       { k: 'Truss height', v: '≈ 11 ft', ok: false },
     ],
-    view: { target: [-53, 5, -46], az: 0.2, polar: 1.2, radius: 14 },
+    view: { target: [53, 5, -46], az: -0.2, polar: 1.2, radius: 14 },
   },
   {
     id: 'entrance',
     name: 'Inner Entrance',
     short: 'Entrance',
-    center: [55.5, 105], size: [20, 16], height: 17,
-    desc: 'The floral arch where the entrance pathway opens into the ceremony lawn, beside the view cutter. A dense floral arch with hanging jasmine-and-rose strings and floral urns; an ivory runner lined with lanterns leads guests toward the peacock view cutter.',
+    center: [54, 116], size: [16, 20], height: 17,
+    desc: 'The floral arch at the head of the entrance pathway, opening sideways into the lawn in line with the view cutter. A dense floral arch with hanging jasmine-and-rose strings and floral urns; an ivory runner lined with lanterns leads guests toward the peacock view cutter.',
     dims: [
       { k: 'Arch opening', v: '≈ 14 ft wide', ok: false },
       { k: 'Arch height', v: '≈ 16 ft', ok: false },
-      { k: 'Position', v: 'End of the entrance pathway', ok: true },
+      { k: 'Position', v: 'Head of the pathway, facing into the lawn', ok: true },
     ],
-    view: { target: [55.5, 7, 104], az: -2.55, polar: 1.25, radius: 17 },
+    view: { target: [54, 7, 116], az: -1.25, polar: 1.25, radius: 17 },
   },
   {
     id: 'pathway',
     name: 'Entrance Pathway',
     short: 'Pathway',
-    center: [55.5, 160], size: [20, 112], height: 17,
-    desc: 'Guests arrive at the main floral arch at the south-west corner and walk a lantern-lined ivory pathway along the south edge, behind the food counters, to the inner entrance at the view cutter.',
+    center: [60, 156], size: [12, 92], height: 17,
+    desc: 'Guests arrive from the bus parking through the main floral arch in the south hedge, near the food counters, and walk a lantern-lined ivory pathway along the south edge, behind the counters, to the inner entrance.',
     dims: [
-      { k: 'Pathway length', v: '≈ 95 ft', ok: false },
+      { k: 'Pathway length', v: '≈ 80 ft', ok: false },
       { k: 'Pathway width', v: '≈ 7 ft', ok: false },
-      { k: 'Main arch', v: '≈ 14 ft opening', ok: false },
+      { k: 'Main arch', v: 'South hedge, from the bus parking', ok: true },
     ],
-    view: { target: [55.5, 4, 165], az: -2.8, polar: 1.12, radius: 44 },
+    view: { target: [60, 4, 160], az: -2.8, polar: 1.12, radius: 44 },
   },
   {
     id: 'viewcutter',
     name: 'Peacock View Cutter',
     short: 'View Cutter',
-    center: [0, 95], size: [28, 3], height: 17,
+    center: [0, 116], size: [28, 3], height: 17,
     desc: 'A string-curtain view cutter separating the ceremony from dining: thousands of gold beads on hanging strings form twin peacocks facing each other, their tails flowing to a beaded base around a heart-shaped opening. Crowned with marigold and magenta torans, white floral pillars and hanging lanterns.',
     dims: [
       { k: 'Width', v: '≈ 26 ft', ok: false },
       { k: 'Height', v: '≈ 16 ft', ok: false },
     ],
-    view: { target: [0, 7.5, 95], az: Math.PI - 0.12, polar: 1.4, radius: 15, azPortrait: Math.PI, radiusPortrait: 17 },
+    view: { target: [0, 7.5, 116], az: Math.PI - 0.12, polar: 1.4, radius: 15, azPortrait: Math.PI, radiusPortrait: 17 },
   },
   {
     id: 'dining',
@@ -236,7 +237,7 @@ export const SECTIONS = [
     desc: 'A large U of food counters wrapping the dining area — along the north side, across the west end in front of the kitchen screen wall, and along the south side — with backlit gold fluted fascia, marble tops, silver chafing dishes, lanterns and potted palms.',
     dims: [
       { k: 'West run', v: '≈ 107 ft', ok: false },
-      { k: 'Side runs', v: '≈ 75 ft each', ok: false },
+      { k: 'Side runs', v: '≈ 66 ft each', ok: false },
       { k: 'Counter', v: '≈ 3 ft deep × 3 ft high', ok: false },
     ],
     view: { target: [-8, 3, 165], az: 0.35, polar: 0.82, radius: 62 },

@@ -119,7 +119,7 @@ export function counterFlora(F) {
   F.dome([XMID, CH + 0.12, zFront], [3.4, 1.4, 1.0], 120, { size: [0.36, 0.5] })
   for (const [x, d] of ARMS) {
     F.dome([x - d * 0.2, 0, zFront - CD / 2 - 1.4], [1.8, 1.7, 1.6], 120)
-    F.dome([x + d * 3.2, 0, zArm - 1.6], [1.4, 1.4, 1.4], 70)
+    F.dome([x + d * 4.6, 0, zArm - 1.4], [1.4, 1.4, 1.4], 70)
     // arm centre display + garland on the guest side
     const zc = (zArm + ARM_END) / 2
     F.dome([x, CH + 0.12, zc], [1.0, 1.2, 3.0], 90, { size: [0.34, 0.48] })
@@ -147,7 +147,7 @@ export function FoodCounter() {
   const plates = useMemo(() => [XMID - 10.5, XMID + 10.5].map((x) => ({ p: [x, CH + 0.14, zFront - 0.3] })), [])
   const plateGeo = useMemo(() => ({ plate: merge(Array.from({ length: 10 }, (_, i) => xf(cyl(0.48, 0.42, 0.06, 20), { p: [0, 0.035 + i * 0.065, 0] }))) }), [])
   const palms = useMemo(() => [
-    { p: [xLeft, 0, zArm - 2.6] }, { p: [xRight, 0, zArm - 2.6] },
+    { p: [xLeft + 1.4, 0, zArm - 3] }, { p: [xRight - 1.4, 0, zArm - 3] },
     { p: [xLeft - 1, 0, zFront + 3.2], s: 0.9 }, { p: [xRight + 1, 0, zFront + 3.2], s: 0.9 },
   ], [])
   return (
