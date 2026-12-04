@@ -18,7 +18,7 @@ The decor sits on the Party Lawn from the master plan (*AR_CON_MASTER PLAN LVL-R
 
 The decor reference was drawn portrait, with the stage at the top and the 60 ft stage spanning about half the width. That matches the lawn's 136 ft short side, so the decor runs along the lawn's length. The layout follows the client's hand-drawn sketch (rev. 2):
 
-- **Ceremony half (east):** main stage, with the DJ beside it on the north (left) side and a vanity caravan parked on the paving behind it. The sofas on three arcs start about 25 ft from the bottom step, followed by three straight rows of chairs and three round tables per side. The cradle stage is on the north side, turned to face the main stage. A "Play the Tabla" station stands beside it, on the stage side. On the south (right) side, a lit "tree highlight" stands beside the stage, followed by the two activity cabanas side by side, Kundan Mehndi and Design Your Thali Covers; a second tree highlight stands further along the south side.
+- **Ceremony half (east):** main stage, with the DJ beside it on the north (left) side and a vanity caravan parked on the paving behind it. The sofas on three arcs start about 25 ft from the bottom step, followed by three straight rows of chairs and three round tables per side. The cradle stage is on the north side, turned to face the main stage. The "Play the Tabla" station stands further along the north edge, past the view cutter and just before the food counters. On the south (right) side, a lit "tree highlight" stands beside the stage, followed by the two activity cabanas side by side, Kundan Mehndi and Design Your Thali Covers; a second tree highlight stands further along the south side.
 - **Krishna flute view cutter** just ahead of the dining area.
 - **Dining half (west):** a large U of food counters wraps four ring tables, a square plate station in the middle and ten standing cocktail tables (the green dots in the sketch), in front of the kitchen screen wall.
 - **Arrival:** guests enter through the main floral arch at the west end of the lawn, in the hedge by the south-west corner. A lantern-lined pathway runs along the south edge, behind the counters, to the inner arch. The inner arch opens sideways into the lawn onto a runner (the green bar in the sketch) that leads to the view cutter.
@@ -29,10 +29,10 @@ The **Top** view shows north-up on computers, matching the master plan, and stag
 
 | Area | Notes |
 |---|---|
-| Main curve stage | 60 × 12 ft curved platform with a radiating staircase, a flute and twin-peacock-feather backdrop, two LED screens, gold slat panels and candle pillars; the stage floor continues under the curved colonnade wings on either side (≈ 92 ft overall) |
+| Main curve stage | 60 × 32 ft stage with a 16 ft deep semi-circle front: a curved platform with a radiating staircase, a flute and twin-peacock-feather backdrop, two LED screens, gold slat panels and candle pillars; the stage floor continues under the curved colonnade wings on either side (≈ 92 ft overall) |
 | Vanity caravan | ≈ 36 ft luxury caravan parked on the paving behind the main stage (outside the east hedge), door, awning and steps facing the stage, with a short carpet, potted palms and lanterns |
 | Cradle stage | 24 × 20 ft raised platform facing the main stage, built to the client's reference: mint stage printed with pink lotuses, a Pichwai-style painted jungle backdrop, two green poles crowned with hoops of hanging jasmine, greenery and amaranth strings plus a rail of strings between them, four cane chairs, gold vases of tall grass and flower beds |
-| Play the Tabla station | Beside the cradle stage, per the client's reference: an 8 × 10 ft rust-red board with a drum skin to strike ("Play the Tabla & get your special Spiced Guava cocktail"), two vintage lamp posts with scalloped shades, a Persian rug, tablas on white jaali pedestals, a carved chest with an urn of orange flowers and amaranth, brass urns, pampas and tall grass, white lanterns, candles in glass and spotlights |
+| Play the Tabla station | On the north edge past the view cutter, just before the food counters (client sketch), per the client's reference: an 8 × 10 ft rust-red board with a drum skin to strike ("Play the Tabla & get your special Spiced Guava cocktail"), two vintage lamp posts with scalloped shades, a Persian rug, tablas on white jaali pedestals, a carved chest with an urn of orange flowers and amaranth, brass urns, pampas and tall grass, white lanterns, candles in glass and spotlights |
 | Guest seating | 18 curved cream bouclé sofas on 3 arcs around the stage (the client's sofa design: one curved seat, drum arms, 4 matching pillows, gold bun feet); 3 straight rows × 5 oval-back chairs per side (30; the client's design: limed oak, cream velvet, embroidered backs alternating a flowering tree and a peacock pair); 3 round tables per side |
 | Activities + tree highlights | 2 draped activity cabanas with name boards and chandeliers. **Kundan Mehndi:** guest sofa, artist stools, a tray of henna cones and bowls of kundan stones, and an easel of designs. **Design Your Thali Covers:** a craft table with thalis, colourful covers, ribbon and bead trims, four poufs and a display stand of finished covers. 2 feature trees lit with fairy lights, hanging light strings and lanterns |
 | DJ | Console beside the main stage (north side), angled to the guests, with truss, moving heads and speakers |
@@ -67,7 +67,8 @@ Units are feet. These come from the drawings:
 
 - **Party lawn:** 303 ft / 278 ft 5 in × 135 ft 11 in (40,000 sq.ft), from the master plan
 - **Kitchen shed:** 20 × 60 ft, with a 15 ft screen wall, from the master plan
-- **Main stage:** 60 ft wide × 12 ft deep, from the decor plan
+- **Main stage:** 60 × 32 ft, with a 16 ft deep semi-circle stage, from the client
+- **LED screens:** two, 12 × 12 ft each, from the client
 - **Cradle stage:** 24 ft wide × 20 ft deep, from the decor plan
 
 The master plan is marked N.T.S. (not to scale), so its written dimensions are used. Positions such as the kitchen shed's are scaled from the drawing.
@@ -79,8 +80,6 @@ Everything else is a proportional estimate from the decor drawing plus standard 
 | Screen wall length | ≈ 80 ft (scaled from the plan) |
 | Stage height | ≈ 3 ft (4 risers of 9") |
 | Backdrop height | ≈ 18 ft above the stage |
-| LED screens | ≈ 14 × 8 ft |
-| Stage with colonnade wings | ≈ 92 ft wide |
 | Stage to first sofas | ≈ 25 ft |
 | Activity cabanas | ≈ 13 × 12 ft |
 | Curved sofas | ≈ 8.5 × 3.4 ft |

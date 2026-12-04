@@ -462,7 +462,8 @@ function About({ onClose }) {
           </p>
           <table>
             <tbody>
-              <tr><td>Main curve stage</td><td>60 × 12 ft <span className="badge ok">From plan</span></td></tr>
+              <tr><td>Main curve stage</td><td>60 × 32 ft, semi-circle 16 ft deep <span className="badge ok">From plan</span></td></tr>
+              <tr><td>LED screens</td><td>2 × (12 × 12 ft) <span className="badge ok">From plan</span></td></tr>
               <tr><td>Cradle stage</td><td>24 × 20 ft <span className="badge ok">From plan</span></td></tr>
               <tr><td>Party lawn</td><td>303 / 278′-5″ × 135′-11″ (40,000 sq.ft) <span className="badge ok">From plan</span></td></tr>
               <tr><td>Kitchen shed</td><td>20 × 60 ft, 15 ft screen wall <span className="badge ok">From plan</span></td></tr>
@@ -470,7 +471,6 @@ function About({ onClose }) {
               <tr><td>Backdrop height</td><td>≈ 18 ft above stage <span className="badge est">Estimated</span></td></tr>
               <tr><td>Lounge sofas</td><td>Curved bouclé, ≈ 8.5 × 3.4 ft <span className="badge est">Estimated</span></td></tr>
               <tr><td>Activity cabanas</td><td>≈ 13 × 12 ft <span className="badge est">Estimated</span></td></tr>
-              <tr><td>Stage with colonnade wings</td><td>≈ 92 ft wide <span className="badge est">Estimated</span></td></tr>
               <tr><td>View cutter</td><td>≈ 42 × 16 ft <span className="badge est">Estimated</span></td></tr>
               <tr><td>Vanity caravan</td><td>≈ 36 × 8.5 ft <span className="badge est">Estimated</span></td></tr>
               <tr><td>Standing cocktail tables</td><td>2 × 3.5 ft (10) <span className="badge ok">From catalogue</span></td></tr>

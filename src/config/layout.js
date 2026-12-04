@@ -54,9 +54,9 @@ export const STAGE = { z: -52, width: 60, depth: 12, height: 3, sideDepth: 7, ar
 const CRADLE_AT = { x: -48, z: 22 }
 export const CRADLE = { ...CRADLE_AT, width: 24, depth: 20, height: 2.25, rotY: Math.atan2(0 - CRADLE_AT.x, -46 - CRADLE_AT.z) }
 
-// "Play the Tabla" activity station beside the cradle stage (client reference), on the stage side of it,
-// turned toward the open lawn and the guests
-export const TABLA = { x: -56, z: -8, rotY: 1.35 }
+// "Play the Tabla" ("jagh") activity station (client reference design). Client sketch rev. 3: on the north (left)
+// edge past the view cutter, just before the food counters begin, facing across the lawn
+export const TABLA = { x: -56, z: 104, rotY: Math.PI / 2 }
 
 /* Guest seating (client sketch, rev. 2): 18 curved sofas on three arcs around the stage,
    then three straight rows of 5 chairs per side, then 3 round tables per side. */
@@ -131,12 +131,9 @@ export const SECTIONS = [
     center: [0, -46.5], size: [93, 16], height: 22,
     desc: 'A 60-ft curved ceremony stage with a radiating staircase. The backdrop centres on a Krishna-inspired golden flute with twin peacock feathers over shimmering gold strings, flanked by two LED screens, gold slat panels and candle pillars. The stage floor continues out under the curved colonnade wings on either side, so the colonnades stand on the stage. Floral garlands and warm LED edge lighting trim every step.',
     dims: [
-      { k: 'Stage width', v: '60 ft', ok: true },
-      { k: 'Stage depth (centre)', v: '12 ft', ok: true },
-      { k: 'With colonnade wings', v: '≈ 92 ft wide', ok: false },
-      { k: 'Platform height', v: '≈ 3 ft (4 risers of 9")', ok: false },
-      { k: 'Backdrop height', v: '≈ 18 ft above stage', ok: false },
-      { k: 'LED screens', v: '≈ 14 × 8 ft each', ok: false },
+      { k: 'Main stage', v: '60 × 32 ft', ok: true },
+      { k: 'Semi-circle stage depth', v: '16 ft', ok: true },
+      { k: 'LED screens', v: '2 × (12 × 12 ft)', ok: true },
     ],
     view: { target: [0, 9, -47], az: 0.18, polar: 1.18, radius: 30 },
   },
@@ -159,14 +156,14 @@ export const SECTIONS = [
     id: 'tabla',
     name: 'Play the Tabla Station',
     short: 'Tabla',
-    center: [-55, -8], size: [14, 14], height: 12,
-    desc: 'An activity station beside the cradle stage (client reference design). Guests strike the drum skin set into a rust-red board, “Play the Tabla & get your special Spiced Guava cocktail”, framed by two vintage lamp posts with scalloped shades. On a Persian rug: tablas on white jaali pedestals, a carved wooden chest with an urn of orange flowers and amaranth, brass urns, pampas and tall grass, white lanterns, candles in glass and small spotlights on the board.',
+    center: [-56, 104], size: [14, 14], height: 12,
+    desc: 'An activity station on the north (left) side of the lawn, past the view cutter and just before the food counters (client sketch and reference design). Guests strike the drum skin set into a rust-red board, “Play the Tabla & get your special Spiced Guava cocktail”, framed by two vintage lamp posts with scalloped shades. On a Persian rug: tablas on white jaali pedestals, a carved wooden chest with an urn of orange flowers and amaranth, brass urns, pampas and tall grass, white lanterns, candles in glass and small spotlights on the board.',
     dims: [
       { k: 'Board', v: '≈ 8 × 10 ft', ok: false },
       { k: 'Lamp posts', v: '≈ 11 ft', ok: false },
       { k: 'Rug', v: '≈ 12 × 9 ft', ok: false },
     ],
-    view: { target: [-55, 4.5, -8], az: 1.35, polar: 1.3, radius: 9.5, radiusPortrait: 10, polarPortrait: 1.0 },
+    view: { target: [-56, 4.5, 104], az: Math.PI / 2, polar: 1.3, radius: 9.5, radiusPortrait: 10, polarPortrait: 1.0 },
   },
   {
     id: 'seating',
