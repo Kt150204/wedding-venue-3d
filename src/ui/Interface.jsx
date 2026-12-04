@@ -184,7 +184,7 @@ export function HUD() {
 }
 
 /* ---------------- Section chips ---------------- */
-const CHIPS = [{ id: 'aerial', short: 'Overview' }, ...['stage', 'cradle', 'seating', 'cabanas', 'dj', 'viewcutter', 'dining', 'buffet', 'entrance', 'pathway', 'kitchen'].map((id) => SECTION_BY_ID[id])]
+const CHIPS = [{ id: 'aerial', short: 'Overview' }, ...['stage', 'caravan', 'cradle', 'seating', 'cabanas', 'dj', 'viewcutter', 'dining', 'buffet', 'entrance', 'pathway', 'kitchen'].map((id) => SECTION_BY_ID[id])]
 function SectionBar() {
   const selected = useStore((s) => s.selected)
   const select = useStore((s) => s.select)
@@ -472,15 +472,16 @@ function About({ onClose }) {
               <tr><td>Activity cabanas</td><td>≈ 13 × 12 ft <span className="badge est">Estimated</span></td></tr>
               <tr><td>Stage with colonnade wings</td><td>≈ 92 ft wide <span className="badge est">Estimated</span></td></tr>
               <tr><td>View cutter</td><td>≈ 42 × 16 ft <span className="badge est">Estimated</span></td></tr>
+              <tr><td>Vanity caravan</td><td>≈ 36 × 8.5 ft <span className="badge est">Estimated</span></td></tr>
               <tr><td>Standing cocktail tables</td><td>2 × 3.5 ft (10) <span className="badge ok">From catalogue</span></td></tr>
-              <tr><td>Dining tables</td><td>≈ 6 ft round (10); square plate station ≈ 6 × 6 ft <span className="badge est">Estimated</span></td></tr>
+              <tr><td>Dining tables</td><td>≈ 9 ft ring tables, 12 seats (10); square plate station ≈ 6 × 6 ft <span className="badge est">Estimated</span></td></tr>
               <tr><td>Food counters (U)</td><td>≈ 107 ft west run + 2 × 66 ft arms, 3 ft deep <span className="badge est">Estimated</span></td></tr>
             </tbody>
           </table>
           <p className="muted">
             Cradle stage orientation: the plan draws it as 20 ft across × 24 ft tall while labelling it 24 ft (W) × 20 ft (D); it is turned to face
             the main stage, with the 24 ft side as its front. Furniture counts follow the client layout sketch (18 sofas, 30 chairs,
-            10 round tables, a plate station, 10 standing tables); exact spacing is estimated. The decor plan is laid along the lawn with the stage at the east
+            10 ring tables of 12, a plate station, 10 standing tables); exact spacing is estimated. The decor plan is laid along the lawn with the stage at the east
             end and the food counters wrapping the dining area in front of the kitchen screen wall; the master plan is marked
             N.T.S., so its written dimensions are used. Surrounding buildings are context only (approximate footprints, estimated heights).
           </p>

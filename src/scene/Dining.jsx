@@ -1,27 +1,36 @@
 import * as THREE from 'three'
 import { useMemo } from 'react'
 import { G, M } from '../three/materials'
-import { chafingGeo, chiavariGeo, cocktailBlackGeo, cocktailPipesGeo, diningTableGeo, lanternGeo, palmGeo, squareTableGeo } from '../three/assets'
+import { RING_TABLE, chafingGeo, cocktailBlackGeo, cocktailPipesGeo, fanChairGeo, lanternGeo, palmGeo, ringTableGeo, squareTableGeo } from '../three/assets'
 import { box, cyl, merge, rbox, xf } from '../three/util'
 import { COCKTAIL, COUNTER, DINING, SQUARE_TABLES } from '../config/layout'
 import { Asset, WarmLight } from './common'
 
 /* ======================= Dining ======================= */
 // chair front (+Z) must face the table centre
+const CHAIR_R = RING_TABLE.R + 0.75
 const facing = (t, dx, dz) => ({ p: [t.x + dx, 0, t.z + dz], ry: Math.atan2(-dx, -dz) })
 function diningChairItems() {
   const items = []
   for (const t of DINING) {
-    for (let i = 0; i < 8; i++) {
-      const a = (i / 8) * Math.PI * 2 + Math.PI / 8
-      items.push(facing(t, Math.cos(a) * 4.15, Math.sin(a) * 4.15))
+    for (let i = 0; i < RING_TABLE.seats; i++) {
+      const a = (i / RING_TABLE.seats) * Math.PI * 2
+      items.push(facing(t, Math.cos(a) * CHAIR_R, Math.sin(a) * CHAIR_R))
     }
   }
   return items
 }
 
 export function diningFlora(F) {
-  for (const t of [...DINING, ...SQUARE_TABLES]) {
+  // ring tables: a lush mound of flowers rising from the gold urn in the open centre
+  for (const t of DINING) {
+    F.dome([t.x, 1.85, t.z], [1.55, 1.25, 1.55], 230, { size: [0.3, 0.46], leaves: 0.5 })
+    F.garland(
+      Array.from({ length: 25 }, (_, i) => new THREE.Vector3(t.x + Math.cos((i / 24) * Math.PI * 2) * 1.72, RING_TABLE.H + 0.05, t.z + Math.sin((i / 24) * Math.PI * 2) * 1.72)),
+      110, 0.22, { up: 0.4, pal: 'blush', size: [0.2, 0.28], leaves: 0.7 },
+    )
+  }
+  for (const t of SQUARE_TABLES) {
     F.dome([t.x, 4.62, t.z], [0.95, 0.85, 0.95], 95, { size: [0.26, 0.38], leaves: 0.45 })
     F.garland(
       Array.from({ length: 13 }, (_, i) => new THREE.Vector3(t.x + Math.cos((i / 12) * Math.PI * 2) * 0.85, 4.6, t.z + Math.sin((i / 12) * Math.PI * 2) * 0.85)),
@@ -42,9 +51,9 @@ export function Dining() {
   }), [])
   const votives = useMemo(() => {
     const items = []
-    for (const t of DINING) for (let i = 0; i < 3; i++) {
-      const a = (i / 3) * Math.PI * 2 + 0.5
-      items.push({ p: [t.x + Math.cos(a) * 1.25, 2.55, t.z + Math.sin(a) * 1.25] })
+    for (const t of DINING) for (let i = 0; i < 6; i++) {
+      const a = ((i + 0.5) / 6) * Math.PI * 2
+      items.push({ p: [t.x + Math.cos(a) * 2.25, RING_TABLE.H, t.z + Math.sin(a) * 2.25] })
     }
     for (const t of COCKTAIL) items.push({ p: [t.x + 0.45, 3.52, t.z + 0.2] })
     return items
@@ -52,9 +61,9 @@ export function Dining() {
   const votiveGeo = useMemo(() => ({ glass: xf(cyl(0.14, 0.12, 0.3, 12), { p: [0, 0.15, 0] }), flame: xf(new THREE.SphereGeometry(0.06, 8, 6), { p: [0, 0.34, 0], s: [1, 1.8, 1] }) }), [])
   return (
     <group name="dining">
-      <Asset geo={diningTableGeo()} items={tables} />
+      <Asset geo={ringTableGeo()} items={tables} />
       <Asset geo={squareTableGeo()} items={squares} />
-      <Asset geo={chiavariGeo()} items={chairs} />
+      <Asset geo={fanChairGeo()} items={chairs} />
       <Asset geo={cocktailBlackGeo()} items={cocktail.black} />
       <Asset geo={cocktailPipesGeo()} items={cocktail.pipes} />
       <Asset geo={votiveGeo} items={votives} castShadow={false} />

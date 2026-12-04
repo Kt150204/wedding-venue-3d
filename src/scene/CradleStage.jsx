@@ -1,196 +1,203 @@
 import * as THREE from 'three'
-import { useMemo, useRef } from 'react'
-import { useFrame } from '@react-three/fiber'
-import { G, M } from '../three/materials'
-import { chandelierGeo, drapeGeo, lanternGeo } from '../three/assets'
-import { archXY, box, cyl, merge, rbox, tubeAlong, xf, safeNormals } from '../three/util'
+import { useMemo } from 'react'
+import { M } from '../three/materials'
+import { caneChairGeo } from '../three/assets'
+import { bendZ, box, cyl, merge, rng, safeNormals, xf } from '../three/util'
 import { CRADLE } from '../config/layout'
-import { Asset, FairyLights, WarmLight } from './common'
+import { Asset, WarmLight } from './common'
 
-/* Local frame: origin at the platform centre on the ground; front (+Z) faces the guests. */
+/* Cradle stage — client reference: a mint painted stage printed with pink lotuses, a
+   Pichwai-style painted jungle backdrop, two green poles crowned with hoops of hanging
+   jasmine, greenery and amaranth strings (and a rail of strings between them), four
+   cane chairs, gold vases of tall grass and flower beds along the foot of the backdrop.
+   Local frame: origin at the platform centre on the ground; front (+Z) faces the main stage. */
 const W = CRADLE.width // 24 (local X)
 const D = CRADLE.depth // 20 (local Z)
 const HP = CRADLE.height // 2.25
 const RISE = 0.75
 const TREAD = 1.2
-const POST_X = 7.5
-const POST_Z = [-6.5, 2.0]
-const POST_H = 11
-const SWING_Z = -2.2
+const BW = 23 // backdrop width
+const BH = 12.5 // backdrop height above the platform
+const BZ = -D / 2 + 1.2 // backdrop centre line
+const BEND = 1.2 / (BW / 2) ** 2 // ends curve 1.2 ft toward the guests
+const POLE_X = 9.6
+const POLE_Z = -5.4
+const POLE_H = 15.5
+const HOOP_R = 1.7
+const RAIL_Y = HP + 12.8
+const CHAIRS = [-3.3, -1.1, 1.1, 3.3].map((x) => ({ p: [x, HP, -3.0] }))
+const VASES = [-6.4, 6.4].map((x) => [x, 3.0])
+
+/** A flat strip with its U in feet (printed border runs). */
+function strip(len, h) {
+  const g = new THREE.PlaneGeometry(len, h)
+  const uv = g.attributes.uv
+  for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) * len)
+  return g
+}
 
 function buildPlatform() {
-  const ivory = [xf(box(W, HP, D), { p: [0, HP / 2, 0] })]
-  const leds = []
-  const gold = [xf(box(W + 0.1, 0.12, 0.14), { p: [0, HP, D / 2 + 0.02] })]
+  const paint = [xf(box(W, HP, D), { p: [0, HP / 2, 0] })]
+  const border = [
+    xf(strip(W, RISE), { p: [0, HP - RISE / 2, D / 2 + 0.01] }),
+    xf(strip(D, RISE), { p: [-W / 2 - 0.01, HP - RISE / 2, 0], r: [0, -Math.PI / 2, 0] }),
+    xf(strip(D, RISE), { p: [W / 2 + 0.01, HP - RISE / 2, 0], r: [0, Math.PI / 2, 0] }),
+  ]
   for (let i = 0; i < 3; i++) {
     const h = HP - (i + 1) * RISE
     if (h <= 0.01) continue
-    // front steps
-    ivory.push(xf(box(W, h, TREAD), { p: [0, h / 2, D / 2 + i * TREAD + TREAD / 2] }))
-    leds.push(xf(box(W, 0.07, 0.07), { p: [0, h - 0.1, D / 2 + (i + 1) * TREAD + 0.03] }))
-    // side steps (local -X)
-    ivory.push(xf(box(TREAD, h, D + i * TREAD * 2), { p: [-W / 2 - i * TREAD - TREAD / 2, h / 2, i * TREAD] }))
-    leds.push(xf(box(0.07, 0.07, D + i * TREAD * 2), { p: [-W / 2 - (i + 1) * TREAD - 0.03, h - 0.1, i * TREAD] }))
+    paint.push(xf(box(W, h, TREAD), { p: [0, h / 2, D / 2 + i * TREAD + TREAD / 2] }))
+    paint.push(xf(box(TREAD, h, D + i * TREAD * 2), { p: [-W / 2 - i * TREAD - TREAD / 2, h / 2, i * TREAD] }))
+    const lo = Math.max(0, h - RISE)
+    border.push(xf(strip(W, h - lo), { p: [0, (h + lo) / 2, D / 2 + (i + 1) * TREAD + 0.01] }))
+    border.push(xf(strip(D + i * TREAD * 2, h - lo), { p: [-W / 2 - (i + 1) * TREAD - 0.01, (h + lo) / 2, i * TREAD], r: [0, -Math.PI / 2, 0] }))
   }
-  leds.push(xf(box(W, 0.08, 0.08), { p: [0, HP - 0.12, D / 2 + 0.04] }))
-  return { ivory: merge(ivory), leds: merge(leds), gold: merge(gold) }
+  // printed floor, UVs in feet
+  const floor = new THREE.PlaneGeometry(W - 0.1, D - 0.1)
+  floor.rotateX(-Math.PI / 2)
+  const uv = floor.attributes.uv
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * W, uv.getY(i) * D)
+  floor.translate(0, HP + 0.015, 0)
+  return { paint: merge(paint), border: merge(border), floor }
 }
 
-function buildCanopy() {
-  const gold = []
-  for (const x of [-POST_X, POST_X]) for (const z of POST_Z) gold.push(xf(rbox(0.5, POST_H, 0.5, 0.08), { p: [x, HP + POST_H / 2, z] }))
-  for (const z of POST_Z) gold.push(xf(rbox(POST_X * 2 + 0.5, 0.45, 0.45, 0.08), { p: [0, HP + POST_H, z] }))
-  for (const x of [-POST_X, POST_X]) gold.push(xf(rbox(0.45, 0.45, POST_Z[1] - POST_Z[0], 0.08), { p: [x, HP + POST_H, (POST_Z[0] + POST_Z[1]) / 2] }))
-  // swing hanging bar + chains
-  gold.push(xf(cyl(0.16, 0.16, 7.4, 12), { p: [0, HP + POST_H - 0.3, SWING_Z], r: [0, 0, Math.PI / 2] }))
-  for (const x of [-2.6, 2.6]) for (const dz of [-0.55, 0.55]) gold.push(xf(cyl(0.04, 0.04, 8.9, 5), { p: [x, HP + 6.25, SWING_Z + dz * 0.4] }))
-  // front arch
-  const arch = archXY(POST_X * 2, HP + POST_H, 2.4, 40, POST_Z[1] + 0.1)
-  gold.push(tubeAlong(arch, 0.18, 60, 8))
-  // backdrop frame
-  gold.push(xf(rbox(20.5, 0.6, 0.6, 0.1), { p: [0, HP + 13, -D / 2 + 0.6] }))
-  gold.push(xf(rbox(0.6, 13, 0.6, 0.1), { p: [-10, HP + 6.5, -D / 2 + 0.6] }))
-  gold.push(xf(rbox(0.6, 13, 0.6, 0.1), { p: [10, HP + 6.5, -D / 2 + 0.6] }))
-  return { gold: merge(gold), arch }
+function buildBackdrop() {
+  const front = bendZ(new THREE.PlaneGeometry(BW, BH, 48, 1), BEND)
+  front.translate(0, HP + BH / 2, BZ)
+  const back = new THREE.PlaneGeometry(BW, BH, 48, 1)
+  back.rotateY(Math.PI)
+  bendZ(back, BEND)
+  back.translate(0, HP + BH / 2, BZ - 0.08)
+  // slim mint edge posts and a top cap
+  const ends = [-1, 1].map((s) => xf(box(0.3, BH + 0.2, 0.4), { p: [s * BW / 2, HP + BH / 2, BZ + BEND * (BW / 2) ** 2 - 0.04] }))
+  return { pichwai: front, back: merge([back, ...ends]) }
 }
 
-/** Ornate gilded swing seat (local, front +Z, origin at seat base centre). */
-function buildSwing() {
-  const gold = [
-    xf(rbox(5.6, 0.55, 2.6, 0.2), { p: [0, 0.3, 0] }),
-    xf(rbox(5.9, 0.16, 2.8, 0.06), { p: [0, 0.03, 0] }),
-  ]
-  // carved back: arched top silhouette
-  const s = new THREE.Shape()
-  s.moveTo(-2.8, 0)
-  s.lineTo(-2.8, 1.6)
-  s.bezierCurveTo(-2.6, 2.5, -1.4, 2.2, -0.8, 2.6)
-  s.bezierCurveTo(-0.4, 3.0, 0.4, 3.0, 0.8, 2.6)
-  s.bezierCurveTo(1.4, 2.2, 2.6, 2.5, 2.8, 1.6)
-  s.lineTo(2.8, 0)
-  s.lineTo(-2.8, 0)
-  const back = new THREE.ExtrudeGeometry(s, { depth: 0.35, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.08, bevelSegments: 2, curveSegments: 20 })
-  gold.push(xf(back, { p: [0, 0.55, -1.25] }))
-  // scroll arms
-  for (const x of [-2.75, 2.75]) {
-    gold.push(xf(new THREE.TorusGeometry(0.55, 0.16, 8, 20, Math.PI * 1.3), { p: [x, 1.15, 0.35], r: [0, Math.PI / 2, 0] }))
-    gold.push(xf(rbox(0.3, 0.7, 2.2, 0.1), { p: [x, 0.85, -0.1] }))
+function buildPoles() {
+  const pole = []
+  for (const s of [-1, 1]) {
+    const x = s * POLE_X
+    pole.push(xf(cyl(0.16, 0.2, POLE_H, 12), { p: [x, HP + POLE_H / 2, POLE_Z] }))
+    pole.push(xf(new THREE.TorusGeometry(HOOP_R, 0.07, 8, 40), { p: [x, HP + POLE_H - 0.3, POLE_Z], r: [Math.PI / 2, 0, 0] }))
+    pole.push(xf(new THREE.TorusGeometry(HOOP_R * 0.6, 0.05, 8, 32), { p: [x, HP + POLE_H - 1.1, POLE_Z], r: [Math.PI / 2, 0, 0] }))
+    for (let k = 0; k < 4; k++) {
+      const a = (k / 4) * Math.PI * 2 + Math.PI / 4
+      pole.push(xf(cyl(0.035, 0.035, HOOP_R, 5), { p: [x + Math.cos(a) * HOOP_R / 2, HP + POLE_H - 0.3, POLE_Z + Math.sin(a) * HOOP_R / 2], r: [0, -a, Math.PI / 2] }))
+    }
   }
-  // upholstery
-  const inner = new THREE.Shape()
-  inner.moveTo(-2.4, 0)
-  inner.lineTo(-2.4, 1.4)
-  inner.bezierCurveTo(-2.1, 2.1, -1.2, 1.9, -0.7, 2.25)
-  inner.bezierCurveTo(-0.3, 2.6, 0.3, 2.6, 0.7, 2.25)
-  inner.bezierCurveTo(1.2, 1.9, 2.1, 2.1, 2.4, 1.4)
-  inner.lineTo(2.4, 0)
-  const ivory = [
-    xf(new THREE.ExtrudeGeometry(inner, { depth: 0.25, bevelEnabled: true, bevelThickness: 0.12, bevelSize: 0.12, bevelSegments: 3, curveSegments: 20 }), { p: [0, 0.7, -0.95] }),
-    xf(rbox(5.0, 0.38, 2.1, 0.16), { p: [0, 0.74, 0.1] }),
-  ]
-  const pillows = [
-    xf(rbox(1.1, 0.95, 0.35, 0.16), { p: [-1.6, 1.4, -0.55], r: [-0.25, 0.2, 0] }),
-    xf(rbox(1.1, 0.95, 0.35, 0.16), { p: [1.6, 1.4, -0.55], r: [-0.25, -0.2, 0] }),
-  ]
-  return { gold: merge(gold), cushionIvory: merge(ivory), cushionGreen: merge(pillows) }
+  pole.push(xf(cyl(0.09, 0.09, POLE_X * 2, 10), { p: [0, RAIL_Y, POLE_Z], r: [0, 0, Math.PI / 2] }))
+  // printed planter boxes around the pole bases
+  const planters = [-1, 1].map((s) => xf(box(3.0, 2.2, 3.0), { p: [s * POLE_X, HP + 1.1, POLE_Z] }))
+  return { poleGreen: merge(pole), planters: merge(planters) }
+}
+
+/** Gold vases with tall, arching grass blades. */
+function buildVases() {
+  const r = rng(77)
+  const vase = new THREE.LatheGeometry(
+    [[0, 0], [0.42, 0], [0.5, 0.15], [0.62, 0.6], [0.55, 1.1], [0.32, 1.45], [0.4, 1.65], [0.36, 1.7]].map(([x, y]) => new THREE.Vector2(x, y)),
+    24,
+  )
+  const gold = [], pos = []
+  for (const [vx, vz] of VASES) {
+    gold.push(xf(vase.clone(), { p: [vx, HP, vz] }))
+    for (let i = 0; i < 46; i++) {
+      const a = r() * Math.PI * 2
+      const lean = 0.15 + r() * 0.5
+      const h = 3.6 + r() * 3.2
+      const w = 0.05 + r() * 0.04
+      const bx = vx + Math.cos(a) * 0.15, bz = vz + Math.sin(a) * 0.15, by = HP + 1.6
+      const dx = Math.cos(a), dz = Math.sin(a)
+      const px = -dz, pz = dx // blade width direction
+      const P = (t, half) => [bx + dx * lean * h * t * t + px * half, by + h * t, bz + dz * lean * h * t * t + pz * half]
+      const pts = [P(0, -w), P(0, w), P(0.5, -w * 0.8), P(0.5, w * 0.8), P(1, 0)]
+      pos.push(...pts[0], ...pts[1], ...pts[2], ...pts[1], ...pts[3], ...pts[2], ...pts[2], ...pts[3], ...pts[4])
+    }
+  }
+  const grass = new THREE.BufferGeometry()
+  grass.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3))
+  safeNormals(grass)
+  return { gold: merge(gold), grass }
 }
 
 export function cradleFlora(F) {
+  const r = rng(91)
+  const pickPal = () => {
+    const v = r()
+    return v < 0.5 ? 'jasmine' : v < 0.72 ? 'greens' : v < 0.88 ? 'amaranth' : 'pampas'
+  }
   F.frame([CRADLE.x, 0, CRADLE.z], CRADLE.rotY, () => {
-    const arch = archXY(POST_X * 2 + 1, HP + POST_H + 0.2, 2.6, 30, POST_Z[1] + 0.2)
-    F.garland(arch, 520, 1.25, { up: 0.5, size: [0.4, 0.6] })
-    // flowers wrapping the front posts (top half) and the swing chains
-    for (const x of [-POST_X, POST_X]) {
-      F.garland([new THREE.Vector3(x, HP + POST_H, POST_Z[1] + 0.2), new THREE.Vector3(x, HP + 5.5, POST_Z[1] + 0.2)], 90, 0.6, { up: 0 })
-      F.dome([x, HP, POST_Z[1] + 0.8], [1.5, 1.6, 1.3], 90)
+    for (const s of [-1, 1]) {
+      const x = s * POLE_X
+      // hanging strings from both hoops
+      for (const [rad, y, n, l0] of [[HOOP_R, HP + POLE_H - 0.35, 34, 4.5], [HOOP_R * 0.6, HP + POLE_H - 1.15, 18, 3]]) {
+        for (let i = 0; i < n; i++) {
+          const a = (i / n) * Math.PI * 2 + r() * 0.1
+          const pal = pickPal()
+          F.strand([x + Math.cos(a) * rad, y, POLE_Z + Math.sin(a) * rad], l0 + r() * 4.5, {
+            pal, size: pal === 'amaranth' ? 0.26 : 0.21, spacing: pal === 'greens' ? 0.22 : 0.26,
+          })
+        }
+      }
+      // greenery and pampas crowning the hoop, a vine down the top of the pole
+      F.garland(Array.from({ length: 25 }, (_, i) => new THREE.Vector3(x + Math.cos((i / 24) * Math.PI * 2) * HOOP_R, HP + POLE_H - 0.25, POLE_Z + Math.sin((i / 24) * Math.PI * 2) * HOOP_R)), 160, 0.3, { pal: 'greens', size: [0.22, 0.32], leaves: 1.0, up: 0.6 })
+      for (let k = 0; k < 6; k++) {
+        const a = (k / 6) * Math.PI * 2
+        F.dome([x + Math.cos(a) * HOOP_R, HP + POLE_H - 0.2, POLE_Z + Math.sin(a) * HOOP_R], [0.35, 0.6, 0.35], 18, { pal: 'pampas', size: [0.2, 0.3], leaves: 0 })
+      }
+      F.garland([new THREE.Vector3(x, HP + POLE_H - 0.5, POLE_Z), new THREE.Vector3(x + 0.1, HP + POLE_H - 4.5, POLE_Z), new THREE.Vector3(x, HP + 3, POLE_Z)], 80, 0.25, { pal: 'greens', size: [0.2, 0.28], leaves: 1.2, up: 0 })
+      // planter box bedding
+      F.dome([x, HP + 2.2, POLE_Z], [1.6, 1.0, 1.6], 70, { pal: 'garden', size: [0.26, 0.38], leaves: 1.4 })
     }
-    for (const x of [-2.6, 2.6]) {
-      F.garland([new THREE.Vector3(x, HP + POST_H - 0.5, SWING_Z + 0.25), new THREE.Vector3(x, HP + 2.3, SWING_Z + 0.25)], 55, 0.22, { up: 0, pal: 'blush', size: [0.24, 0.34] })
+    // rail of strings between the poles, in front of the backdrop
+    const n = 40
+    for (let i = 0; i < n; i++) {
+      const x = -POLE_X + 1.9 + (i * (POLE_X * 2 - 3.8)) / (n - 1)
+      const pal = pickPal()
+      F.strand([x, RAIL_Y - 0.1, POLE_Z + (r() - 0.5) * 0.4], 2 + r() * 5 * (0.4 + 0.6 * Math.cos((x / POLE_X) * 1.2) ** 2), { pal, size: pal === 'amaranth' ? 0.25 : 0.2 })
     }
-    // floral strands framing the swing
-    for (let i = 0; i < 9; i++) {
-      const x = -3.6 + i * 0.9
-      if (Math.abs(x) < 3) continue
-      F.strand([x, HP + POST_H - 0.4, POST_Z[1]], 3 + (i % 3), { alt: 'rose' })
+    F.garland([new THREE.Vector3(-POLE_X, RAIL_Y + 0.1, POLE_Z), new THREE.Vector3(POLE_X, RAIL_Y + 0.1, POLE_Z)], 260, 0.4, { pal: 'greens', size: [0.24, 0.34], leaves: 1.2, up: 0.2 })
+    // flower beds along the foot of the backdrop and round the vases
+    F.band([-BW / 2 + 1.2, HP, BZ + 1.6], [BW / 2 - 1.2, HP, BZ + 1.6], 9, 2.2, { pal: 'garden', size: [0.26, 0.4], leaves: 1.3, height: 0.9 })
+    for (const x of [-7.5, -4.5, 4.5, 7.5]) F.dome([x, HP, BZ + 2.2], [1.3, 1.5, 1.0], 60, { pal: 'garden', size: [0.26, 0.38], leaves: 1.5 })
+    for (const [vx, vz] of VASES) {
+      F.dome([vx, HP + 1.55, vz], [0.45, 0.25, 0.45], 16, { pal: 'blush', size: [0.2, 0.28], leaves: 1 })
+      F.dome([vx, HP, vz], [1.3, 0.7, 1.1], 40, { pal: 'garden', size: [0.24, 0.34], leaves: 1.4 })
     }
-    // bouquets on the front corners and at the steps
-    F.dome([-W / 2 + 1.2, HP, D / 2 - 1.2], [1.6, 1.6, 1.6], 110)
-    F.dome([W / 2 - 1.2, HP, D / 2 - 1.2], [1.6, 1.6, 1.6], 110)
-    F.dome([W / 2 + 0.5, 0, D / 2 + 2.6], [1.8, 1.8, 1.8], 120)
-    F.dome([-W / 2 - 2.6, 0, D / 2 + 2.6], [1.8, 1.8, 1.8], 120)
-    // flowers along the backdrop base
-    F.band([-9.6, HP, -D / 2 + 1.4], [9.6, HP, -D / 2 + 1.4], 3.5, 1.1, { height: 0.5 })
+    // front corners and the steps
+    F.dome([-W / 2 + 1.3, HP, D / 2 - 1.3], [1.6, 1.3, 1.4], 80, { pal: 'garden', leaves: 1.2 })
+    F.dome([W / 2 - 1.3, HP, D / 2 - 1.3], [1.6, 1.3, 1.4], 80, { pal: 'garden', leaves: 1.2 })
+    F.dome([W / 2 + 0.5, 0, D / 2 + 2.6], [1.8, 1.4, 1.8], 100, { pal: 'garden', leaves: 1.2 })
+    F.dome([-W / 2 - 2.6, 0, D / 2 + 2.6], [1.8, 1.4, 1.8], 100, { pal: 'garden', leaves: 1.2 })
   })
 }
 
-const SWING_AT = [{ p: [0, 0, 0] }]
-
 export function CradleStage() {
   const plat = useMemo(buildPlatform, [])
-  const can = useMemo(buildCanopy, [])
-  const swing = useMemo(buildSwing, [])
-  const drapes = useMemo(
-    () => ({
-      left: drapeGeo(5.2, POST_H - 0.3, { folds: 6, tie: -1, tieY: 0.38 }),
-      right: drapeGeo(5.2, POST_H - 0.3, { folds: 6, tie: 1, tieY: 0.38 }),
-      back: drapeGeo(19.4, 12.4, { folds: 18, depth: 0.18 }),
-      canopy: (() => {
-        const g = new THREE.PlaneGeometry(POST_X * 2 + 0.6, POST_Z[1] - POST_Z[0] + 0.6, 24, 12)
-        g.rotateX(-Math.PI / 2)
-        const p = g.attributes.position
-        for (let i = 0; i < p.count; i++) {
-          const x = p.getX(i) / (POST_X + 0.3), z = p.getZ(i) / ((POST_Z[1] - POST_Z[0]) / 2 + 0.3)
-          p.setY(i, -0.9 * (1 - x * x) * (1 - z * z) + 0.15 * Math.sin(x * 18))
-        }
-        safeNormals(g)
-        return g
-      })(),
-    }),
-    [],
-  )
-  // warm string lights behind the swing
-  const strings = useMemo(() => {
-    const pts = []
-    for (let i = 0; i < 26; i++) {
-      const x = -9.4 + (i * 18.8) / 25
-      for (let k = 0; k < 30; k++) pts.push(x, HP + 12.6 - k * 0.42, -D / 2 + 1.05)
-    }
-    return new Float32Array(pts)
+  const back = useMemo(buildBackdrop, [])
+  const poles = useMemo(buildPoles, [])
+  const vases = useMemo(buildVases, [])
+  const planterMat = useMemo(() => {
+    const m = M.lotusBorder.clone()
+    m.map = M.lotusBorder.map.clone()
+    m.map.repeat.set(0.4, 1)
+    m.map.needsUpdate = true
+    return m
   }, [])
-  const swingRef = useRef()
-  useFrame((s) => {
-    if (swingRef.current) swingRef.current.rotation.x = Math.sin(s.clock.elapsedTime * 0.8) * 0.025
-  })
-
   return (
     <group name="cradle-stage" position={[CRADLE.x, 0, CRADLE.z]} rotation-y={CRADLE.rotY}>
-      <mesh geometry={plat.ivory} material={M.ivoryGloss} castShadow receiveShadow />
-      <mesh geometry={plat.leds} material={G.warm} />
-      <mesh geometry={plat.gold} material={M.gold} />
-      <mesh position={[0, HP + 0.02, 0]} rotation-x={-Math.PI / 2} material={M.rug} receiveShadow>
-        <planeGeometry args={[W - 1.5, D - 1.5]} />
-      </mesh>
-      <mesh geometry={can.gold} material={M.gold} castShadow />
-      <mesh geometry={drapes.canopy} material={M.canopy} position={[0, HP + POST_H + 0.25, (POST_Z[0] + POST_Z[1]) / 2]} castShadow />
-      <mesh geometry={drapes.left} material={M.curtain} position={[-POST_X + 2.3, HP, POST_Z[1] + 0.35]} castShadow />
-      <mesh geometry={drapes.right} material={M.curtain} position={[POST_X - 2.3, HP, POST_Z[1] + 0.35]} castShadow />
-      <mesh geometry={drapes.back} material={M.curtain} position={[0, HP, -D / 2 + 0.45]} />
-      <FairyLights positions={strings} size={0.55} />
-
-      {/* swing hangs from the canopy bar and sways gently */}
-      <group ref={swingRef} position={[0, HP + POST_H - 0.3, SWING_Z]}>
-        <group position={[0, -(POST_H - 0.3) + 1.45, 0]}>
-          <Asset geo={swing} items={SWING_AT} />
-        </group>
-      </group>
-      <group position={[0, HP + POST_H - 1.0, 0.2]}>
-        <Asset geo={chandelierGeo(0.9)} items={[{ p: [0, -1.4, 0] }]} castShadow={false} />
-        <mesh material={M.gold} position={[0, -0.2, 0]}>
-          <cylinderGeometry args={[0.03, 0.03, 1.2, 5]} />
-        </mesh>
-      </group>
-      <Asset geo={lanternGeo(1.8)} items={[{ p: [-W / 2 + 0.9, HP, D / 2 - 3.4] }, { p: [W / 2 - 0.9, HP, D / 2 - 3.4] }]} />
-      <WarmLight position={[0, HP + 8, 6]} intensity={120} distance={38} flicker={0.5} />
+      <mesh geometry={plat.paint} material={M.mintPaint} castShadow receiveShadow />
+      <mesh geometry={plat.border} material={M.lotusBorder} />
+      <mesh geometry={plat.floor} material={M.lotusFloor} receiveShadow />
+      <mesh geometry={back.pichwai} material={M.pichwai} castShadow receiveShadow />
+      <mesh geometry={back.back} material={M.mintPaint} castShadow />
+      <mesh geometry={poles.poleGreen} material={M.poleGreen} castShadow />
+      <mesh geometry={poles.planters} material={planterMat} castShadow receiveShadow />
+      <mesh geometry={vases.gold} material={M.gold} castShadow />
+      <mesh geometry={vases.grass} material={M.grass} castShadow />
+      <Asset geo={caneChairGeo()} items={CHAIRS} />
+      <WarmLight position={[0, HP + 9, 6]} intensity={110} distance={36} />
+      <WarmLight position={[0, HP + 1.5, BZ + 3]} intensity={45} distance={16} />
     </group>
   )
 }

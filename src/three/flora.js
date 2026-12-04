@@ -15,6 +15,12 @@ export const PALETTES = {
   jasmine: ['#fffdf6', '#fff8ea'],
   rose: ['#e2577e', '#f08aa6', '#d6406c'],
   yellow: ['#f7d65e', '#f3c443', '#fbe39a'],
+  greens: ['#6f9a52', '#86ad62', '#5a8445', '#9bbd73'],
+  amaranth: ['#c9587e', '#d9789a', '#b84a6e'],
+  pampas: ['#e9dcc0', '#ddcba6', '#f2e8d2'],
+  hydrangea: ['#9fb8e8', '#b7c9ef', '#8aa3dc', '#c9d6f2'],
+  meadow: ['#f4a7b9', '#fbf6ee', '#b48ad6', '#9fb8e8', '#e7779a', '#f7c2cf', '#d9b3ec', '#fff9f2'],
+  garden: ['#f4a7b9', '#fbf6ee', '#e7779a', '#f7c2cf', '#fff9f2', '#cf6f97'],
 }
 const colorCache = new Map()
 const col = (hex) => {

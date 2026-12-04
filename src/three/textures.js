@@ -634,112 +634,335 @@ export const glowSprite = () =>
     return tex(c, { srgb: false })
   })
 
-/* ---------------- Peacock bead-curtain pattern (view cutter) ----------------
-   Not a texture: a coarse mask read once to decide which bead on which string is
-   present. Two peacocks face each other; their S-curved necks frame a heart, and
-   their feathered tails flow down to a beaded base.
-   Channels: red = gold bead, green = accent bead, blue = sparse fill.              */
-export const peacockBeadMask = () =>
-  memo('peacockMask', () => {
-    const W = 480, H = 260 // ≈ the 24.4 × 13.2 ft patterned area
+/* ---------------- Cradle stage: painted Pichwai-style jungle backdrop (client reference) ----------------
+   Sage-mint ground with stylised trees in layers: pale far canopy, pink-and-white patterned cypress
+   cones, deep-green leaf-scale trees, yellow palms and banana leaves, flowering shrubs at the foot,
+   and a warm uplight glow in the centre.                                                           */
+export const pichwaiTexture = () =>
+  memo('pichwai', () => {
+    const W = 2048, H = 1152
     const [c, g] = canvas(W, H)
-    g.fillStyle = '#000'
+    const r = rng(41)
+    const bg = g.createLinearGradient(0, 0, 0, H)
+    bg.addColorStop(0, '#e4ecdc')
+    bg.addColorStop(0.55, '#cfe2cf')
+    bg.addColorStop(1, '#b4d2bd')
+    g.fillStyle = bg
     g.fillRect(0, 0, W, H)
-    const GOLD = '#ff0000', ACC = '#00ff00', NONE = '#000000'
-    const disc = (x, y, r, col) => {
+    const leafScales = (cx, cy, rx, ry, col, step = 16) => {
+      g.save()
+      g.beginPath()
+      g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2)
+      g.clip()
+      g.strokeStyle = col
+      g.lineWidth = 2.2
+      for (let y = cy - ry; y < cy + ry; y += step * 0.8) {
+        const off = (((y - cy) / step) | 0) % 2 ? step / 2 : 0
+        for (let x = cx - rx + off; x < cx + rx; x += step) {
+          g.beginPath()
+          g.arc(x, y, step / 2, 0.15 * Math.PI, 0.85 * Math.PI)
+          g.stroke()
+        }
+      }
+      g.restore()
+    }
+    const roundTree = (x, base, w, h, fill, line, trunk = '#7b5a3c') => {
+      g.fillStyle = trunk
+      g.fillRect(x - w * 0.035, base - h * 0.45, w * 0.07, h * 0.45)
+      g.fillStyle = fill
+      g.beginPath()
+      g.ellipse(x, base - h * 0.58, w / 2, h * 0.42, 0, 0, Math.PI * 2)
+      g.fill()
+      leafScales(x, base - h * 0.58, w / 2, h * 0.42, line, Math.max(10, w / 9))
+    }
+    const cypress = (x, base, w, h, fill, dots) => {
+      g.fillStyle = fill
+      g.beginPath()
+      g.moveTo(x, base - h)
+      g.quadraticCurveTo(x + w * 0.55, base - h * 0.45, x + w / 2, base)
+      g.lineTo(x - w / 2, base)
+      g.quadraticCurveTo(x - w * 0.55, base - h * 0.45, x, base - h)
+      g.fill()
+      g.save()
+      g.clip()
+      g.fillStyle = dots
+      for (let y = base - h + 18; y < base; y += 22)
+        for (let k = -6; k <= 6; k++) {
+          g.beginPath()
+          g.arc(x + k * 14 + ((y / 22) % 2) * 7, y, 3.4, 0, Math.PI * 2)
+          g.fill()
+        }
+      g.strokeStyle = dots
+      g.lineWidth = 2
+      g.beginPath()
+      g.moveTo(x, base - h + 10)
+      g.lineTo(x, base)
+      g.stroke()
+      g.restore()
+    }
+    const frond = (x, y, a, len, wid, col, rib) => {
+      g.save()
+      g.translate(x, y)
+      g.rotate(a)
       g.fillStyle = col
       g.beginPath()
-      g.arc(x, y, r, 0, Math.PI * 2)
+      g.moveTo(0, 0)
+      g.quadraticCurveTo(len * 0.5, -wid, len, 0)
+      g.quadraticCurveTo(len * 0.5, wid, 0, 0)
       g.fill()
-    }
-    const train = new Path2D()
-    train.moveTo(188, 150)
-    train.bezierCurveTo(120, 128, 42, 140, 14, 192)
-    train.lineTo(8, 249)
-    train.lineTo(214, 249)
-    train.bezierCurveTo(210, 228, 214, 212, 224, 200)
-    train.closePath()
-    // eye-spots laid out in rows inside the train (computed untransformed, reused for the mirrored bird)
-    const eyes = []
-    const inside = (x, y, r) => [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]].every(([dx, dy]) => g.isPointInPath(train, x + dx, y + dy))
-    for (let row = 0, y = 168; y < 244; y += 26, row++) {
-      for (let x = 30 + (row % 2) * 15; x < 210; x += 31) if (inside(x, y, 14)) eyes.push([x, y])
-    }
-    const half = () => {
-      // feathered train flowing down to the base: solid gold, scalloped edge, hollow eye-spots
-      g.fillStyle = GOLD
-      g.fill(train)
-      const edge = [[176, 141], [150, 133], [124, 131], [98, 134], [74, 141], [52, 152], [34, 166], [21, 183], [13, 203], [10, 224]]
-      for (const [x, y] of edge) {
-        disc(x, y, 11, GOLD)
-        disc(x, y, 4.5, NONE)
-      }
-      // feather separations radiating from the body
-      g.strokeStyle = NONE
-      g.lineWidth = 4
-      for (const [x, y] of [[40, 249], [80, 249], [120, 249], [160, 249], [24, 200], [50, 165], [88, 146], [128, 140]]) {
+      g.strokeStyle = rib
+      g.lineWidth = 2
+      g.beginPath()
+      g.moveTo(0, 0)
+      g.lineTo(len, 0)
+      g.stroke()
+      for (let t = 0.15; t < 0.95; t += 0.08) {
         g.beginPath()
-        g.moveTo(206, 196)
-        g.lineTo(x, y)
+        g.moveTo(len * t, 0)
+        g.lineTo(len * (t + 0.06), -wid * 0.8 * Math.sin(Math.PI * t))
+        g.moveTo(len * t, 0)
+        g.lineTo(len * (t + 0.06), wid * 0.8 * Math.sin(Math.PI * t))
         g.stroke()
       }
-      for (const [x, y] of eyes) {
-        disc(x, y, 9.5, NONE)
-        disc(x, y, 3.5, ACC)
-      }
-      // body + wing
-      g.fillStyle = GOLD
+      g.restore()
+    }
+    const palm = (x, base, h, col) => {
+      g.strokeStyle = '#8a7a3a'
+      g.lineWidth = 7
       g.beginPath()
-      g.ellipse(205, 168, 25, 37, -0.5, 0, Math.PI * 2)
+      g.moveTo(x, base)
+      g.quadraticCurveTo(x + 14, base - h * 0.5, x, base - h)
+      g.stroke()
+      for (let i = 0; i < 11; i++) frond(x, base - h, -Math.PI + (i / 10) * Math.PI * 1.0 + 0.0, h * 0.42, h * 0.07, col, '#a29a2a')
+      for (let i = 0; i < 4; i++) frond(x, base - h, 0.25 + i * 0.75, h * 0.32, h * 0.06, col, '#a29a2a')
+    }
+    // far canopy
+    for (let i = 0; i < 26; i++) roundTree(r() * W, H * (0.52 + r() * 0.12), 120 + r() * 140, 240 + r() * 160, hsl(120, 18, 80 + r() * 5), 'rgba(255,255,255,0.35)', '#a7b59e')
+    // mid layer: leaf-scale trees and cypress cones
+    for (let i = 0; i < 12; i++) roundTree(80 + (i * W) / 12 + r() * 60, H * 0.86, 170 + r() * 110, 420 + r() * 160, hsl(150, 22 + r() * 10, 48 + r() * 12), 'rgba(205,235,215,0.6)')
+    for (let i = 0; i < 9; i++) cypress(40 + (i * W) / 9 + r() * 120, H * 0.9, 70 + r() * 30, 300 + r() * 160, r() > 0.4 ? '#efd5dc' : '#f6efe6', r() > 0.5 ? '#d97f9a' : '#8fb49c')
+    for (const [x, h] of [[220, 520], [1020, 600], [1780, 500], [620, 420], [1420, 440]]) palm(x + r() * 40, H * 0.9, h, '#d9d24c')
+    // banana leaves and flowering shrubs at the foot
+    for (let i = 0; i < 18; i++) frond(r() * W, H * 0.97, -Math.PI / 2 + (r() - 0.5) * 1.6, 160 + r() * 120, 40, hsl(140, 35, 38 + r() * 12), 'rgba(220,240,200,0.7)')
+    for (let i = 0; i < 46; i++) {
+      const x = r() * W, y = H * (0.9 + r() * 0.1)
+      g.fillStyle = hsl(140, 30, 30 + r() * 12)
+      g.beginPath()
+      g.ellipse(x, y, 40 + r() * 40, 26 + r() * 20, 0, 0, Math.PI * 2)
       g.fill()
-      g.strokeStyle = ACC
+      for (let k = 0; k < 7; k++) {
+        g.fillStyle = ['#f2a7bd', '#ffffff', '#e47a9a', '#f7d7e0'][(r() * 4) | 0]
+        g.beginPath()
+        g.arc(x + (r() - 0.5) * 70, y - 6 + (r() - 0.5) * 30, 5 + r() * 4, 0, Math.PI * 2)
+        g.fill()
+      }
+    }
+    // warm uplight glow behind the seating
+    const glowG = g.createRadialGradient(W / 2, H * 0.95, 20, W / 2, H * 0.95, 520)
+    glowG.addColorStop(0, 'rgba(255,226,150,0.65)')
+    glowG.addColorStop(1, 'rgba(255,226,150,0)')
+    g.fillStyle = glowG
+    g.fillRect(0, 0, W, H)
+    const t = tex(c)
+    t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping
+    return t
+  })
+
+/** Pink lotus motif (centre at origin, ~size px tall). */
+function lotus(g, size, petal = '#f2a9bb', edge = '#d36f8c', leaf = '#6fa784') {
+  g.fillStyle = leaf
+  for (const s of [-1, 1]) {
+    g.beginPath()
+    g.ellipse(s * size * 0.42, size * 0.18, size * 0.32, size * 0.1, s * -0.35, 0, Math.PI * 2)
+    g.fill()
+  }
+  g.lineWidth = Math.max(1.5, size / 40)
+  for (const a of [-0.9, -0.45, 0.45, 0.9, 0]) {
+    g.save()
+    g.rotate(a)
+    g.fillStyle = petal
+    g.strokeStyle = edge
+    g.beginPath()
+    g.moveTo(0, size * 0.15)
+    g.quadraticCurveTo(size * 0.2, -size * 0.2, 0, -size * 0.48)
+    g.quadraticCurveTo(-size * 0.2, -size * 0.2, 0, size * 0.15)
+    g.fill()
+    g.stroke()
+    g.restore()
+  }
+}
+
+/* ---------------- Cradle stage floor: mint with pink lotus prints (1 tile = 4 ft) ---------------- */
+export const lotusFloorTexture = () =>
+  memo('lotusFloor', () => {
+    const S = 512
+    const [c, g] = canvas(S, S)
+    g.fillStyle = '#bcdccb'
+    g.fillRect(0, 0, S, S)
+    g.strokeStyle = 'rgba(255,255,255,0.45)'
+    g.lineWidth = 3
+    g.beginPath()
+    g.moveTo(S / 2, 0); g.lineTo(S, S / 2); g.lineTo(S / 2, S); g.lineTo(0, S / 2); g.closePath()
+    g.stroke()
+    for (const [x, y, k] of [[S / 2, S / 2, 1], [0, 0, 0.7], [S, 0, 0.7], [0, S, 0.7], [S, S, 0.7]]) {
+      g.save()
+      g.translate(x, y)
+      lotus(g, 150 * k)
+      g.restore()
+    }
+    return tex(c, { repeat: [1 / 4, 1 / 4] })
+  })
+
+/* ---------------- Printed border strip: mint band with a row of lotuses (1 tile = 8 ft, 4 motifs) ---------------- */
+export const lotusBorderTexture = () =>
+  memo('lotusBorder', () => {
+    const W = 1024, H = 192
+    const [c, g] = canvas(W, H)
+    g.fillStyle = '#a9d3bd'
+    g.fillRect(0, 0, W, H)
+    g.fillStyle = '#6fae8e'
+    g.fillRect(0, 0, W, 16)
+    g.fillRect(0, H - 16, W, 16)
+    g.fillStyle = '#f7efe3'
+    g.fillRect(0, 16, W, 5)
+    g.fillRect(0, H - 21, W, 5)
+    for (let i = 0; i < 4; i++) {
+      g.save()
+      g.translate(128 + i * 256, H * 0.58)
+      lotus(g, 120)
+      g.restore()
+      g.fillStyle = '#f7efe3'
+      g.beginPath()
+      g.arc(i * 256, H / 2, 9, 0, Math.PI * 2)
+      g.fill()
+    }
+    return tex(c, { repeat: [1 / 8, 1] })
+  })
+
+/* ---------------- View cutter: sage-mint damask sheer (1 tile = 3 ft) ---------------- */
+export const damaskTexture = () =>
+  memo('damask', () => {
+    const S = 512
+    const [c, g] = canvas(S, S)
+    g.fillStyle = '#a9c6a6'
+    g.fillRect(0, 0, S, S)
+    const medallion = (x, y, k) => {
+      g.save()
+      g.translate(x, y)
+      g.scale(k, k)
+      g.strokeStyle = 'rgba(240,248,228,0.85)'
+      g.fillStyle = 'rgba(232,243,220,0.55)'
       g.lineWidth = 5
-      g.beginPath()
-      g.ellipse(201, 173, 12, 22, -0.5, 0.3, Math.PI * 1.4)
-      g.stroke()
-      // S-curved neck framing the heart
-      g.strokeStyle = GOLD
-      g.lineWidth = 17
-      g.lineCap = 'round'
-      g.beginPath()
-      g.moveTo(211, 44)
-      g.bezierCurveTo(166, 54, 146, 112, 190, 150)
-      g.stroke()
-      // head, beak, eye and crest
-      disc(214, 34, 12, GOLD)
-      disc(217, 31, 2.6, NONE)
-      g.fillStyle = GOLD
-      g.beginPath()
-      g.moveTo(222, 28)
-      g.lineTo(236, 36)
-      g.lineTo(222, 42)
-      g.closePath()
-      g.fill()
-      g.strokeStyle = GOLD
-      g.lineWidth = 3.5
-      for (const [x, y] of [[197, 6], [206, 3], [216, 5]]) {
+      for (const s of [-1, 1]) {
+        g.save()
+        g.scale(s, 1)
         g.beginPath()
-        g.moveTo(210, 25)
-        g.lineTo(x, y)
+        g.moveTo(0, -120)
+        g.bezierCurveTo(60, -100, 90, -40, 40, 0)
+        g.bezierCurveTo(90, 40, 60, 100, 0, 120)
         g.stroke()
-        disc(x, y, 5, ACC)
+        g.beginPath()
+        g.moveTo(10, -60)
+        g.bezierCurveTo(70, -70, 70, -10, 30, -20)
+        g.stroke()
+        g.beginPath()
+        g.moveTo(10, 60)
+        g.bezierCurveTo(70, 70, 70, 10, 30, 20)
+        g.stroke()
+        g.beginPath()
+        g.ellipse(52, 0, 18, 34, 0, 0, Math.PI * 2)
+        g.fill()
+        g.restore()
       }
+      g.beginPath()
+      g.ellipse(0, 0, 16, 46, 0, 0, Math.PI * 2)
+      g.fill()
+      g.restore()
     }
-    half()
-    g.setTransform(-1, 0, 0, 1, W, 0)
-    half()
-    g.setTransform(1, 0, 0, 1, 0, 0)
-    // beaded base with scallops
-    g.fillStyle = GOLD
-    g.fillRect(0, 249, W, 11)
-    for (let x = 12; x < W; x += 24) disc(x, 250, 8, ACC)
-    const d = g.getImageData(0, 0, W, H).data
-    /** 0 = none, 1 = gold, 2 = accent */
-    return (u, v) => {
-      if (u < 0 || u >= 1 || v < 0 || v >= 1) return 0
-      const i = (Math.floor(v * H) * W + Math.floor(u * W)) * 4
-      const r = d[i], gr = d[i + 1]
-      if (Math.max(r, gr) < 110) return 0
-      return gr > r ? 2 : 1
+    medallion(S / 2, S / 2, 1)
+    for (const [x, y] of [[0, 0], [S, 0], [0, S], [S, S]]) medallion(x, y, 0.8)
+    // soft vertical sheen of the sheer
+    for (let x = 0; x < S; x += 4) {
+      g.fillStyle = `rgba(255,255,255,${0.05 + 0.05 * Math.sin(x / 17)})`
+      g.fillRect(x, 0, 2, S)
     }
+    return tex(c, { repeat: [1 / 3, 1 / 3] })
+  })
+
+/* ---------------- View cutter stage fascia: blue chevrons (1 tile = 3 ft) ---------------- */
+export const chevronTexture = () =>
+  memo('chevron', () => {
+    const W = 512, H = 128
+    const [c, g] = canvas(W, H)
+    g.fillStyle = '#e8f0ee'
+    g.fillRect(0, 0, W, H)
+    g.fillStyle = '#86bf98'
+    g.fillRect(0, 0, W, 14)
+    g.fillStyle = '#5d8fd0'
+    g.fillRect(0, H - 10, W, 10)
+    g.strokeStyle = '#3f6fb8'
+    g.lineWidth = 4
+    for (let i = 0; i < 8; i++) {
+      const x = i * 64 + 8
+      g.fillStyle = '#9fbfe8'
+      g.beginPath()
+      g.moveTo(x, 30); g.lineTo(x + 30, 30); g.lineTo(x + 50, 70); g.lineTo(x + 30, 110); g.lineTo(x, 110); g.lineTo(x + 20, 70); g.closePath()
+      g.fill()
+      g.stroke()
+    }
+    return tex(c, { repeat: [1 / 3, 1] })
+  })
+
+/* ---------------- Pearl-encrusted surface (bump + colour), for the sculpture ---------------- */
+export const pearlTexture = () =>
+  memo('pearl', () => {
+    const S = 256
+    const [c, g] = canvas(S, S)
+    g.fillStyle = '#8c8a86'
+    g.fillRect(0, 0, S, S)
+    const n = 16, d = S / n
+    for (let row = -1; row <= n; row++)
+      for (let k = -1; k <= n; k++) {
+        const x = k * d + (row % 2 ? d / 2 : 0), y = row * d * 0.87
+        const gr = g.createRadialGradient(x - d * 0.12, y - d * 0.12, 1, x, y, d * 0.5)
+        gr.addColorStop(0, '#ffffff')
+        gr.addColorStop(0.7, '#e9e6df')
+        gr.addColorStop(1, '#9c988f')
+        g.fillStyle = gr
+        g.beginPath()
+        g.arc(x, y, d * 0.48, 0, Math.PI * 2)
+        g.fill()
+      }
+    return tex(c, { repeat: [10, 10], srgb: false })
+  })
+
+/* ---------------- Cane (rattan) weave for chair backs ---------------- */
+export const caneTexture = () =>
+  memo('cane', () => {
+    const S = 256
+    const [c, g] = canvas(S, S)
+    g.fillStyle = '#e3c895'
+    g.fillRect(0, 0, S, S)
+    g.strokeStyle = '#b48a4f'
+    g.lineWidth = 3
+    const step = 32
+    for (const a of [0, Math.PI / 3, -Math.PI / 3, Math.PI / 2]) {
+      g.save()
+      g.translate(S / 2, S / 2)
+      g.rotate(a)
+      for (let k = -S; k <= S; k += step) {
+        g.beginPath()
+        g.moveTo(-S, k)
+        g.lineTo(S, k)
+        g.stroke()
+      }
+      g.restore()
+    }
+    g.fillStyle = 'rgba(70,45,20,0.55)'
+    for (let y = 0; y < S; y += step) for (let x = 0; x < S; x += step) {
+      g.beginPath()
+      g.arc(x + step / 2, y + step / 2, 5, 0, Math.PI * 2)
+      g.fill()
+    }
+    return tex(c, { repeat: [3, 3] })
   })

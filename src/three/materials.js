@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import {
-  boucleTexture, floorTexture, goldSlatsTexture, goldStringsTexture, hedgeTexture, marbleTexture, rugTexture, runnerTexture,
+  boucleTexture, caneTexture, chevronTexture, damaskTexture, floorTexture, goldSlatsTexture, goldStringsTexture, hedgeTexture,
+  lotusBorderTexture, lotusFloorTexture, marbleTexture, pearlTexture, pichwaiTexture, rugTexture, runnerTexture,
 } from './textures'
 
 const std = (o) => new THREE.MeshStandardMaterial(o)
@@ -88,6 +89,25 @@ export const M = {
   marble: std({ map: marbleTexture(), roughness: 0.22 }),
   strings: std({ map: goldStringsTexture(), emissiveMap: goldStringsTexture(), emissive: '#ffffff', emissiveIntensity: 0.35, metalness: 0.6, roughness: 0.35 }),
   slats: std({ map: goldSlatsTexture(), emissiveMap: goldSlatsTexture(), emissive: '#ffffff', emissiveIntensity: 0.25, metalness: 0.7, roughness: 0.3 }),
+  // ring dining table & fan-back chairs (client reference)
+  tableTop: std({ color: '#f6f3ec', roughness: 0.3 }),
+  leather: std({ color: '#f3eee4', roughness: 0.45 }),
+  // cradle stage (client reference): painted mint stage, jungle backdrop, green garland poles, cane chairs
+  mintPaint: std({ color: '#b5d6c3', roughness: 0.6 }),
+  lotusFloor: std({ map: lotusFloorTexture(), roughness: 0.45 }),
+  lotusBorder: std({ map: lotusBorderTexture(), roughness: 0.6 }),
+  pichwai: std({ map: pichwaiTexture(), roughness: 0.85 }),
+  poleGreen: std({ color: '#5f8c55', roughness: 0.55 }),
+  grass: std({ color: '#7f9a4c', roughness: 0.7, side: THREE.DoubleSide }),
+  caneWeave: std({ map: caneTexture(), roughness: 0.8, side: THREE.DoubleSide }),
+  caneFrame: std({ color: '#c08f55', roughness: 0.55 }),
+  // view cutter (client reference): sage damask sheers, chevron stage, pearl sculpture
+  damask: std({ map: damaskTexture(), roughness: 0.9, side: THREE.DoubleSide, transparent: true, opacity: 0.94 }),
+  chevron: std({ map: chevronTexture(), roughness: 0.6 }),
+  pearl: std({ color: '#f7f4ee', map: pearlTexture(), bumpMap: pearlTexture(), bumpScale: 2.5, roughness: 0.3, metalness: 0.05 }),
+  // caravan
+  caravan: std({ color: '#f4f2ee', roughness: 0.22, metalness: 0.15 }),
+  tyre: std({ color: '#1b1b1b', roughness: 0.85 }),
   hit: new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false }),
 }
 M.slatsCounter = M.slats.clone()

@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { coverChairGeo, sideTableGeo, sofaGeo } from '../three/assets'
+import { coverChairGeo, sofaGeo } from '../three/assets'
 import { CHAIR_ROWS, SOFA_ARC } from '../config/layout'
 import { Asset } from './common'
 
@@ -16,15 +16,6 @@ export function sofaItems() {
   for (const r of SOFA_ARC.radii) for (const side of [-1, 1]) for (let i = 0; i < SOFA_ARC.perSide; i++) items.push(arcSpot(r, sofaOffset(i), side))
   return items
 }
-/** Gold side tables in the gaps between neighbouring sofas. */
-export function sofaTableItems() {
-  const items = []
-  for (const r of SOFA_ARC.radii) for (const side of [-1, 1]) for (let i = 0; i < SOFA_ARC.perSide - 1; i++) {
-    const it = arcSpot(r + 0.3, sofaOffset(i + 0.5), side)
-    items.push({ p: it.p })
-  }
-  return items
-}
 /** Three straight rows of sash chairs either side of the aisle. */
 export function chairItems() {
   const items = []
@@ -32,18 +23,12 @@ export function chairItems() {
   return items
 }
 
-export function seatingFlora(F) {
-  for (const it of sofaTableItems()) F.dome([it.p[0], 2.22, it.p[2]], [0.62, 0.55, 0.62], 34, { size: [0.22, 0.32], leaves: 0.4 })
-}
-
 export function Seating() {
   const sofas = useMemo(sofaItems, [])
-  const tables = useMemo(sofaTableItems, [])
   const chairs = useMemo(chairItems, [])
   return (
     <group name="guest-seating">
       <Asset geo={sofaGeo()} items={sofas} />
-      <Asset geo={sideTableGeo()} items={tables} />
       <Asset geo={coverChairGeo()} items={chairs} />
     </group>
   )

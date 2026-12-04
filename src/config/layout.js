@@ -60,17 +60,17 @@ export const CRADLE = { ...CRADLE_AT, width: 24, depth: 20, height: 2.25, rotY: 
 export const SOFA_ARC = { cz: -46, radii: [36, 45, 54], perSide: 3, aisle: 5, pitch: 11.1 }
 export const CHAIR_ROWS = { z: [18, 22.5, 27], x: [9.5, 12.5, 15.5, 18.5, 21.5] } // per side (mirrored)
 
-// two activity cabanas beside the stage on the south (right) side, with the tree highlight between them
+// two activity cabanas side by side on the south (right) side; the tree highlight stands between them and the stage
 export const CABANAS = [
-  { id: 'mehndi', x: 57, z: -44, title: 'Kundan Mehndi', sub: 'henna art with kundan stones' },
-  { id: 'thali', x: 57, z: -4, title: 'Design Your Thali Covers', sub: 'decorate & take home' },
+  { id: 'mehndi', x: 57, z: -24, title: 'Kundan Mehndi', sub: 'henna art with kundan stones' },
+  { id: 'thali', x: 57, z: -8, title: 'Design Your Thali Covers', sub: 'decorate & take home' },
 ]
 export const CABANA = { width: 13, depth: 12, rotY: -Math.PI / 2 } // faces -X (into venue)
 // DJ beside the stage (north / left side), angled toward the guests
 export const DJ = { x: -54, z: -47, width: 12, depth: 7, rotY: 0.35 }
-// lit "tree highlights" (client sketch): one between the activity cabanas, one further along the south side
+// lit "tree highlights" (client sketch): one beside the stage ahead of the activity cabanas, one further along the south side
 export const FEATURE_TREES = [
-  { x: 57, z: -24 },
+  { x: 57, z: -43 },
   { x: 57, z: 58 },
 ]
 
@@ -89,6 +89,9 @@ export const PATHWAY = { x: 60, z0: 110, z1: 198, width: 7, lanterns: [128, 186]
 
 // set back from the runner so it screens the dining area without blocking the entrance way (client mark-up)
 export const VIEW_CUTTER = { x: -4, z: 123.5, width: 42, height: 16 }
+
+// vanity caravan parked on the paving behind the main stage, door side facing the stage
+export const CARAVAN = { x: 0, z: -73, length: 36, width: 8.5, height: 12, rotY: 0 }
 
 // Round tables (6 ft, 8 seats): 3 per side behind the chairs + 4 in the dining area
 export const DINING = [
@@ -132,12 +135,13 @@ export const SECTIONS = [
     name: 'Cradle Stage',
     short: 'Cradle',
     center: [-46, 20], size: [30, 30], height: 16,
-    desc: 'An elevated cradle (jhoola) stage on the north lawn, level with the chair block and turned to face the main stage. A gilded swing seat hangs beneath a floral canopy with tied-back ivory drapes, a crystal chandelier and a curtain of warm string lights.',
+    desc: 'A raised stage on the north lawn, level with the chair block and turned to face the main stage (client reference design). A mint stage printed with pink lotuses, a hand-painted Pichwai-style jungle backdrop, and two green poles crowned with hoops of hanging jasmine, greenery and amaranth strings, with a rail of strings between them. Four cane chairs sit in front of the backdrop with gold vases of tall grass either side and flower beds along its foot.',
     dims: [
       { k: 'Platform width', v: '24 ft', ok: true },
       { k: 'Platform depth', v: '20 ft', ok: true },
       { k: 'Platform height', v: '≈ 2.25 ft', ok: false },
-      { k: 'Canopy height', v: '≈ 13 ft above platform', ok: false },
+      { k: 'Backdrop', v: '≈ 23 × 12.5 ft above platform', ok: false },
+      { k: 'Garland poles', v: '≈ 15.5 ft above platform', ok: false },
     ],
     view: { target: [-48, 6, 22], az: CRADLE.rotY - 0.45, polar: 1.15, radius: 17 },
   },
@@ -146,7 +150,7 @@ export const SECTIONS = [
     name: 'Guest Seating',
     short: 'Seating',
     center: [0, 22], size: [74, 80], height: 4,
-    desc: 'Eighteen curved cream bouclé sofas on three arcs around the stage (with gold side tables), then three straight rows of sash-dressed chairs on each side and three round tables per side behind them, all facing the main stage with a wide central aisle.',
+    desc: 'Eighteen curved cream bouclé sofas on three arcs around the stage, then three straight rows of sash-dressed chairs on each side and three round tables per side behind them, all facing the main stage with a wide central aisle.',
     dims: [
       { k: 'Curved sofas', v: '3 arcs × 6 = 18', ok: true },
       { k: 'Chairs', v: '3 rows × 5 per side = 30', ok: true },
@@ -161,15 +165,15 @@ export const SECTIONS = [
     id: 'cabanas',
     name: 'Activities: Kundan Mehndi & Thali Covers',
     short: 'Activities',
-    center: [57, -24], size: [14, 56], height: 13,
-    desc: 'Two activity cabanas beside the main stage on the south side, with the lit tree highlight between them. Kundan Mehndi: a mehndi artist\'s corner with a guest sofa, artist stools and trays of henna cones and kundan stones. Design Your Thali Covers: a craft table set with thalis, colourful covers and trays of trims for guests to decorate their own. Both have gilded posts, floral crowns, sheer champagne drapes, chandeliers, name boards and lanterns.',
+    center: [57, -26], size: [14, 50], height: 13,
+    desc: 'Two activity cabanas side by side on the south side, with the lit tree highlight between them and the main stage. Kundan Mehndi: a mehndi artist\'s corner with a guest sofa, artist stools and trays of henna cones and kundan stones. Design Your Thali Covers: a craft table set with thalis, colourful covers and trays of trims for guests to decorate their own. Both have gilded posts, floral crowns, sheer champagne drapes, chandeliers, name boards and lanterns.',
     dims: [
       { k: 'Activities', v: 'Kundan Mehndi · Thali Covers', ok: true },
-      { k: 'Tree highlight', v: 'Between the two', ok: true },
+      { k: 'Tree highlight', v: 'Between the stage and the cabanas', ok: true },
       { k: 'Footprint (each)', v: '≈ 13 × 12 ft', ok: false },
       { k: 'Height', v: '≈ 12 ft to floral crown', ok: false },
     ],
-    view: { target: [55, 5, -24], az: -1.2, polar: 1.12, radius: 32, azPortrait: -1.45, radiusPortrait: 40 },
+    view: { target: [55, 5, -26], az: -1.2, polar: 1.12, radius: 32, azPortrait: -1.45, radiusPortrait: 40 },
   },
   {
     id: 'dj',
@@ -182,6 +186,18 @@ export const SECTIONS = [
       { k: 'Truss height', v: '≈ 11 ft', ok: false },
     ],
     view: { target: [-53, 5, -46], az: 0.2, polar: 1.2, radius: 14 },
+  },
+  {
+    id: 'caravan',
+    name: 'Vanity Caravan',
+    short: 'Caravan',
+    center: [0, -73], size: [40, 15], height: 13,
+    desc: 'A luxury vanity caravan parked on the paving directly behind the main stage, outside the east hedge, with its door, awning and steps facing the stage. A short carpet with potted palms and lanterns leads from the steps to the hedge.',
+    dims: [
+      { k: 'Caravan', v: '≈ 36 × 8.5 ft, 12 ft high', ok: false },
+      { k: 'Position', v: 'Behind the main stage', ok: true },
+    ],
+    view: { target: [-3, 4, -70], az: 1.2, polar: 0.95, radius: 30 },
   },
   {
     id: 'entrance',
@@ -211,13 +227,14 @@ export const SECTIONS = [
   },
   {
     id: 'viewcutter',
-    name: 'Peacock View Cutter',
+    name: 'Krishna Flute View Cutter',
     short: 'View Cutter',
     center: [-4, 123.5], size: [44, 3], height: 17,
-    desc: 'A string-curtain view cutter separating the ceremony from dining: thousands of gold beads on hanging strings form twin peacocks facing each other, their necks framing a heart and their tails flowing to a beaded base, flanked by jaali-lattice bead panels. Set back from the runner so the entrance way stays open. Crowned with marigold and magenta torans, white floral pillars and hanging lanterns.',
+    desc: 'A view cutter separating the ceremony from dining (client reference design). Sage damask sheers hang in two layers, and strings of pearls in front pick out two peacock feathers with green, gold, teal and navy eyes. In the centre, a pearl-encrusted sculpture of two hands, wrists stacked with bangles, holds a bansuri with a hanging tassel. It rises from a meadow of hydrangeas, roses, delphiniums and greenery on a low stage with a blue chevron front. Set back from the runner so the entrance way stays open.',
     dims: [
       { k: 'Width', v: '≈ 42 ft', ok: false },
       { k: 'Height', v: '≈ 16 ft', ok: false },
+      { k: 'Flute sculpture', v: '≈ 16 ft long', ok: false },
     ],
     view: { target: [-4, 7.5, 123.5], az: Math.PI - 0.12, polar: 1.4, radius: 23, azPortrait: Math.PI, radiusPortrait: 25 },
   },
@@ -226,12 +243,12 @@ export const SECTIONS = [
     name: 'Dining Area',
     short: 'Dining',
     center: [-8, 151], size: [100, 70], height: 6,
-    desc: 'Inside the U of food counters: four round dining tables in ivory linen with gold chargers, glassware and raised floral centrepieces, a square plate station in the middle stacked with plates, and ten gold standing cocktail tables lining the counters.',
+    desc: 'Inside the U of food counters: four ring dining tables (client reference design: white ring tops with gold rims and baluster legs, flowers rising from the open centre, gold fan-back chairs with white leather seats), a square plate station in the middle stacked with plates, and ten gold standing cocktail tables lining the counters.',
     dims: [
       { k: 'Round tables', v: '4', ok: true },
       { k: 'Plate station', v: '1 (square, ≈ 6 × 6 ft)', ok: true },
       { k: 'Standing tables', v: '10 · 2 × 3.5 ft', ok: true },
-      { k: 'Round table', v: '≈ 6 ft (8 seats)', ok: false },
+      { k: 'Ring table', v: '≈ 9 ft (12 seats)', ok: false },
     ],
     view: { target: [-8, 2, 152], az: 0.15, polar: 0.95, radius: 46 },
   },
