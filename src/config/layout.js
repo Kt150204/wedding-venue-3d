@@ -50,24 +50,27 @@ export const VENUE_D = VENUE.zMax - VENUE.zMin
 export const KITCHEN = { x: 0, zWall: 199.3, depth: 20, length: 60, wallLength: 80, wallHeight: 15, shedHeight: 12 }
 
 export const STAGE = { z: -52, width: 60, depth: 12, height: 3, sideDepth: 7, arcChord: 44 }
-// cradle sits level with the chair block on the north side (client sketch, rev. 2)
-export const CRADLE = { x: -50, z: 18, width: 24, depth: 20, height: 2.25, rotY: Math.PI / 2 } // faces +X (toward guests)
+// cradle sits level with the chair block on the north side (client sketch, rev. 2), turned to face the main stage
+const CRADLE_AT = { x: -48, z: 22 }
+export const CRADLE = { ...CRADLE_AT, width: 24, depth: 20, height: 2.25, rotY: Math.atan2(0 - CRADLE_AT.x, -46 - CRADLE_AT.z) }
 
 /* Guest seating (client sketch, rev. 2): 18 curved sofas on three arcs around the stage,
    then three straight rows of 5 chairs per side, then 3 round tables per side. */
-export const SOFA_ARC = { cz: -58, radii: [36, 45, 54], perSide: 3, aisle: 5, pitch: 11.1 }
-export const CHAIR_ROWS = { z: [6, 10.5, 15], x: [9.5, 12.5, 15.5, 18.5, 21.5] } // per side (mirrored)
+// set back from the stage (client feedback): ≈ 25 ft from the bottom step to the first sofas
+export const SOFA_ARC = { cz: -46, radii: [36, 45, 54], perSide: 3, aisle: 5, pitch: 11.1 }
+export const CHAIR_ROWS = { z: [18, 22.5, 27], x: [9.5, 12.5, 15.5, 18.5, 21.5] } // per side (mirrored)
 
+// two activity cabanas beside the stage on the south (right) side, with the tree highlight between them
 export const CABANAS = [
-  { id: 'cabanaA', x: 56, z: 2 },
-  { id: 'cabanaB', x: 56, z: 34 },
+  { id: 'mehndi', x: 57, z: -44, title: 'Kundan Mehndi', sub: 'henna art with kundan stones' },
+  { id: 'thali', x: 57, z: -4, title: 'Design Your Thali Covers', sub: 'decorate & take home' },
 ]
 export const CABANA = { width: 13, depth: 12, rotY: -Math.PI / 2 } // faces -X (into venue)
-// DJ beside the stage (south / right side), angled toward the guests
-export const DJ = { x: 54, z: -47, width: 12, depth: 7, rotY: -0.35 }
-// lit "tree highlights" (client sketch): either side of the activity cabanas, south side
+// DJ beside the stage (north / left side), angled toward the guests
+export const DJ = { x: -54, z: -47, width: 12, depth: 7, rotY: 0.35 }
+// lit "tree highlights" (client sketch): one between the activity cabanas, one further along the south side
 export const FEATURE_TREES = [
-  { x: 57, z: -17 },
+  { x: 57, z: -24 },
   { x: 57, z: 58 },
 ]
 
@@ -89,8 +92,8 @@ export const VIEW_CUTTER = { x: -4, z: 123.5, width: 42, height: 16 }
 
 // Round tables (6 ft, 8 seats): 3 per side behind the chairs + 4 in the dining area
 export const DINING = [
-  { x: -17, z: 38 }, { x: -35, z: 38 }, { x: -26, z: 52 },
-  { x: 17, z: 38 }, { x: 35, z: 38 }, { x: 26, z: 52 },
+  { x: -17, z: 50 }, { x: -35, z: 50 }, { x: -26, z: 64 },
+  { x: 17, z: 50 }, { x: 35, z: 50 }, { x: 26, z: 64 },
   { x: -41, z: 128 }, { x: -25, z: 146 }, { x: 27, z: 128 }, { x: 11, z: 146 },
 ]
 export const SQUARE_TABLES = [{ x: -7, z: 130 }] // plate station (no seating)
@@ -112,11 +115,12 @@ export const SECTIONS = [
     id: 'stage',
     name: 'Main Curve Stage',
     short: 'Main Stage',
-    center: [0, -46.5], size: [88, 16], height: 22,
-    desc: 'A 60-ft curved ceremony stage with a radiating staircase. The backdrop centres on a Krishna-inspired golden flute with twin peacock feathers over shimmering gold strings, flanked by two LED screens, gold slat panels, candle pillars and curved colonnade wings. Floral garlands and warm LED edge lighting trim every step.',
+    center: [0, -46.5], size: [93, 16], height: 22,
+    desc: 'A 60-ft curved ceremony stage with a radiating staircase. The backdrop centres on a Krishna-inspired golden flute with twin peacock feathers over shimmering gold strings, flanked by two LED screens, gold slat panels and candle pillars. The stage floor continues out under the curved colonnade wings on either side, so the colonnades stand on the stage. Floral garlands and warm LED edge lighting trim every step.',
     dims: [
       { k: 'Stage width', v: '60 ft', ok: true },
       { k: 'Stage depth (centre)', v: '12 ft', ok: true },
+      { k: 'With colonnade wings', v: '≈ 92 ft wide', ok: false },
       { k: 'Platform height', v: '≈ 3 ft (4 risers of 9")', ok: false },
       { k: 'Backdrop height', v: '≈ 18 ft above stage', ok: false },
       { k: 'LED screens', v: '≈ 14 × 8 ft each', ok: false },
@@ -127,21 +131,21 @@ export const SECTIONS = [
     id: 'cradle',
     name: 'Cradle Stage',
     short: 'Cradle',
-    center: [-49, 18], size: [23, 27], height: 16,
-    desc: 'An elevated cradle (jhoola) stage on the north lawn, level with the chair block. A gilded swing seat hangs beneath a floral canopy with tied-back ivory drapes, a crystal chandelier and a curtain of warm string lights.',
+    center: [-46, 20], size: [30, 30], height: 16,
+    desc: 'An elevated cradle (jhoola) stage on the north lawn, level with the chair block and turned to face the main stage. A gilded swing seat hangs beneath a floral canopy with tied-back ivory drapes, a crystal chandelier and a curtain of warm string lights.',
     dims: [
       { k: 'Platform width', v: '24 ft', ok: true },
       { k: 'Platform depth', v: '20 ft', ok: true },
       { k: 'Platform height', v: '≈ 2.25 ft', ok: false },
       { k: 'Canopy height', v: '≈ 13 ft above platform', ok: false },
     ],
-    view: { target: [-50, 6, 18], az: 1.05, polar: 1.15, radius: 16 },
+    view: { target: [-48, 6, 22], az: CRADLE.rotY - 0.45, polar: 1.15, radius: 17 },
   },
   {
     id: 'seating',
     name: 'Guest Seating',
     short: 'Seating',
-    center: [0, 10], size: [74, 80], height: 4,
+    center: [0, 22], size: [74, 80], height: 4,
     desc: 'Eighteen curved cream bouclé sofas on three arcs around the stage (with gold side tables), then three straight rows of sash-dressed chairs on each side and three round tables per side behind them, all facing the main stage with a wide central aisle.',
     dims: [
       { k: 'Curved sofas', v: '3 arcs × 6 = 18', ok: true },
@@ -149,34 +153,35 @@ export const SECTIONS = [
       { k: 'Round tables', v: '3 per side = 6', ok: true },
       { k: 'Sofa', v: 'Curved bouclé, ≈ 8.5 × 3.4 ft', ok: false },
       { k: 'Centre aisle', v: '≈ 10 ft', ok: false },
+      { k: 'Stage to first sofas', v: '≈ 25 ft', ok: false },
     ],
-    view: { target: [0, 2, 4], az: 0.7, polar: 0.85, radius: 34 },
+    view: { target: [0, 2, 16], az: 0.7, polar: 0.85, radius: 36 },
   },
   {
     id: 'cabanas',
-    name: 'Activity Cabanas',
-    short: 'Cabanas',
-    center: [56, 17], size: [14, 62], height: 13,
-    desc: 'Two activity cabanas along the south edge with gilded posts, floral crowns, sheer champagne drapes, chandeliers, plush sofas and glowing lanterns, with a lit feature tree ("tree highlight") at either end.',
+    name: 'Activities: Kundan Mehndi & Thali Covers',
+    short: 'Activities',
+    center: [57, -24], size: [14, 56], height: 13,
+    desc: 'Two activity cabanas beside the main stage on the south side, with the lit tree highlight between them. Kundan Mehndi: a mehndi artist\'s corner with a guest sofa, artist stools and trays of henna cones and kundan stones. Design Your Thali Covers: a craft table set with thalis, colourful covers and trays of trims for guests to decorate their own. Both have gilded posts, floral crowns, sheer champagne drapes, chandeliers, name boards and lanterns.',
     dims: [
-      { k: 'Cabanas', v: '2', ok: true },
-      { k: 'Tree highlights', v: '2', ok: true },
+      { k: 'Activities', v: 'Kundan Mehndi · Thali Covers', ok: true },
+      { k: 'Tree highlight', v: 'Between the two', ok: true },
       { k: 'Footprint (each)', v: '≈ 13 × 12 ft', ok: false },
       { k: 'Height', v: '≈ 12 ft to floral crown', ok: false },
     ],
-    view: { target: [54, 6, 16], az: -1.15, polar: 1.12, radius: 34 },
+    view: { target: [55, 5, -24], az: -1.2, polar: 1.12, radius: 32, azPortrait: -1.45, radiusPortrait: 40 },
   },
   {
     id: 'dj',
     name: 'DJ Console',
     short: 'DJ',
-    center: [54, -47], size: [13, 9], height: 12,
-    desc: 'DJ console beside the main stage (south side), angled toward the guests, with a silver box truss, moving-head lights and speaker stacks.',
+    center: [-54, -47], size: [13, 9], height: 12,
+    desc: 'DJ console beside the main stage (north / left side), angled toward the guests, with a silver box truss, moving-head lights and speaker stacks.',
     dims: [
       { k: 'Footprint', v: '≈ 12 × 7 ft', ok: false },
       { k: 'Truss height', v: '≈ 11 ft', ok: false },
     ],
-    view: { target: [53, 5, -46], az: -0.2, polar: 1.2, radius: 14 },
+    view: { target: [-53, 5, -46], az: 0.2, polar: 1.2, radius: 14 },
   },
   {
     id: 'entrance',
@@ -271,5 +276,5 @@ export const VIEWS = {
   intro: { target: [0, 2, 80], az: 0.95, polar: 0.98, radius: 140, azPortrait: 0.45, radiusPortrait: 88 },
 }
 /** Ground-level walkthrough start: standing behind the chairs looking at the stage. */
-export const WALK_START = { pos: [0, 5.5, 26], look: [0, 6, -46] }
+export const WALK_START = { pos: [0, 5.5, 37], look: [0, 6, -46] }
 export const EYE = 5.5

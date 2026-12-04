@@ -515,6 +515,111 @@ export const signTexture = (text, sub = '') =>
     return t
   })
 
+/* ---------------- Wide name board (activity cabanas) ---------------- */
+export const bannerTexture = (text, sub = '') =>
+  memo('banner' + text + sub, () => {
+    const W = 1024, H = 272
+    const [c, g] = canvas(W, H)
+    const bg = g.createLinearGradient(0, 0, 0, H)
+    bg.addColorStop(0, '#fbf4e6')
+    bg.addColorStop(1, '#f1e4c8')
+    g.fillStyle = bg
+    g.fillRect(0, 0, W, H)
+    g.strokeStyle = '#c59b45'
+    g.lineWidth = 14
+    g.strokeRect(10, 10, W - 20, H - 20)
+    g.lineWidth = 2.5
+    g.strokeRect(30, 30, W - 60, H - 60)
+    g.fillStyle = '#7d5a14'
+    g.textAlign = 'center'
+    g.textBaseline = 'alphabetic'
+    let fs = 112
+    do {
+      g.font = `italic 600 ${fs}px "Cormorant Garamond", Georgia, serif`
+      fs -= 4
+    } while (g.measureText(text).width > W - 170 && fs > 40)
+    g.fillText(text, W / 2, sub ? 150 : 170)
+    if (sub) {
+      g.font = '500 30px "Jost", Arial, sans-serif'
+      g.fillStyle = '#9b7a33'
+      g.fillText(sub.toUpperCase().split('').join(' '), W / 2, 215)
+    }
+    // floral sprays at both ends
+    for (const x of [74, W - 74]) {
+      for (let i = 0; i < 9; i++) {
+        const a = (i / 9) * Math.PI * 2
+        g.fillStyle = ['#e98aa5', '#f6c445', '#d94f7a'][i % 3]
+        g.beginPath(); g.arc(x + Math.cos(a) * 20, H / 2 + Math.sin(a) * 30, 11, 0, Math.PI * 2); g.fill()
+      }
+      g.fillStyle = '#c59b45'
+      g.beginPath(); g.arc(x, H / 2, 10, 0, Math.PI * 2); g.fill()
+    }
+    const t = tex(c)
+    t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping
+    return t
+  })
+
+/* ---------------- Mehndi design board (henna mandala on cream) ---------------- */
+export const mehndiTexture = () =>
+  memo('mehndi', () => {
+    const W = 512, H = 640
+    const [c, g] = canvas(W, H)
+    g.fillStyle = '#f6ecd8'
+    g.fillRect(0, 0, W, H)
+    g.strokeStyle = '#c59b45'
+    g.lineWidth = 12
+    g.strokeRect(14, 14, W - 28, H - 28)
+    const ink = '#6b3a17'
+    g.strokeStyle = ink
+    g.fillStyle = ink
+    const cx = W / 2, cy = 270
+    g.lineWidth = 4
+    for (const r of [30, 62, 120, 182]) { g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke() }
+    g.beginPath(); g.arc(cx, cy, 14, 0, Math.PI * 2); g.fill()
+    // petal rings
+    const petals = (r0, r1, n, w) => {
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2
+        const ca = Math.cos(a), sa = Math.sin(a), px = -sa, py = ca
+        g.beginPath()
+        g.moveTo(cx + ca * r0, cy + sa * r0)
+        g.quadraticCurveTo(cx + ca * (r0 + r1) / 2 + px * w, cy + sa * (r0 + r1) / 2 + py * w, cx + ca * r1, cy + sa * r1)
+        g.quadraticCurveTo(cx + ca * (r0 + r1) / 2 - px * w, cy + sa * (r0 + r1) / 2 - py * w, cx + ca * r0, cy + sa * r0)
+        g.stroke()
+      }
+    }
+    g.lineWidth = 3
+    petals(30, 62, 10, 12)
+    petals(62, 120, 16, 16)
+    petals(120, 182, 24, 14)
+    // dots and scallops
+    for (let i = 0; i < 48; i++) {
+      const a = (i / 48) * Math.PI * 2
+      g.beginPath(); g.arc(cx + Math.cos(a) * 198, cy + Math.sin(a) * 198, 5, 0, Math.PI * 2); g.fill()
+    }
+    for (let i = 0; i < 24; i++) {
+      const a = (i / 24) * Math.PI * 2
+      g.beginPath(); g.arc(cx + Math.cos(a) * 182, cy + Math.sin(a) * 182, 24, a - 1.2, a + 1.2); g.stroke()
+    }
+    // kundan stones
+    const gems = ['#c2185b', '#1f8a5a', '#e0a21a', '#2a52be']
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2 + 0.2
+      g.fillStyle = gems[i % 4]
+      g.beginPath(); g.arc(cx + Math.cos(a) * 91, cy + Math.sin(a) * 91, 8, 0, Math.PI * 2); g.fill()
+      g.strokeStyle = '#d8b25c'; g.lineWidth = 3; g.stroke()
+    }
+    g.fillStyle = ink
+    g.textAlign = 'center'
+    g.font = 'italic 600 54px "Cormorant Garamond", Georgia, serif'
+    g.fillText('Kundan Mehndi', W / 2, 540)
+    g.font = '500 20px "Jost", Arial, sans-serif'
+    g.fillText('D E S I G N S', W / 2, 580)
+    const t = tex(c)
+    t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping
+    return t
+  })
+
 /** Soft round sprite for glows. */
 export const glowSprite = () =>
   memo('glow', () => {

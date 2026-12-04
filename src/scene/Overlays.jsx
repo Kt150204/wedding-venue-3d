@@ -28,14 +28,18 @@ export function Labels() {
   const select = useStore((s) => s.select)
   if (!labels) return null
   const sz = STAGE.z
-  const cx = CRADLE.x, cz = CRADLE.z
+  // cradle dimension lines in its own (rotated) frame: local +Z = front, +X = the side without steps
+  const cc = Math.cos(CRADLE.rotY), cs = Math.sin(CRADLE.rotY)
+  const cl = (lx, y, lz) => [CRADLE.x + lx * cc + lz * cs, y, CRADLE.z - lx * cs + lz * cc]
+  const crTick = [cs, 0, cc]
+  const crTickX = [cc, 0, -cs]
   return (
     <group name="labels" userData={{ noExport: true }}>
       {/* verified */}
       <Dim a={[-30, 3.3, sz + 14.5]} b={[30, 3.3, sz + 14.5]} label="60 ft" ok />
       <Dim a={[33, 3.3, sz]} b={[33, 3.3, sz + 12]} label="12 ft" ok tick={[1, 0, 0]} />
-      <Dim a={[cx + 10 + 4.6, 2.5, cz - 12]} b={[cx + 10 + 4.6, 2.5, cz + 12]} label="24 ft" ok tick={[1, 0, 0]} />
-      <Dim a={[cx - 10, 2.5, cz - 13.5]} b={[cx + 10, 2.5, cz - 13.5]} label="20 ft" ok />
+      <Dim a={cl(-12, 2.5, 14.6)} b={cl(12, 2.5, 14.6)} label="24 ft" ok tick={crTick} />
+      <Dim a={cl(13.5, 2.5, -10)} b={cl(13.5, 2.5, 10)} label="20 ft" ok tick={crTickX} />
       {/* party lawn — master plan */}
       <Dim a={[LAWN.xN - 4, 0.6, LAWN.zE]} b={[LAWN.xN - 4, 0.6, LAWN.zWN]} label="303 ft · north edge" ok tick={[1, 0, 0]} />
       <Dim a={[LAWN.xS + 4, 0.6, LAWN.zE]} b={[LAWN.xS + 4, 0.6, LAWN.zWS]} label="278 ft 5 in · south edge" ok tick={[1, 0, 0]} />

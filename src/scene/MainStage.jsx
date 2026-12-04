@@ -134,8 +134,50 @@ function wingPath(s) {
   const c = new THREE.QuadraticBezierCurve3(new THREE.Vector3(s * 31.6, 0, 0.9), new THREE.Vector3(s * 40.5, 0, 0.6), new THREE.Vector3(s * 44, 0, 8))
   return c
 }
+/* Stage floor under each colonnade wing (client feedback): the main platform continues out to the
+   wing so the colonnade stands on the stage. Outline (local x, z): from the platform's side edge,
+   round the outside of the wing curve with a margin, then a straight front edge back to the
+   platform's front corner (30, 7). */
+const WING_MARGIN = 1.3
+export function wingFloorOutline(s) {
+  const c = wingPath(s)
+  const pts = [new THREE.Vector2(s * 30, -0.4)]
+  const n = 24
+  for (let i = 0; i <= n; i++) {
+    const t = i / n
+    const p = c.getPointAt(t), d = c.getTangentAt(t)
+    // outward normal (away from the stage centre / guests)
+    const nx = d.z * s, nz = -d.x * s
+    pts.push(new THREE.Vector2(p.x + nx * WING_MARGIN, p.z + nz * WING_MARGIN))
+  }
+  const end = c.getPointAt(1), d = c.getTangentAt(1)
+  const nx = d.z * s, nz = -d.x * s
+  pts.push(new THREE.Vector2(end.x + nx * WING_MARGIN + d.x * 1.6, end.z + nz * WING_MARGIN + d.z * 1.6))
+  pts.push(new THREE.Vector2(end.x - nx * 1.7 + d.x * 1.6, end.z - nz * 1.7 + d.z * 1.6))
+  pts.push(new THREE.Vector2(s * 30, 7))
+  return pts // (x, z)
+}
+function buildWingFloors() {
+  const floors = [], leds = [], trims = []
+  for (const s of [-1, 1]) {
+    const o = wingFloorOutline(s)
+    const shape = new THREE.Shape(o.map((v) => new THREE.Vector2(v.x, -v.y)))
+    floors.push(extrudeUp(shape, H))
+    // LED + gold nosing along the exposed edges (everything except the seam with the platform)
+    const curve = o.slice(1, o.length - 3)
+    const runs = [curve, ...[0, 1, 2].map((k) => [o[o.length - 4 + k], o[o.length - 3 + k]])]
+    for (const run of runs) {
+      const seg = run.length > 2 ? 100 : 2
+      trims.push(tubeAlong(run.map((v) => new THREE.Vector3(v.x, H, v.y)), 0.07, seg, 6))
+      leds.push(tubeAlong(run.map((v) => new THREE.Vector3(v.x, H - 0.14, v.y)), 0.06, seg, 5))
+    }
+  }
+  return { floors, leds: merge(leds), trims: merge(trims) } // floors kept apart: merging drops the cap/side material groups
+}
+
 function buildWings() {
   const plinth = [], cornice = [], bars = [], columnsAt = [], candles = []
+  const PL = 0.45 // low curved plinth on the stage floor
   for (const s of [-1, 1]) {
     const c = wingPath(s)
     const n = 18
@@ -144,14 +186,14 @@ function buildWings() {
       const mid = a.clone().add(b).multiplyScalar(0.5)
       const len = a.distanceTo(b) + 0.06
       const ang = Math.atan2(b.z - a.z, b.x - a.x)
-      plinth.push(xf(box(len, H, 1.9), { p: [mid.x, H / 2, mid.z], r: [0, -ang, 0] }))
+      plinth.push(xf(box(len, PL, 1.9), { p: [mid.x, H + PL / 2, mid.z], r: [0, -ang, 0] }))
       cornice.push(xf(box(len, 0.55, 1.4), { p: [mid.x, H + 9.4, mid.z], r: [0, -ang, 0] }))
       cornice.push(xf(box(len, 0.25, 1.7), { p: [mid.x, H + 9.75, mid.z], r: [0, -ang, 0] }))
     }
     const nb = 34
     for (let i = 1; i < nb; i++) {
       const p = c.getPointAt(i / nb)
-      bars.push(xf(cyl(0.07, 0.07, 9.1, 6), { p: [p.x, H + 4.6, p.z] }))
+      bars.push(xf(cyl(0.07, 0.07, 8.7, 6), { p: [p.x, H + 4.8, p.z] }))
     }
     for (const t of [0, 1]) {
       const p = c.getPointAt(t)
@@ -168,12 +210,17 @@ export function stageFlora(F) {
     F.band([-29.5, H, 2.3], [29.5, H, 2.3], 4.2, 1.5, { size: [0.36, 0.52], height: 0.6 })
     // bouquets
     for (const sx of [-1, 1]) {
-      F.dome([sx * 30.6, 0, 8.4], [2.6, 2.6, 2.4], 230, { size: [0.42, 0.62] })
+      F.dome([sx * 32.8, 0, 10.2], [2.4, 2.4, 2.2], 210, { size: [0.42, 0.62] })
       F.dome([sx * 23.2, STEP_H(1), 9.6], [1.7, 1.6, 1.7], 120, { size: [0.36, 0.52] })
       F.dome([sx * 13.6, H, 3.0], [1.5, 1.3, 1.2], 80)
       F.dome([sx * 29.3, H, 3.1], [1.5, 1.2, 1.3], 70)
-      F.dome([sx * 44.6, 0, 9.4], [2.6, 2.4, 2.6], 210, { size: [0.42, 0.62] })
-      F.dome([sx * 31.4, 0, 2.6], [1.8, 1.8, 1.6], 110)
+      F.dome([sx * 47.2, 0, 11.6], [2.4, 2.4, 2.4], 200, { size: [0.42, 0.62] })
+      F.dome([sx * 42.4, H, 8.9], [1.3, 1.4, 1.2], 70)
+      F.dome([sx * 32.4, H, 2.9], [1.5, 1.5, 1.3], 80)
+      // floral skirt along the front edge of the wing floor
+      const o = wingFloorOutline(sx)
+      const a = o[o.length - 2], b = o[o.length - 1]
+      F.band([b.x + sx * 1.2, 0, b.y + 0.55], [a.x - sx * 0.6, 0, a.y + 0.55], 3.2, 1.0, { size: [0.34, 0.5], height: 0.7 })
       const c = wingPath(sx)
       const pts = []
       for (let i = 0; i <= 12; i++) {
@@ -191,6 +238,7 @@ export function MainStage() {
   const p = useMemo(buildPlatform, [])
   const b = useMemo(buildBackdrop, [])
   const w = useMemo(buildWings, [])
+  const wf = useMemo(buildWingFloors, [])
   const mats = useMemo(() => {
     const screen = G.screen
     screen.map = ledForestTexture()
@@ -253,7 +301,12 @@ export function MainStage() {
       <Asset geo={candlePillarGeo(5)} items={candlesShort} />
       <Asset geo={candlePillarGeo(12)} items={candlesTall} />
 
-      {/* colonnade wings */}
+      {/* colonnade wings, standing on the stage floor */}
+      {wf.floors.map((f, i) => (
+        <mesh key={i} geometry={f} material={[M.floor, M.ivory]} castShadow receiveShadow />
+      ))}
+      <mesh geometry={wf.trims} material={M.gold} />
+      <mesh geometry={wf.leds} material={G.warm} />
       <mesh geometry={w.ivory} material={M.ivoryGloss} castShadow receiveShadow />
       <mesh geometry={w.cream} material={M.cream} castShadow />
       <mesh geometry={w.gold} material={M.gold} castShadow />

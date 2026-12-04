@@ -7,7 +7,7 @@ export const STEPS = [
   'Main curve stage',
   'Cradle stage',
   'Guest seating',
-  'Cabanas, DJ & tree highlights',
+  'Activities, DJ & tree highlights',
   'Entrance arches & pathway',
   'Peacock view cutter',
   'Dining & cocktail tables',

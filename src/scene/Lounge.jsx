@@ -4,6 +4,7 @@ import { useFrame } from '@react-three/fiber'
 import { G, M, glow, registerGlow } from '../three/materials'
 import { chandelierGeo, drapeGeo, lanternGeo, sideTableGeo, sofaGeo, speakerGeo, treeGeo, trussGeo } from '../three/assets'
 import { archXY, box, cyl, merge, rbox, rng, tubeAlong, xf, safeNormals } from '../three/util'
+import { bannerTexture, mehndiTexture } from '../three/textures'
 import { CABANA, CABANAS, DJ, FEATURE_TREES } from '../config/layout'
 import { Asset, FairyLights, WarmLight } from './common'
 
@@ -52,13 +53,120 @@ export function cabanaFlora(F) {
       F.garland([new THREE.Vector3(PX + 0.3, BASE + PH, PZ), new THREE.Vector3(PX + 0.3, BASE + PH - 3.5, PZ)], 40, 0.6, { up: 0 })
       F.dome([-PX - 0.4, 0, PZ + 1.0], [1.4, 1.5, 1.2], 80)
       F.dome([PX + 0.4, 0, PZ + 1.0], [1.4, 1.5, 1.2], 80)
-      F.dome([0, BASE + 1.75, 1.2], [0.55, 0.5, 0.55], 30, { size: [0.22, 0.3] })
+      // posies at the ends of the name board
+      F.dome([-3.75, BOARD_Y - 0.55, PZ + 0.45], [0.55, 0.5, 0.4], 26, { size: [0.22, 0.32], half: false })
+      F.dome([3.75, BOARD_Y - 0.55, PZ + 0.45], [0.55, 0.5, 0.4], 26, { size: [0.22, 0.32], half: false })
     })
   }
 }
 
+/* ---------- Activity fit-outs (local cabana frame: +Z = open front, floor at BASE) ---------- */
+const FAB = {
+  magenta: new THREE.MeshStandardMaterial({ color: '#b8155a', roughness: 0.6 }),
+  marigold: new THREE.MeshStandardMaterial({ color: '#e39a1a', roughness: 0.6 }),
+  emerald: new THREE.MeshStandardMaterial({ color: '#16704a', roughness: 0.45, metalness: 0.15 }),
+  royal: new THREE.MeshStandardMaterial({ color: '#2a3c94', roughness: 0.45, metalness: 0.15 }),
+  ruby: new THREE.MeshStandardMaterial({ color: '#a8122f', roughness: 0.3, metalness: 0.2 }),
+  henna: new THREE.MeshStandardMaterial({ color: '#4b2c14', roughness: 0.7 }),
+}
+const BOARD_Y = BASE + PH - 1.25
+const pouf = (out, gold, mat, x, z) => {
+  out[mat].push(xf(cyl(0.78, 0.84, 1.2, 28), { p: [x, BASE + 0.72, z] }))
+  out[mat].push(xf(new THREE.SphereGeometry(0.78, 28, 8, 0, Math.PI * 2, 0, Math.PI / 2), { p: [x, BASE + 1.32, z], s: [1, 0.22, 1] }))
+  gold.push(xf(cyl(0.86, 0.86, 0.12, 28), { p: [x, BASE + 0.06, z] }))
+  gold.push(xf(new THREE.TorusGeometry(0.79, 0.035, 6, 32), { p: [x, BASE + 1.32, z], r: [Math.PI / 2, 0, 0] }))
+}
+const easel = () => [
+  xf(cyl(0.05, 0.05, 5.2, 6), { p: [-0.75, 2.6, 0], r: [0.12, 0, 0.12] }),
+  xf(cyl(0.05, 0.05, 5.2, 6), { p: [0.75, 2.6, 0], r: [0.12, 0, -0.12] }),
+  xf(cyl(0.05, 0.05, 5.2, 6), { p: [0, 2.6, -0.65], r: [-0.2, 0, 0] }),
+  xf(box(2.3, 0.1, 0.28), { p: [0, 1.75, 0.32] }),
+]
+const asGeo = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v.length).map(([k, v]) => [k, merge(v)]))
+
+function buildMehndi() {
+  const o = { gold: [], magenta: [], marigold: [], henna: [], ruby: [], emerald: [], royal: [] }
+  // artist stools either side of the tray table, facing the guest sofa
+  pouf(o, o.gold, 'magenta', -2.5, 0.9)
+  pouf(o, o.gold, 'marigold', 2.5, 0.9)
+  // tray of henna cones and bowls of kundan stones on the side table (top at BASE + 1.72)
+  const top = BASE + 1.74
+  o.gold.push(xf(cyl(0.78, 0.74, 0.05, 32), { p: [0, top, 1.3] }))
+  o.gold.push(xf(new THREE.TorusGeometry(0.76, 0.035, 6, 36), { p: [0, top + 0.04, 1.3], r: [Math.PI / 2, 0, 0] }))
+  for (let i = 0; i < 9; i++) {
+    const a = -0.9 + i * 0.22
+    const cone = new THREE.ConeGeometry(0.07, 0.62, 10)
+    cone.rotateZ(-Math.PI / 2)
+    o.henna.push(xf(cone, { p: [Math.cos(a) * 0.08 - 0.05, top + 0.1, 1.3 + Math.sin(a) * 0.5], r: [0, -a * 0.25, 0] }))
+  }
+  const gems = ['ruby', 'emerald', 'royal']
+  gems.forEach((k, j) => {
+    const bx = 0.45, bz = 1.3 - 0.42 + j * 0.42
+    o.gold.push(xf(new THREE.SphereGeometry(0.16, 14, 6, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), { p: [bx, top + 0.18, bz] }))
+    for (let g = 0; g < 7; g++) o[k].push(xf(new THREE.OctahedronGeometry(0.045), { p: [bx + Math.cos(g * 2.4) * 0.08, top + 0.16 + (g % 2) * 0.03, bz + Math.sin(g * 2.4) * 0.08] }))
+  })
+  // design board on an easel at the front corner, turned toward the guests
+  const board = { gold: easel() }
+  return { set: asGeo(o), board: asGeo(board) }
+}
+
+function buildThali() {
+  const o = { gold: [], cloth: [], magenta: [], marigold: [], emerald: [], royal: [], ruby: [], silver: [] }
+  // cloth-draped craft table
+  const TZ = -0.9, TY = BASE + 2.5
+  o.cloth.push(xf(box(6.4, 2.48, 2.8), { p: [0, BASE + 1.24, TZ] }))
+  o.magenta.push(xf(box(6.5, 0.03, 1.0), { p: [0, TY + 0.01, TZ] }))
+  o.magenta.push(xf(box(1.0, 2.2, 0.03), { p: [0, BASE + 1.4, TZ + 1.41] }))
+  o.gold.push(xf(box(6.5, 0.1, 0.06), { p: [0, TY - 0.15, TZ + 1.42] }))
+  // thalis: plates with decorated dome covers and covers in progress
+  const cols = ['magenta', 'emerald', 'marigold', 'royal']
+  ;[-2.3, -0.8, 0.8, 2.3].forEach((x, i) => {
+    const z = TZ + (i % 2 ? 0.45 : -0.35)
+    o.gold.push(xf(cyl(0.55, 0.5, 0.05, 32), { p: [x, TY + 0.04, z] }))
+    if (i % 2 === 0) {
+      o[cols[i]].push(xf(new THREE.SphereGeometry(0.5, 28, 10, 0, Math.PI * 2, 0, Math.PI / 2), { p: [x, TY + 0.07, z], s: [1, 0.55, 1] }))
+      o.gold.push(xf(new THREE.TorusGeometry(0.5, 0.035, 6, 32), { p: [x, TY + 0.08, z], r: [Math.PI / 2, 0, 0] }))
+      o.gold.push(xf(new THREE.TorusGeometry(0.36, 0.02, 6, 28), { p: [x, TY + 0.22, z], r: [Math.PI / 2, 0, 0] }))
+      o.gold.push(xf(new THREE.SphereGeometry(0.08, 12, 8), { p: [x, TY + 0.36, z] }))
+    } else {
+      // fabric square being decorated, with mirror/sequin dots
+      o[cols[i]].push(xf(box(0.82, 0.02, 0.82), { p: [x, TY + 0.08, z], r: [0, 0.4, 0] }))
+      for (let k = 0; k < 8; k++) o.gold.push(xf(cyl(0.04, 0.04, 0.02, 8), { p: [x + Math.cos(k * 0.785) * 0.28, TY + 0.1, z + Math.sin(k * 0.785) * 0.28] }))
+    }
+  })
+  // trims: ribbon spools and bead dishes
+  for (let k = 0; k < 5; k++) o[cols[k % 4]].push(xf(cyl(0.12, 0.12, 0.16, 16), { p: [-0.25 + k * 0.13, TY + 0.13, TZ - 1.05], r: [0, 0, Math.PI / 2] }))
+  for (const [x, c] of [[-3.0, 'ruby'], [3.0, 'emerald']]) {
+    o.silver.push(xf(cyl(0.22, 0.17, 0.06, 18), { p: [x, TY + 0.03, TZ - 0.95] }))
+    for (let g = 0; g < 8; g++) o[c].push(xf(new THREE.OctahedronGeometry(0.04), { p: [x + Math.cos(g * 2.4) * 0.11, TY + 0.08, TZ - 0.95 + Math.sin(g * 2.4) * 0.11] }))
+  }
+  // poufs round the table
+  pouf(o, o.gold, 'marigold', -1.7, TZ - 2.25)
+  pouf(o, o.gold, 'magenta', 1.7, TZ - 2.25)
+  pouf(o, o.gold, 'emerald', -1.7, TZ + 2.3)
+  pouf(o, o.gold, 'royal', 1.7, TZ + 2.3)
+  // three-tier display stand of finished covers (back corner)
+  const SX = 4.6, SZ = -3.9
+  o.gold.push(xf(cyl(0.06, 0.06, 4.6, 10), { p: [SX, BASE + 2.3, SZ] }), xf(cyl(0.55, 0.65, 0.1, 24), { p: [SX, BASE + 0.05, SZ] }))
+  ;[[1.6, 0.85, 'ruby'], [3.0, 0.72, 'marigold'], [4.3, 0.6, 'emerald']].forEach(([y, r, c]) => {
+    o.gold.push(xf(cyl(r, r, 0.06, 28), { p: [SX, BASE + y, SZ] }))
+    o[c].push(xf(new THREE.SphereGeometry(r * 0.8, 24, 8, 0, Math.PI * 2, 0, Math.PI / 2), { p: [SX, BASE + y + 0.03, SZ], s: [1, 0.55, 1] }))
+    o.gold.push(xf(new THREE.TorusGeometry(r * 0.8, 0.03, 6, 28), { p: [SX, BASE + y + 0.05, SZ], r: [Math.PI / 2, 0, 0] }))
+  })
+  return { set: asGeo(o) }
+}
+
 export function Cabanas() {
   const g = useMemo(buildCabana, [])
+  const fit = useMemo(() => ({ mehndi: buildMehndi(), thali: buildThali() }), [])
+  const signs = useMemo(
+    () => Object.fromEntries(CABANAS.map((c) => {
+      const map = bannerTexture(c.title, c.sub)
+      return [c.id, new THREE.MeshStandardMaterial({ map, emissiveMap: map, emissive: '#ffffff', emissiveIntensity: 0.18, roughness: 0.6 })]
+    })),
+    [],
+  )
+  const designBoard = useMemo(() => new THREE.MeshStandardMaterial({ map: mehndiTexture(), roughness: 0.7 }), [])
   return CABANAS.map((c) => (
     <group key={c.id} name={c.id} position={[c.x, 0, c.z]} rotation-y={CABANA.rotY}>
       <mesh geometry={g.deck} material={M.ivoryGloss} castShadow receiveShadow />
@@ -73,8 +181,27 @@ export function Cabanas() {
       <mesh geometry={g.back} material={M.curtain} position={[0, BASE, -PZ + 0.1]} castShadow />
       <mesh geometry={g.side} material={M.curtainSheer} position={[-PX + 0.1, BASE, 0]} rotation-y={Math.PI / 2} />
       <mesh geometry={g.side} material={M.curtainSheer} position={[PX - 0.1, BASE, 0]} rotation-y={-Math.PI / 2} />
-      <Asset geo={sofaGeo()} items={CABANA_SOFA} />
-      <Asset geo={sideTableGeo()} items={CABANA_TABLE} />
+      {/* name board hanging from the front beam */}
+      <mesh position={[0, BOARD_Y, PZ + 0.3]} material={[M.gold, M.gold, M.gold, M.gold, signs[c.id], M.gold]} castShadow>
+        <boxGeometry args={[7.4, 1.95, 0.12]} />
+      </mesh>
+      <mesh material={M.gold} position={[0, BOARD_Y + 1.12, PZ + 0.3]}>
+        <boxGeometry args={[7.6, 0.12, 0.2]} />
+      </mesh>
+      {c.id === 'mehndi' && (
+        <>
+          <Asset geo={sofaGeo()} items={CABANA_SOFA} />
+          <Asset geo={sideTableGeo()} items={CABANA_TABLE} />
+          <Asset geo={fit.mehndi.set} items={ORIGIN} mats={FAB} />
+          <group position={[-PX + 1.2, BASE, PZ - 1.2]} rotation-y={0.55}>
+            <Asset geo={fit.mehndi.board} items={ORIGIN} />
+            <mesh position={[0, 3.2, 0.42]} rotation-x={-0.12} material={designBoard} castShadow>
+              <boxGeometry args={[2.2, 2.75, 0.08]} />
+            </mesh>
+          </group>
+        </>
+      )}
+      {c.id === 'thali' && <Asset geo={fit.thali.set} items={ORIGIN} mats={FAB} />}
       <Asset geo={chandelierGeo(0.75)} items={CABANA_CHANDELIER} castShadow={false} />
       <Asset geo={lanternGeo(1.8)} items={CABANA_LANTERNS} />
       <WarmLight position={[0, 7.5, 1]} intensity={70} distance={26} flicker={0.4} />
@@ -82,7 +209,8 @@ export function Cabanas() {
   ))
 }
 const CABANA_SOFA = [{ p: [0, BASE, -2.6] }]
-const CABANA_TABLE = [{ p: [0, BASE, 1.2], s: [1.1, 0.8, 1.1] }]
+const CABANA_TABLE = [{ p: [0, BASE, 1.3], s: [1.1, 0.8, 1.1] }]
+const ORIGIN = [{ p: [0, 0, 0] }]
 const CABANA_CHANDELIER = [{ p: [0, BASE + 7.6, 0] }]
 const CABANA_LANTERNS = [{ p: [-PX - 0.6, 0, PZ + 2.4] }, { p: [PX + 0.6, 0, PZ + 2.4] }]
 

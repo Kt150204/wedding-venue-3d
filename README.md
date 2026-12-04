@@ -18,7 +18,7 @@ The decor sits on the Party Lawn from the master plan (*AR_CON_MASTER PLAN LVL-R
 
 The decor reference was drawn portrait, with the stage at the top and the 60 ft stage spanning about half the width. That matches the lawn's 136 ft short side, so the decor runs along the lawn's length. The layout follows the client's hand-drawn sketch (rev. 2):
 
-- **Ceremony half (east):** main stage, with the DJ beside it on the south (right) side, then sofas on three arcs, three straight rows of chairs, and three round tables per side. The cradle stage is on the north side; two activity cabanas with a lit "tree highlight" at either end are on the south side.
+- **Ceremony half (east):** main stage, with the DJ beside it on the north (left) side. The sofas on three arcs start about 25 ft from the bottom step, followed by three straight rows of chairs and three round tables per side. The cradle stage is on the north side, turned to face the main stage. On the south (right) side, beside the stage, are the two activity cabanas, Kundan Mehndi and Design Your Thali Covers, with a lit "tree highlight" between them; a second tree highlight stands further along the south side.
 - **Peacock view cutter** just ahead of the dining area.
 - **Dining half (west):** a large U of food counters wraps four round tables, a square plate station in the middle and ten standing cocktail tables (the green dots in the sketch), in front of the kitchen screen wall.
 - **Arrival:** guests come from the bus parking through the main floral arch in the south hedge, near the food counters. A lantern-lined pathway runs along the south edge, behind the counters, to the inner arch. The inner arch opens sideways into the lawn onto a runner (the green bar in the sketch) that leads to the view cutter.
@@ -29,11 +29,11 @@ The **Top** view shows north-up on computers, matching the master plan, and stag
 
 | Area | Notes |
 |---|---|
-| Main curve stage | 60 × 12 ft curved platform with a radiating staircase, a flute and twin-peacock-feather backdrop, two LED screens, gold slat panels, candle pillars and colonnade wings |
-| Cradle stage | 24 × 20 ft raised platform with a hanging gilded swing, floral canopy, drapes, chandelier and string-light curtain |
+| Main curve stage | 60 × 12 ft curved platform with a radiating staircase, a flute and twin-peacock-feather backdrop, two LED screens, gold slat panels and candle pillars; the stage floor continues under the curved colonnade wings on either side (≈ 92 ft overall) |
+| Cradle stage | 24 × 20 ft raised platform facing the main stage, with a hanging gilded swing, floral canopy, drapes, chandelier and string-light curtain |
 | Guest seating | 18 curved cream bouclé sofas on 3 arcs around the stage (the client's sofa design: one curved seat, drum arms, 4 matching pillows, gold bun feet) with gold side tables; 3 straight rows × 5 sash chairs per side (30); 3 round tables per side |
-| Cabanas + tree highlights | 2 draped activity cabanas with sofas and chandeliers; 2 feature trees lit with fairy lights, hanging light strings and lanterns |
-| DJ | Console beside the main stage (south side), angled to the guests, with truss, moving heads and speakers |
+| Activities + tree highlights | 2 draped activity cabanas with name boards and chandeliers. **Kundan Mehndi:** guest sofa, artist stools, a tray of henna cones and bowls of kundan stones, and an easel of designs. **Design Your Thali Covers:** a craft table with thalis, colourful covers, ribbon and bead trims, four poufs and a display stand of finished covers. 2 feature trees lit with fairy lights, hanging light strings and lanterns |
+| DJ | Console beside the main stage (north side), angled to the guests, with truss, moving heads and speakers |
 | Entrances | Main floral arch in the south hedge (bus-parking side) with the welcome sign; a lantern-lined pathway along the south edge; an inner arch opening into the lawn onto the runner |
 | View cutter | Gold bead-string curtain (about 180 strings) forming twin peacocks that face each other, flanked by jaali-lattice bead panels. Their necks frame a heart and their feathered tails flow to a beaded base. It stands just ahead of the dining area, set back from the runner so the entrance way stays open. Marigold and magenta torans, white floral pillars and hanging lanterns |
 | Dining | 4 round tables with linen, chargers, glassware, centrepieces and gold chiavari chairs; a 6 × 6 ft square plate station in the middle with stacks of plates around a floral centrepiece |
@@ -78,7 +78,9 @@ Everything else is a proportional estimate from the decor drawing plus standard 
 | Stage height | ≈ 3 ft (4 risers of 9") |
 | Backdrop height | ≈ 18 ft above the stage |
 | LED screens | ≈ 14 × 8 ft |
-| Cabanas | ≈ 13 × 12 ft |
+| Stage with colonnade wings | ≈ 92 ft wide |
+| Stage to first sofas | ≈ 25 ft |
+| Activity cabanas | ≈ 13 × 12 ft |
 | Curved sofas | ≈ 8.5 × 3.4 ft |
 | View cutter | ≈ 42 × 16 ft |
 | Dining tables | ≈ 6 ft round; plate station ≈ 6 × 6 ft |
@@ -90,7 +92,7 @@ The standing cocktail tables (2 × 3.5 ft) come from the client's catalogue.
 
 All positions and sizes live in one file, [src/config/layout.js](src/config/layout.js). Change a number there and the model updates.
 
-**Cradle orientation.** The plan draws the cradle stage as 20 ft across × 24 ft tall but labels it "24 ft (W) × 20 ft (D)". It is modelled facing the guests, toward the centre of the lawn, so both readings hold.
+**Cradle orientation.** The plan draws the cradle stage as 20 ft across × 24 ft tall but labels it "24 ft (W) × 20 ft (D)". At the client's request it is turned to face the main stage; the 24 ft side is its front.
 
 Furniture counts follow the client's sketch; the exact spacing is estimated.
 
@@ -116,8 +118,8 @@ The build uses relative paths, so it also works from a sub-folder.
 
 ## 3D model downloads
 
-- `public/models/wedding-venue.glb`: the party lawn and all decor at real scale (meters), about 31 MB. The surrounding buildings are not included. Opens in Blender, Windows 3D Viewer, online glTF viewers and similar tools.
-- `public/models/wedding-venue.usdz`: iPhone and iPad AR Quick Look at **1:100 scale**, so the lawn is about 0.9 m long. About 68 MB, with a lighter flower density.
+- `public/models/wedding-venue.glb`: the party lawn and all decor at real scale (meters), about 32 MB. The surrounding buildings are not included. Opens in Blender, Windows 3D Viewer, online glTF viewers and similar tools.
+- `public/models/wedding-venue.usdz`: iPhone and iPad AR Quick Look at **1:100 scale**, so the lawn is about 0.9 m long. About 69 MB, with a lighter flower density.
 
 After changing the design, regenerate both files with `npm run dev` and then, in a second terminal, `npm run export-models`. To re-capture `./screenshots`, run `npm run screenshots` the same way. Both scripts drive a locally installed Chrome or Edge.
 
