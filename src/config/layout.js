@@ -121,9 +121,10 @@ export const CARAVAN = { x: CARAVAN_X, z: 45, length: 36, width: 8.5, height: 12
 export const DINING = [
   { x: -17, z: 50 }, { x: -35, z: 50 }, { x: -26, z: 64 },
   { x: 17, z: 50 }, { x: 35, z: 50 }, { x: 26, z: 64 },
-  { x: -41, z: 128 }, { x: -25, z: 146 }, { x: 27, z: 128 }, { x: 11, z: 146 },
+  // dining area, set 9 ft back from the view cutter (client feedback)
+  { x: -41, z: 137 }, { x: -25, z: 155 }, { x: 27, z: 137 }, { x: 11, z: 155 },
 ]
-export const SQUARE_TABLES = [{ x: -7, z: 130 }] // plate station (no seating)
+export const SQUARE_TABLES = [{ x: -7, z: 139 }] // plate station (no seating)
 /** Standing cocktail tables (2 ft × 3.5 ft) — the green dots of the sketch. */
 export const COCKTAIL = [
   { x: -52.5, z: 128 }, { x: -52.5, z: 152 },
